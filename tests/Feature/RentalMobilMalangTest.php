@@ -1,0 +1,218 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\CarCaseStudy;
+use App\Models\Category;
+use App\Models\ContactMessage;
+use App\Models\PageView;
+use App\Models\Post;
+use App\Models\Tag;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+class RentalMobilMalangTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_public_home_page_displays_all_sections(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertSee('Rental Mobil Malang')
+            ->assertSee('PLATFORM EDUKASI')
+            ->assertSee('Toyota Innova Zenix')
+            ->assertSee('Honda Brio')
+            ->assertSee('Mitsubishi Pajero Sport')
+            ->assertSee('Berita Terbaru')
+            ->assertSee('Hubungi Kami');
+    }
+
+    public function test_case_study_detail_page_tracks_views_and_renders_sections(): void
+    {
+        $cs = CarCaseStudy::where('slug', 'toyota-innova-zenix')->firstOrFail();
+        $initialViews = $cs->views_count;
+        $initialLogCount = PageView::count();
+
+        $response = $this->get('/studi-kasus/toyota-innova-zenix');
+
+        $response->assertOk()
+            ->assertSee('Toyota Innova Zenix')
+            ->assertSee('Spesifikasi Ringkas Model')
+            ->assertSee('Pendirian')
+            ->assertSee('Evolusi Model')
+            ->assertSee('Sistem Transmisi')
+            ->assertSee('Kesimpulan Studi Kasus');
+
+        $this->assertEquals($initialViews + 1, $cs->fresh()->views_count);
+        $this->assertEquals($initialLogCount + 1, PageView::count());
+    }
+
+    public function test_public_listing_and_detail_pages_work(): void
+    {
+        $this->get('/studi-kasus')->assertOk()->assertSee('Toyota Innova Zenix');
+        $this->get('/berita')->assertOk()->assertSee('Berita Otomotif Terbaru');
+        $this->get('/artikel')->assertOk()->assertSee('Artikel');
+        $this->get('/masuk')->assertOk();
+        $this->get('/daftar')->assertOk();
+
+        $news = Post::news()->published()->firstOrFail();
+        $article = Post::articles()->published()->firstOrFail();
+
+        $this->get('/berita/' . $news->slug)->assertOk()->assertSee($news->title);
+        $this->get('/artikel/' . $article->slug)->assertOk()->assertSee($article->title);
+    }
+
+    public function test_contact_form_saves_message_to_database(): void
+    {
+        $response = $this->post('/hubungi-kami', [
+            'full_name' => 'Andi Wijaya',
+            'whatsapp' => '081234560000',
+            'message' => 'Halo, saya ingin bertanya tentang performa Innova Zenix di jalur Batu.',
+        ]);
+
+        $response->assertRedirect(route('home') . '#hubungi-kami');
+        $this->assertDatabaseHas('contact_messages', [
+            'full_name' => 'Andi Wijaya',
+            'whatsapp' => '081234560000',
+        ]);
+    }
+
+    public function test_admin_pages_require_admin_authentication(): void
+    {
+        $this->get('/admin/dashboard')->assertRedirect(route('admin.login'));
+        $this->get('/admin/studi-kasus')->assertRedirect(route('admin.login'));
+        $this->get('/admin/konten')->assertRedirect(route('admin.login'));
+
+        $member = User::where('role', 'member')->firstOrFail();
+        $this->actingAs($member)->get('/admin/dashboard')->assertRedirect(route('home'));
+    }
+
+    public function test_admin_login_and_dashboard_analytics_work(): void
+    {
+        $this->get('/admin/login')->assertOk()->assertSee('Masuk ke Panel Admin');
+
+        $loginRes = $this->post('/admin/login', [
+            'email' => 'admin@rentalmobilmalang.id',
+            'password' => 'password123',
+        ]);
+
+        $loginRes->assertRedirect(route('admin.dashboard'));
+
+        $this->get('/admin/dashboard')
+            ->assertOk()
+            ->assertSee('Total Studi Kasus')
+            ->assertSee('Tren Pembaca')
+            ->assertSee('Top Studi Kasus Terpopuler')
+            ->assertSee('Aktivitas Konten Terbaru');
+
+        foreach (['today', '7d', '30d', '6m', '1y'] as $range) {
+            $this->getJson('/admin/dashboard/chart-data?range=' . $range)
+                ->assertOk()
+                ->assertJsonStructure(['range', 'labels', 'values', 'peak_value', 'peak_label', 'avg_read_time']);
+        }
+    }
+
+    public function test_admin_crud_case_studies_posts_taxonomy_and_account(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $category = Category::firstOrFail();
+        $tag = Tag::firstOrFail();
+
+        $this->actingAs($admin);
+
+        // 1. CRUD Studi Kasus
+        $this->get('/admin/studi-kasus')->assertOk();
+        $this->get('/admin/studi-kasus/create')->assertOk();
+
+        $this->post('/admin/studi-kasus', [
+            'name' => 'Toyota Avanza Veloz',
+            'brand' => 'Toyota',
+            'segment' => 'MPV / Keluarga',
+            'category_id' => $category->id,
+            'transmission' => 'CVT',
+            'capacity' => '7 Penumpang',
+            'engine' => '1.5L Dual VVT-i',
+            'fuel_type' => 'Bensin',
+            'drivetrain' => 'FWD',
+            'rating' => 4.6,
+            'read_time' => 7,
+            'author_name' => 'Tim Redaksi',
+            'summary' => 'MPV keluarga populer dengan desain modern dan fitur keselamatan lengkap.',
+            'founder' => 'Kiichiro Toyoda',
+            'founded_year' => '1937',
+            'history_founding' => 'Sejarah singkat pabrikan Toyota.',
+            'history_evolution' => 'Evolusi Avanza menjadi penggerak roda depan.',
+            'tech_transmission' => 'Transmisi D-CVT halus.',
+            'tech_engine' => 'Mesin 1.5L 2NR-VE bertenaga.',
+            'tech_fuel' => 'Irit hingga 16 km/liter.',
+            'tech_chassis' => 'Platform DNGA nyaman.',
+            'pros' => ['Kabin lega', 'Fitur TSS lengkap'],
+            'cons' => ['Tenaga menengah di tanjakan penuh'],
+            'conclusion' => 'Pilihan serbaguna untuk keluarga.',
+            'status' => 'published',
+            'tags' => [$tag->id],
+        ])->assertRedirect(route('admin.case-studies.index'));
+
+        $createdCs = CarCaseStudy::where('name', 'Toyota Avanza Veloz')->firstOrFail();
+        $this->get('/admin/studi-kasus/' . $createdCs->id . '/edit')->assertOk();
+        $this->delete('/admin/studi-kasus/' . $createdCs->id)->assertRedirect(route('admin.case-studies.index'));
+
+        // 2. CRUD Berita & Artikel
+        $this->get('/admin/konten')->assertOk();
+        $this->get('/admin/konten/create')->assertOk();
+
+        $this->post('/admin/konten', [
+            'type' => 'article',
+            'title' => 'Tips Berkendara Aman di Jalur Pujon Malang',
+            'category_id' => $category->id,
+            'excerpt' => 'Panduan penting menjaga rem dan transmisi di jalur perbukitan.',
+            'content' => '<p>Selalu gunakan gigi rendah saat turunan panjang.</p>',
+            'author_name' => 'Tim Redaksi',
+            'read_time' => 5,
+            'status' => 'published',
+            'show_on_home' => 1,
+            'tags' => [$tag->id],
+        ])->assertRedirect(route('admin.posts.index'));
+
+        $createdPost = Post::where('title', 'Tips Berkendara Aman di Jalur Pujon Malang')->firstOrFail();
+        $this->get('/admin/konten/' . $createdPost->id . '/edit')->assertOk();
+        $this->delete('/admin/konten/' . $createdPost->id)->assertRedirect(route('admin.posts.index'));
+
+        // 3. Kategori & Tag
+        $this->get('/admin/kategori-tag')->assertOk();
+        $this->post('/admin/kategori', ['name' => 'Crossover', 'type' => 'case_study'])->assertRedirect(route('admin.taxonomy.index'));
+        $this->post('/admin/tag', ['name' => 'Touring Malang'])->assertRedirect(route('admin.taxonomy.index'));
+        $this->assertDatabaseHas('categories', ['name' => 'Crossover']);
+        $this->assertDatabaseHas('tags', ['name' => 'Touring Malang']);
+
+        // 4. Pesan Masuk & Pengaturan Akun
+        $this->get('/admin/pesan')->assertOk();
+        $this->get('/admin/pengaturan-akun')->assertOk();
+
+        $this->put('/admin/pengaturan-akun/profil', [
+            'name' => 'Admin Rental Mobil Malang',
+            'email' => 'admin@rentalmobilmalang.id',
+            'job_title' => 'Chief Editor & Admin',
+            'items_per_page' => 15,
+        ])->assertRedirect(route('admin.settings.account'));
+
+        $this->put('/admin/pengaturan-akun/password', [
+            'current_password' => 'password123',
+            'password' => 'newpassword123',
+            'password_confirmation' => 'newpassword123',
+        ])->assertRedirect(route('admin.settings.account'));
+
+        $this->assertTrue(Hash::check('newpassword123', $admin->fresh()->password));
+    }
+}

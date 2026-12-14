@@ -1,0 +1,79 @@
+@extends('layouts.public')
+
+@section('title', $heading . ' — Rental Mobil Malang')
+
+@section('content')
+    <section class="bg-white border-b border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="text-xs sm:text-sm text-slate-500 mb-3">
+                <a href="{{ route('home') }}" class="hover:text-blue-600">Beranda</a> / <span class="text-slate-900 font-semibold">{{ $type === 'news' ? 'Berita' : 'Artikel' }}</span>
+            </nav>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $heading }}</h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">{{ $subheading }}</p>
+                </div>
+                <form method="GET" action="{{ $type === 'news' ? route('news.index') : route('articles.index') }}" class="flex items-center gap-2 w-full md:w-auto">
+                    @if($activeCategory)
+                        <input type="hidden" name="kategori" value="{{ $activeCategory }}">
+                    @endif
+                    <input type="text" name="q" value="{{ $search }}" placeholder="Cari judul {{ $type === 'news' ? 'berita' : 'artikel' }}..."
+                           class="w-full md:w-72 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold cursor-pointer">
+                        Cari
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mt-6">
+                <a href="{{ $type === 'news' ? route('news.index') : route('articles.index') }}"
+                   class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition {{ $activeCategory === '' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300' }}">
+                    Semua Kategori
+                </a>
+                @foreach($categories as $cat)
+                    <a href="{{ ($type === 'news' ? route('news.index') : route('articles.index')) . '?kategori=' . $cat->slug }}"
+                       class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition {{ $activeCategory === $cat->slug ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300' }}">
+                        {{ $cat->name }}
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @forelse($posts as $post)
+                @php $postRoute = $post->type === 'news' ? route('news.show', $post->slug) : route('articles.show', $post->slug); @endphp
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-blue-200 transition flex flex-col">
+                    <a href="{{ $postRoute }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
+                    </a>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full {{ $post->type === 'news' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700' }} font-semibold">
+                                {{ $post->category?->name ?? $post->short_type_label }}
+                            </span>
+                            <span>{{ optional($post->published_at ?? $post->created_at)->translatedFormat('d M Y') }}</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                            <a href="{{ $postRoute }}" class="hover:text-blue-600 transition">{{ $post->title }}</a>
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 flex-1">{{ $post->excerpt }}</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>{{ $post->read_time }} menit baca</span>
+                            <a href="{{ $postRoute }}" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Baca &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            @empty
+                <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
+                    Belum ada {{ $type === 'news' ? 'berita' : 'artikel' }} yang ditemukan.
+                </div>
+            @endforelse
+        </div>
+
+        <div class="mt-8">
+            {{ $posts->links() }}
+        </div>
+    </section>
+@endsection

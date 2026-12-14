@@ -1,0 +1,221 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Post;
+use App\Models\Tag;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class PostController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $search = trim((string) $request->query('q', ''));
+        $type = $request->query('type', '');
+        $status = $request->query('status', '');
+        $categoryId = $request->query('category_id', '');
+
+        $query = Post::with(['category', 'tags']);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%");
+            });
+        }
+
+        if (in_array($type, ['news', 'article'], true)) {
+            $query->where('type', $type);
+        }
+
+        if (in_array($status, ['published', 'draft'], true)) {
+            $query->where('status', $status);
+        }
+
+        if ($categoryId !== '') {
+            $query->where('category_id', $categoryId);
+        }
+
+        $posts = $query->orderByDesc('updated_at')->paginate(10)->withQueryString();
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.posts.index', [
+            'posts' => $posts,
+            'categories' => $categories,
+            'search' => $search,
+            'activeType' => $type,
+            'activeStatus' => $status,
+            'activeCategory' => $categoryId,
+        ]);
+    }
+
+    public function create(Request $request): View
+    {
+        $defaultType = in_array($request->query('type'), ['news', 'article'], true)
+            ? $request->query('type')
+            : 'news';
+
+        return view('admin.posts.form', [
+            'post' => new Post([
+                'type' => $defaultType,
+                'status' => 'published',
+                'show_on_home' => true,
+                'read_time' => 5,
+                'author_name' => auth()->user()->name ?? 'Tim Redaksi Otomotif',
+                'published_at' => now(),
+            ]),
+            'categories' => Category::orderBy('name')->get(),
+            'tags' => Tag::orderBy('name')->get(),
+            'isEdit' => false,
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $this->validateData($request);
+        $data = $this->preparePayload($request, $validated);
+        $data['user_id'] = auth()->id();
+        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title']);
+
+        if ($request->hasFile('featured_image')) {
+            $data['featured_image'] = $this->storeImage($request->file('featured_image'));
+        }
+
+        $post = Post::create($data);
+        $post->tags()->sync($request->input('tags', []));
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Konten "' . $post->title . '" berhasil disimpan.');
+    }
+
+    public function edit(Post $post): View
+    {
+        $post->load('tags');
+
+        return view('admin.posts.form', [
+            'post' => $post,
+            'categories' => Category::orderBy('name')->get(),
+            'tags' => Tag::orderBy('name')->get(),
+            'isEdit' => true,
+        ]);
+    }
+
+    public function update(Request $request, Post $post): RedirectResponse
+    {
+        $validated = $this->validateData($request);
+        $data = $this->preparePayload($request, $validated, $post);
+        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title'], $post->id);
+
+        if ($request->hasFile('featured_image')) {
+            $this->deleteOldUploadedImage($post->featured_image);
+            $data['featured_image'] = $this->storeImage($request->file('featured_image'));
+        }
+
+        $post->update($data);
+        $post->tags()->sync($request->input('tags', []));
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Konten "' . $post->title . '" berhasil diperbarui.');
+    }
+
+    public function destroy(Post $post): RedirectResponse
+    {
+        $title = $post->title;
+        $this->deleteOldUploadedImage($post->featured_image);
+        $post->delete();
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Konten "' . $title . '" berhasil dihapus.');
+    }
+
+    protected function validateData(Request $request): array
+    {
+        return $request->validate([
+            'type' => ['required', 'in:news,article'],
+            'title' => ['required', 'string', 'max:200'],
+            'slug' => ['nullable', 'string', 'max:220'],
+            'category_id' => ['nullable', 'exists:categories,id'],
+            'excerpt' => ['required', 'string', 'max:600'],
+            'content' => ['required', 'string'],
+            'author_name' => ['required', 'string', 'max:120'],
+            'read_time' => ['nullable', 'integer', 'min:1', 'max:60'],
+            'status' => ['required', 'in:published,draft'],
+            'published_at' => ['nullable', 'date'],
+            'show_on_home' => ['nullable', 'boolean'],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['exists:tags,id'],
+        ], [
+            'title.required' => 'Judul konten wajib diisi.',
+            'excerpt.required' => 'Ringkasan / snippet wajib diisi.',
+            'content.required' => 'Isi konten wajib diisi.',
+            'author_name.required' => 'Nama penulis wajib diisi.',
+            'featured_image.image' => 'Gambar utama harus berupa file gambar yang valid.',
+        ]);
+    }
+
+    protected function preparePayload(Request $request, array $validated, ?Post $existing = null): array
+    {
+        $status = $validated['status'];
+        $publishedAt = $validated['published_at'] ?? $existing?->published_at;
+        if ($status === 'published' && ! $publishedAt) {
+            $publishedAt = now();
+        }
+
+        return [
+            'category_id' => $validated['category_id'] ?? null,
+            'type' => $validated['type'],
+            'title' => $validated['title'],
+            'excerpt' => $validated['excerpt'],
+            'content' => $validated['content'],
+            'author_name' => $validated['author_name'],
+            'read_time' => $validated['read_time'] ?? 5,
+            'status' => $status,
+            'show_on_home' => $request->boolean('show_on_home'),
+            'published_at' => $publishedAt,
+        ];
+    }
+
+    protected function uniqueSlug(string $source, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($source) ?: 'konten-otomotif';
+        $slug = $base;
+        $counter = 2;
+
+        while (
+            Post::where('slug', $slug)
+                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            $slug = $base . '-' . $counter++;
+        }
+
+        return $slug;
+    }
+
+    protected function storeImage($file): string
+    {
+        $dir = public_path('images/uploads/posts');
+        File::ensureDirectoryExists($dir);
+        $filename = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
+        $file->move($dir, $filename);
+
+        return 'images/uploads/posts/' . $filename;
+    }
+
+    protected function deleteOldUploadedImage(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'images/uploads/')) {
+            $fullPath = public_path($path);
+            if (File::exists($fullPath)) {
+                File::delete($fullPath);
+            }
+        }
+    }
+}
