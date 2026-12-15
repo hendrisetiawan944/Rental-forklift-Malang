@@ -1,17 +1,12 @@
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animate, press } from 'motion';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const prefersReducedMotion = () =>
     typeof window !== 'undefined' &&
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function initAnimations() {
-    // Expose Motion-powered login overlay helper (respects reduced motion)
+export async function initAnimations() {
+    // Helper transisi overlay login admin berbasis Motion
     window.animateAdminLoginOverlay = (overlay, card, progressFill) => {
         if (!overlay) return;
         overlay.classList.remove('hidden');
@@ -23,13 +18,13 @@ export function initAnimations() {
             return;
         }
 
-        animate(overlay, { opacity: [0, 1] }, { duration: 0.22, easing: 'ease-out' });
+        animate(overlay, { opacity: [0, 1] }, { duration: 0.2, easing: 'ease-out' });
 
         if (card) {
             animate(
                 card,
                 { opacity: [0, 1], y: [10, 0], scale: [0.97, 1] },
-                { duration: 0.28, easing: 'ease-out' }
+                { duration: 0.26, easing: 'ease-out' }
             );
         }
 
@@ -37,7 +32,7 @@ export function initAnimations() {
             animate(
                 progressFill,
                 { width: ['18%', '84%'] },
-                { duration: 0.9, easing: 'ease-out' }
+                { duration: 0.85, easing: 'ease-out' }
             );
         }
     };
@@ -46,21 +41,57 @@ export function initAnimations() {
         return;
     }
 
-    const pageType = document.body?.dataset?.pageType || '';
+    // 1. Motion Micro-Interactions (ringan & instan di semua halaman)
+    document
+        .querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]')
+        .forEach((el) => {
+            press(el, (target) => {
+                animate(target, { scale: 0.98 }, { duration: 0.1, easing: 'ease-out' });
+                return () => {
+                    animate(target, { scale: 1 }, { duration: 0.14, easing: 'ease-out' });
+                };
+            });
+        });
 
-    // 1. Lenis Smooth Scroll — hanya di halaman publik agar form/admin tetap natural & tidak stuck
+    document.querySelectorAll('[data-motion="nav-link"]').forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+            animate(link, { y: -1 }, { duration: 0.14, easing: 'ease-out' });
+        });
+        link.addEventListener('mouseleave', () => {
+            animate(link, { y: 0 }, { duration: 0.16, easing: 'ease-out' });
+        });
+    });
+
+    const pageType = document.body?.dataset?.pageType || '';
+    const hasGsapNodes = Boolean(
+        document.querySelector('[data-gsap], [data-gsap-stagger]')
+    );
+
+    // Jangan muat Lenis / GSAP di halaman Admin atau Login yang tidak membutuhkannya
+    if (pageType !== 'public' && !hasGsapNodes) {
+        return;
+    }
+
+    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+    ]);
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 2. Lenis Smooth Scroll — khusus halaman publik
     if (pageType === 'public') {
+        const { default: Lenis } = await import('lenis');
         document.documentElement.style.scrollBehavior = 'auto';
 
         const lenis = new Lenis({
-            duration: 1.05,
+            duration: 1.0,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
             touchMultiplier: 1.4,
         });
 
         window.__lenis = lenis;
-
         lenis.on('scroll', ScrollTrigger.update);
 
         gsap.ticker.add((time) => {
@@ -68,12 +99,10 @@ export function initAnimations() {
         });
         gsap.ticker.lagSmoothing(0);
 
-        // Smooth scroll untuk tautan anchor di halaman yang sama
         document.querySelectorAll('a[href*="#"]').forEach((anchor) => {
             anchor.addEventListener('click', (e) => {
                 const href = anchor.getAttribute('href') || '';
                 if (href === '#') return;
-
                 try {
                     const url = new URL(anchor.href, window.location.origin);
                     if (url.pathname === window.location.pathname && url.hash) {
@@ -83,21 +112,19 @@ export function initAnimations() {
                             lenis.scrollTo(target, { offset: -72 });
                         }
                     }
-                } catch (_) {
-                    // Biarkan perilaku default browser
-                }
+                } catch (_) {}
             });
         });
     }
 
-    // 2. GSAP Hero Entrance (halus, cepat, tidak mengunci opacity jika JS tidak jalan)
+    // 3. GSAP Hero & Scroll-Triggered Reveals
     const heroItems = document.querySelectorAll('[data-gsap="hero-item"]');
     if (heroItems.length > 0) {
         gsap.from(heroItems, {
             y: 16,
             opacity: 0,
-            duration: 0.52,
-            stagger: 0.06,
+            duration: 0.48,
+            stagger: 0.055,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
         });
@@ -106,21 +133,20 @@ export function initAnimations() {
     const heroMedia = document.querySelector('[data-gsap="hero-media"]');
     if (heroMedia) {
         gsap.from(heroMedia, {
-            y: 18,
+            y: 16,
             opacity: 0,
-            duration: 0.6,
-            delay: 0.12,
+            duration: 0.55,
+            delay: 0.1,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
         });
     }
 
-    // 3. GSAP Scroll-Triggered Section & Stagger Card Reveals
     document.querySelectorAll('[data-gsap="reveal-section"]').forEach((section) => {
         gsap.from(section, {
-            y: 18,
+            y: 16,
             opacity: 0,
-            duration: 0.48,
+            duration: 0.45,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -138,10 +164,10 @@ export function initAnimations() {
         if (children.length === 0) return;
 
         gsap.from(children, {
-            y: 16,
+            y: 14,
             opacity: 0,
-            duration: 0.46,
-            stagger: 0.065,
+            duration: 0.42,
+            stagger: 0.06,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -149,28 +175,6 @@ export function initAnimations() {
                 start: 'top 88%',
                 once: true,
             },
-        });
-    });
-
-    // 4. Motion Micro-Interactions (tombol & navigasi)
-    const interactiveButtons = document.querySelectorAll(
-        '[data-motion="btn"], .segment-btn, button[type="submit"]'
-    );
-    interactiveButtons.forEach((el) => {
-        press(el, (target) => {
-            animate(target, { scale: 0.98 }, { duration: 0.12, easing: 'ease-out' });
-            return () => {
-                animate(target, { scale: 1 }, { duration: 0.16, easing: 'ease-out' });
-            };
-        });
-    });
-
-    document.querySelectorAll('[data-motion="nav-link"]').forEach((link) => {
-        link.addEventListener('mouseenter', () => {
-            animate(link, { y: -1 }, { duration: 0.14, easing: 'ease-out' });
-        });
-        link.addEventListener('mouseleave', () => {
-            animate(link, { y: 0 }, { duration: 0.16, easing: 'ease-out' });
         });
     });
 }

@@ -31,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useTailwind();
 
         View::composer('layouts.admin', function ($view) {
+            if ($view->offsetExists('unreadMessagesCount')) {
+                return;
+            }
             $unreadCount = 0;
             try {
                 $unreadCount = ContactMessage::where('is_read', false)->count();

@@ -293,93 +293,102 @@
 document.addEventListener('DOMContentLoaded', () => {
     const initialData = @json($analytics);
     const canvas = document.getElementById('trafficTrendChart');
-    if (!canvas || typeof window.Chart === 'undefined') return;
+    if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
-    const gradient = ctx.createLinearGradient(0, 0, 0, 280);
-    gradient.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
-    gradient.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
+    function initDashboardChart() {
+        if (typeof window.Chart === 'undefined') return;
+        const ctx = canvas.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
+        gradient.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
 
-    const chart = new window.Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: initialData.labels,
-            datasets: [{
-                label: 'Pembaca & Kunjungan',
-                data: initialData.values,
-                borderColor: '#2563eb',
-                backgroundColor: gradient,
-                borderWidth: 2.5,
-                fill: true,
-                tension: 0.35,
-                pointRadius: 3,
-                pointHoverRadius: 6,
-                pointBackgroundColor: '#2563eb',
-                pointBorderColor: '#ffffff',
-                pointBorderWidth: 2,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    backgroundColor: '#0f172a',
-                    padding: 10,
-                    cornerRadius: 8,
-                    displayColors: false,
-                    callbacks: {
-                        label: (context) => `${context.parsed.y.toLocaleString('id-ID')} kunjungan`
+        const chart = new window.Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: initialData.labels,
+                datasets: [{
+                    label: 'Pembaca & Kunjungan',
+                    data: initialData.values,
+                    borderColor: '#2563eb',
+                    backgroundColor: gradient,
+                    borderWidth: 2.5,
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 3,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: '#2563eb',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        padding: 10,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: (context) => `${context.parsed.y.toLocaleString('id-ID')} kunjungan`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#64748b', font: { size: 11 }, maxTicksLimit: 10 }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f1f5f9' },
+                        ticks: { color: '#64748b', font: { size: 11 }, precision: 0 }
                     }
                 }
-            },
-            scales: {
-                x: {
-                    grid: { display: false },
-                    ticks: { color: '#64748b', font: { size: 11 }, maxTicksLimit: 10 }
-                },
-                y: {
-                    beginAtZero: true,
-                    grid: { color: '#f1f5f9' },
-                    ticks: { color: '#64748b', font: { size: 11 }, precision: 0 }
-                }
-            }
-        }
-    });
-
-    const buttons = document.querySelectorAll('.range-btn');
-    const endpoint = @json(route('admin.dashboard.chart-data'));
-
-    buttons.forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const range = btn.dataset.range;
-            buttons.forEach(b => {
-                const active = b.dataset.range === range;
-                b.classList.toggle('bg-white', active);
-                b.classList.toggle('text-blue-700', active);
-                b.classList.toggle('shadow-xs', active);
-                b.classList.toggle('text-slate-600', !active);
-            });
-
-            try {
-                const res = await fetch(`${endpoint}?range=${encodeURIComponent(range)}`, {
-                    headers: { 'Accept': 'application/json' }
-                });
-                const data = await res.json();
-                chart.data.labels = data.labels;
-                chart.data.datasets[0].data = data.values;
-                chart.update();
-
-                document.getElementById('metric-period-total').textContent = Number(data.total_period_views).toLocaleString('id-ID');
-                document.getElementById('metric-peak-value').textContent = Number(data.peak_value).toLocaleString('id-ID');
-                document.getElementById('metric-peak-label').textContent = `(${data.peak_label})`;
-                document.getElementById('metric-avg-read').textContent = data.avg_read_time;
-            } catch (err) {
-                console.error('Gagal memuat data grafik:', err);
             }
         });
-    });
+
+        const buttons = document.querySelectorAll('.range-btn');
+        const endpoint = @json(route('admin.dashboard.chart-data'));
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const range = btn.dataset.range;
+                buttons.forEach(b => {
+                    const active = b.dataset.range === range;
+                    b.classList.toggle('bg-white', active);
+                    b.classList.toggle('text-blue-700', active);
+                    b.classList.toggle('shadow-xs', active);
+                    b.classList.toggle('text-slate-600', !active);
+                });
+
+                try {
+                    const res = await fetch(`${endpoint}?range=${encodeURIComponent(range)}`, {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    const data = await res.json();
+                    chart.data.labels = data.labels;
+                    chart.data.datasets[0].data = data.values;
+                    chart.update();
+
+                    document.getElementById('metric-period-total').textContent = Number(data.total_period_views).toLocaleString('id-ID');
+                    document.getElementById('metric-peak-value').textContent = Number(data.peak_value).toLocaleString('id-ID');
+                    document.getElementById('metric-peak-label').textContent = `(${data.peak_label})`;
+                    document.getElementById('metric-avg-read').textContent = data.avg_read_time;
+                } catch (err) {
+                    console.error('Gagal memuat data grafik:', err);
+                }
+            });
+        });
+    }
+
+    if (typeof window.Chart !== 'undefined') {
+        initDashboardChart();
+    } else {
+        window.addEventListener('chartjs:ready', initDashboardChart, { once: true });
+    }
 });
 </script>
 @endpush

@@ -109,6 +109,7 @@ class DashboardController extends Controller
                 'today_visits' => $todayVisits,
                 'unread_messages' => $unreadMessages,
             ],
+            'unreadMessagesCount' => $unreadMessages,
             'activeRange' => $range,
             'analytics' => $analytics,
             'topCaseStudies' => $topCaseStudies,
@@ -197,14 +198,16 @@ class DashboardController extends Controller
                 : "DATE_FORMAT(viewed_at, '%Y-%m-%d')";
         }
 
-        // Agregasi langsung di database (hanya mengembalikan 7–30 baris, bukan ribuan baris)
-        $grouped = PageView::selectRaw("{$bucketExpr} as bucket, COUNT(*) as total")
+        // Agregasi tunggal di database untuk count per bucket + rata-rata durasi baca
+        $bucketRows = PageView::selectRaw("{$bucketExpr} as bucket, COUNT(*) as total, COALESCE(SUM(read_seconds), 0) as sum_seconds")
             ->where('viewed_at', '>=', $start)
             ->groupBy('bucket')
-            ->pluck('total', 'bucket');
+            ->get();
 
-        $avgRaw = PageView::where('viewed_at', '>=', $start)->avg('read_seconds');
-        $avgSeconds = $avgRaw ? (int) round((float) $avgRaw) : 270;
+        $grouped = $bucketRows->pluck('total', 'bucket');
+        $totalRows = (int) $bucketRows->sum('total');
+        $totalReadSeconds = (int) $bucketRows->sum('sum_seconds');
+        $avgSeconds = $totalRows > 0 ? (int) round($totalReadSeconds / $totalRows) : 270;
 
         if ($range === 'today') {
             $maxHour = (int) $now->format('G');

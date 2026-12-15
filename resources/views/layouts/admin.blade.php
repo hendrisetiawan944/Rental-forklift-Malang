@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    @include('partials.vite-or-cdn', ['includeCharts' => true])
+    @include('partials.vite-or-cdn', ['includeCharts' => request()->routeIs('admin.dashboard')])
 </head>
 <body data-page-type="admin" class="bg-[#F8FAFC] text-slate-800 antialiased">
     <div class="min-h-screen w-full">

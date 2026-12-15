@@ -35,41 +35,18 @@ class HomeController extends Controller
             ->take(12)
             ->get();
 
-        $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at'];
+        $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'show_on_home', 'published_at', 'created_at'];
 
-        $latestNews = Post::select($postListColumns)
+        // Ambil berita & artikel dalam 1 query tunggal (prioritas show_on_home lalu terbaru)
+        $recentPosts = Post::select($postListColumns)
             ->published()
-            ->news()
-            ->where('show_on_home', true)
+            ->orderByDesc('show_on_home')
             ->orderByDesc('published_at')
-            ->take(3)
+            ->take(24)
             ->get();
 
-        if ($latestNews->count() < 3) {
-            $latestNews = Post::select($postListColumns)
-                ->published()
-                ->news()
-                ->orderByDesc('published_at')
-                ->take(3)
-                ->get();
-        }
-
-        $latestArticles = Post::select($postListColumns)
-            ->published()
-            ->articles()
-            ->where('show_on_home', true)
-            ->orderByDesc('published_at')
-            ->take(3)
-            ->get();
-
-        if ($latestArticles->count() < 3) {
-            $latestArticles = Post::select($postListColumns)
-                ->published()
-                ->articles()
-                ->orderByDesc('published_at')
-                ->take(3)
-                ->get();
-        }
+        $latestNews = $recentPosts->where('type', 'news')->take(3)->values();
+        $latestArticles = $recentPosts->where('type', 'article')->take(3)->values();
 
         return view('frontend.home', [
             'segments' => self::SEGMENTS,
@@ -125,18 +102,27 @@ class HomeController extends Controller
         $caseStudy = $query->firstOrFail();
 
         if ($caseStudy->status === 'published') {
-            $caseStudy->increment('views_count');
+            $ip = $request->ip();
+            $ua = substr((string) $request->userAgent(), 0, 255);
+            $csId = $caseStudy->id;
+            $csSlug = $caseStudy->slug;
+            $csCatId = $caseStudy->category_id;
+            $readSec = max(120, ($caseStudy->read_time ?: 6) * 45);
 
-            PageView::create([
-                'viewable_type' => CarCaseStudy::class,
-                'viewable_id' => $caseStudy->id,
-                'path' => '/studi-kasus/' . $caseStudy->slug,
-                'category_id' => $caseStudy->category_id,
-                'read_seconds' => max(120, ($caseStudy->read_time ?: 6) * 45),
-                'ip_address' => $request->ip(),
-                'user_agent' => substr((string) $request->userAgent(), 0, 255),
-                'viewed_at' => now(),
-            ]);
+            defer(function () use ($csId, $csSlug, $csCatId, $readSec, $ip, $ua) {
+                CarCaseStudy::where('id', $csId)->increment('views_count');
+
+                PageView::create([
+                    'viewable_type' => CarCaseStudy::class,
+                    'viewable_id' => $csId,
+                    'path' => '/studi-kasus/' . $csSlug,
+                    'category_id' => $csCatId,
+                    'read_seconds' => $readSec,
+                    'ip_address' => $ip,
+                    'user_agent' => $ua,
+                    'viewed_at' => now(),
+                ]);
+            });
         }
 
         $related = CarCaseStudy::select(['id', 'name', 'slug', 'segment', 'transmission', 'capacity', 'featured_image'])
@@ -208,18 +194,27 @@ class HomeController extends Controller
         $post = $query->firstOrFail();
 
         if ($post->status === 'published') {
-            $post->increment('views_count');
+            $ip = $request->ip();
+            $ua = substr((string) $request->userAgent(), 0, 255);
+            $postId = $post->id;
+            $postPath = ($post->type === 'news' ? '/berita/' : '/artikel/') . $post->slug;
+            $postCatId = $post->category_id;
+            $readSec = max(90, ($post->read_time ?: 5) * 42);
 
-            PageView::create([
-                'viewable_type' => Post::class,
-                'viewable_id' => $post->id,
-                'path' => ($post->type === 'news' ? '/berita/' : '/artikel/') . $post->slug,
-                'category_id' => $post->category_id,
-                'read_seconds' => max(90, ($post->read_time ?: 5) * 42),
-                'ip_address' => $request->ip(),
-                'user_agent' => substr((string) $request->userAgent(), 0, 255),
-                'viewed_at' => now(),
-            ]);
+            defer(function () use ($postId, $postPath, $postCatId, $readSec, $ip, $ua) {
+                Post::where('id', $postId)->increment('views_count');
+
+                PageView::create([
+                    'viewable_type' => Post::class,
+                    'viewable_id' => $postId,
+                    'path' => $postPath,
+                    'category_id' => $postCatId,
+                    'read_seconds' => $readSec,
+                    'ip_address' => $ip,
+                    'user_agent' => $ua,
+                    'viewed_at' => now(),
+                ]);
+            });
         }
 
         $related = Post::select(['id', 'type', 'title', 'slug', 'featured_image', 'published_at', 'created_at'])

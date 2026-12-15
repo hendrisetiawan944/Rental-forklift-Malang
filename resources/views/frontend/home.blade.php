@@ -56,6 +56,8 @@
                     <div class="rounded-2xl overflow-hidden border border-slate-200/80 ring-1 ring-slate-900/5 bg-slate-100 shadow-md">
                         <img src="/images/hero-car.jpg"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                             fetchpriority="high"
+                             decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
                              class="w-full h-[270px] sm:h-[350px] object-cover">
                     </div>
@@ -99,6 +101,8 @@
                         <a href="{{ route('case-studies.show', $cs->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
                             <img src="{{ $cs->image_url }}"
                                  alt="{{ $cs->name }}"
+                                 loading="lazy"
+                                 decoding="async"
                                  onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                                  class="w-full h-full object-cover hover:scale-102 transition duration-500">
                         </a>
@@ -174,7 +178,7 @@
                 @forelse($latestNews as $news)
                     <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden hover:border-blue-200/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
                         <a href="{{ route('news.show', $news->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
-                            <img src="{{ $news->image_url }}" alt="{{ $news->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
+                            <img src="{{ $news->image_url }}" alt="{{ $news->title }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
                         </a>
                         <div class="p-5 flex-1 flex flex-col">
                             <time datetime="{{ optional($news->published_at)->toDateString() }}" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 font-medium mb-2">
@@ -224,7 +228,7 @@
                 @forelse($latestArticles as $article)
                     <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden hover:border-blue-200/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
                         <a href="{{ route('articles.show', $article->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
-                            <img src="{{ $article->image_url }}" alt="{{ $article->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
+                            <img src="{{ $article->image_url }}" alt="{{ $article->title }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
                         </a>
                         <div class="p-5 flex-1 flex flex-col">
                             <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug mb-2">
