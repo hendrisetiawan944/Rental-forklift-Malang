@@ -539,5 +539,8 @@ class DatabaseSeeder extends Seeder
                 PageView::insert($chunk);
             }
         }
+
+        // 8. Seeder 3 Berita & 3 Artikel Otomotif Terpercaya (idempoten)
+        $this->call(NewsAndArticleSeeder::class);
     }
 }

@@ -333,4 +333,46 @@ class RentalMobilMalangTest extends TestCase
         // Daftar berita publik langsung menampilkan berita baru
         $this->get('/berita')->assertOk()->assertSee('Berita Baru Cache Test');
     }
+
+    public function test_news_and_article_seeder_is_idempotent_and_populates_six_posts(): void
+    {
+        $slugs = [
+            'toyota-kijang-innova-zenix-hybrid-mpv-keluarga-indonesia',
+            'honda-brio-tetap-jadi-andalan-segmen-city-car-kompak',
+            'suv-7-seater-ladder-frame-pilihan-tangguh-jalur-pegunungan',
+            'panduan-memilih-mobil-keluarga-7-seater-kota-dan-pegunungan',
+            'pengecekan-komponen-wajib-mobil-sebelum-perjalanan-jauh',
+            'teknik-berkendara-hemat-bbm-eco-driving-harian-dan-tol',
+        ];
+
+        $initialPostCount = Post::count();
+        $initialCategoryCount = Category::count();
+        $initialTagCount = Tag::count();
+
+        // Jalankan seeder lagi — tidak boleh menambah duplikasi
+        $this->seed(\Database\Seeders\NewsAndArticleSeeder::class);
+
+        $this->assertSame($initialPostCount, Post::count());
+        $this->assertSame($initialCategoryCount, Category::count());
+        $this->assertSame($initialTagCount, Tag::count());
+
+        $seededPosts = Post::with('tags', 'category')->whereIn('slug', $slugs)->get();
+        $this->assertCount(6, $seededPosts);
+        $this->assertSame(3, $seededPosts->where('type', 'news')->count());
+        $this->assertSame(3, $seededPosts->where('type', 'article')->count());
+
+        foreach ($seededPosts as $post) {
+            $this->assertSame('published', $post->status);
+            $this->assertTrue($post->show_on_home);
+            $this->assertNotNull($post->published_at);
+            $this->assertNotNull($post->category);
+            $this->assertGreaterThan(0, $post->tags->count());
+            $this->assertStringStartsWith('images/', (string) $post->featured_image);
+        }
+
+        // Pastikan 4 kategori utama tersedia
+        foreach (['city-car', 'mobil-keluarga-mpv', 'suv-premium', 'mobil-mewah-luxury'] as $catSlug) {
+            $this->assertDatabaseHas('categories', ['slug' => $catSlug]);
+        }
+    }
 }
