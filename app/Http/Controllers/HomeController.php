@@ -254,15 +254,44 @@ class HomeController extends Controller
             });
         }
 
-        $related = PublicCache::remember('post_related_' . $post->type, ['exclude' => $post->id], 90, function () use ($post) {
-            return Post::select(['id', 'type', 'title', 'slug', 'featured_image', 'published_at', 'created_at'])
-                ->published()
-                ->where('type', $post->type)
-                ->where('id', '!=', $post->id)
-                ->orderByDesc('published_at')
-                ->take(3)
-                ->get();
-        });
+        $related = PublicCache::remember(
+            'post_related_' . $post->type,
+            ['exclude' => $post->id, 'cat' => $post->category_id],
+            90,
+            function () use ($post) {
+                $limit = 6;
+                $columns = ['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at', 'type', 'category_id'];
+
+                $sameCategory = collect();
+                if ($post->category_id) {
+                    $sameCategory = Post::select($columns)
+                        ->published()
+                        ->where('type', $post->type)
+                        ->where('category_id', $post->category_id)
+                        ->where('id', '!=', $post->id)
+                        ->orderByDesc('published_at')
+                        ->take($limit)
+                        ->get();
+                }
+
+                $remaining = $limit - $sameCategory->count();
+                if ($remaining <= 0) {
+                    return $sameCategory;
+                }
+
+                $excludeIds = $sameCategory->pluck('id')->push($post->id)->all();
+
+                $fallbackLatest = Post::select($columns)
+                    ->published()
+                    ->where('type', $post->type)
+                    ->whereNotIn('id', $excludeIds)
+                    ->orderByDesc('published_at')
+                    ->take($remaining)
+                    ->get();
+
+                return $sameCategory->concat($fallbackLatest)->values();
+            }
+        );
 
         return view('frontend.posts.show', [
             'post' => $post,
