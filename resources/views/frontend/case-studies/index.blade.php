@@ -42,7 +42,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($caseStudies as $cs)
-                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-blue-200 transition flex flex-col">
+                <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
                     <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
                         <img src="{{ $cs->image_url }}" alt="{{ $cs->name }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-blue-600 text-white">{{ $cs->segment }}</span>
@@ -71,8 +71,17 @@
                     </div>
                 </article>
             @empty
-                <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
-                    Tidak ditemukan studi kasus yang sesuai dengan pencarian Anda.
+                <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300/90 py-14 px-6 text-center shadow-xs">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800">Studi Kasus Tidak Ditemukan</p>
+                    <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Belum ada data studi kasus mobil yang cocok dengan filter atau kata kunci Anda.</p>
+                    @if($search || ($activeSegment && $activeSegment !== 'Semua'))
+                        <a href="{{ route('case-studies.index') }}" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-blue-600 transition">
+                            Reset Pencarian &amp; Filter
+                        </a>
+                    @endif
                 </div>
             @endforelse
         </div>

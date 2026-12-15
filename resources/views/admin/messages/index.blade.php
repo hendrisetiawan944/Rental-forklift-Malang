@@ -64,8 +64,12 @@
                 </div>
             </div>
         @empty
-            <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
-                Belum ada pesan masuk dari pengunjung.
+            <div class="bg-white rounded-2xl border border-dashed border-slate-300/90 py-12 px-6 text-center shadow-xs">
+                <div class="w-11 h-11 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <p class="text-sm font-bold text-slate-800">Belum Ada Pesan Masuk</p>
+                <p class="text-xs text-slate-500 mt-1">Pertanyaan pengunjung dari formulir Hubungi Kami akan tampil di sini.</p>
             </div>
         @endforelse
     </div>

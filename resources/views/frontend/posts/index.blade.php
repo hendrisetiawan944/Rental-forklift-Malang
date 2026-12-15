@@ -44,7 +44,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             @forelse($posts as $post)
                 @php $postRoute = $post->type === 'news' ? route('news.show', $post->slug) : route('articles.show', $post->slug); @endphp
-                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-blue-200 transition flex flex-col">
+                <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
                     <a href="{{ $postRoute }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
                         <img src="{{ $post->image_url }}" alt="{{ $post->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
                     </a>
@@ -66,8 +66,17 @@
                     </div>
                 </article>
             @empty
-                <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
-                    Belum ada {{ $type === 'news' ? 'berita' : 'artikel' }} yang ditemukan.
+                <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300/90 py-14 px-6 text-center shadow-xs">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800">Belum Ada {{ $type === 'news' ? 'Berita' : 'Artikel' }} Ditemukan</p>
+                    <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Konten yang Anda cari belum tersedia atau tidak cocok dengan filter kategori saat ini.</p>
+                    @if($search || $activeCategory)
+                        <a href="{{ $type === 'news' ? route('news.index') : route('articles.index') }}" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-blue-600 transition">
+                            Reset Filter
+                        </a>
+                    @endif
                 </div>
             @endforelse
         </div>

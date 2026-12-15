@@ -29,7 +29,7 @@
 
     <!-- 4 Kartu Ringkasan Statistik -->
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Studi Kasus</span>
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -42,7 +42,7 @@
             </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Berita &amp; Artikel</span>
                 <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
@@ -55,7 +55,7 @@
             </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kategori &amp; Tag</span>
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -68,7 +68,7 @@
             </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Pembaca &amp; Kunjungan</span>
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -169,7 +169,10 @@
                         </div>
                     </div>
                 @empty
-                    <p class="text-sm text-slate-500">Belum ada data studi kasus.</p>
+                    <div class="rounded-xl border border-dashed border-slate-300/90 bg-slate-50/70 py-8 px-4 text-center">
+                        <p class="text-xs font-bold text-slate-700">Belum Ada Studi Kasus</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Tambahkan studi kasus mobil pertama Anda untuk mulai memantau pembaca.</p>
+                    </div>
                 @endforelse
             </div>
         </div>
@@ -222,7 +225,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-6 text-center text-slate-500">Belum ada berita atau artikel.</td>
+                                <td colspan="4" class="py-8">
+                                    <div class="rounded-xl border border-dashed border-slate-300/90 bg-slate-50/70 py-8 px-4 text-center">
+                                        <p class="text-xs font-bold text-slate-700">Belum Ada Berita atau Artikel</p>
+                                        <p class="text-[11px] text-slate-500 mt-1">Konten yang Anda buat atau perbarui akan tercatat di sini.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>

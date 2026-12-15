@@ -150,8 +150,14 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="py-12 text-center text-sm text-slate-500">
-                                Belum ada berita atau artikel yang ditemukan.
+                            <td colspan="6" class="p-8">
+                                <div class="rounded-xl border border-dashed border-slate-300/90 bg-slate-50/70 py-10 px-6 text-center">
+                                    <p class="text-sm font-bold text-slate-800">Belum Ada Berita atau Artikel</p>
+                                    <p class="text-xs text-slate-500 mt-1">Tambahkan konten baru atau reset filter untuk melihat seluruh publikasi.</p>
+                                    <a href="{{ route('admin.posts.create') }}" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition">
+                                        + Tambah Konten Baru
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @endforelse
