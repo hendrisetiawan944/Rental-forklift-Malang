@@ -54,24 +54,6 @@
                     </a>
                 </nav>
 
-                <!-- Tombol Aksi Kanan -->
-                <div class="hidden md:flex items-center gap-3">
-                    @auth
-                        <span class="text-xs font-semibold text-slate-700">Halo, {{ Str::words(auth()->user()->name, 1, '') }}</span>
-                        <form method="POST" action="{{ route('public.logout') }}">
-                            @csrf
-                            <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
-                                Keluar
-                            </button>
-                        </form>
-                    @else
-                        <a href="{{ route('public.login') }}"
-                           class="px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-blue-600 transition">
-                            Masuk / Daftar
-                        </a>
-                    @endauth
-                </div>
-
                 <!-- Mobile Hamburger -->
                 <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -88,16 +70,6 @@
             <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Berita</a>
             <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Artikel</a>
             <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Hubungi Kami</a>
-            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
-                @auth
-                    <form method="POST" action="{{ route('public.logout') }}">
-                        @csrf
-                        <button type="submit" class="w-full px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700">Keluar ({{ auth()->user()->name }})</button>
-                    </form>
-                @else
-                    <a href="{{ route('public.login') }}" class="w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700">Masuk / Daftar</a>
-                @endauth
-            </div>
         </div>
     </header>
 
