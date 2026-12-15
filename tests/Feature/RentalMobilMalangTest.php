@@ -215,4 +215,18 @@ class RentalMobilMalangTest extends TestCase
 
         $this->assertTrue(Hash::check('newpassword123', $admin->fresh()->password));
     }
+
+    public function test_https_form_action_when_behind_https_proxy(): void
+    {
+        $response = $this->withServerVariables([
+            'HTTP_HOST' => 'rentalmobilmalang.vercel.app',
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+            'HTTP_X_FORWARDED_HOST' => 'rentalmobilmalang.vercel.app',
+            'HTTP_X_FORWARDED_PORT' => '443',
+            'REMOTE_ADDR' => '10.0.0.1',
+        ])->get('/admin/login');
+
+        $response->assertOk()
+            ->assertSee('action="https://rentalmobilmalang.vercel.app/admin/login"', false);
+    }
 }
