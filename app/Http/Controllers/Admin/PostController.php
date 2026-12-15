@@ -141,7 +141,7 @@ class PostController extends Controller
             'title' => ['required', 'string', 'max:200'],
             'slug' => ['nullable', 'string', 'max:220'],
             'category_id' => ['nullable', 'exists:categories,id'],
-            'excerpt' => ['required', 'string', 'max:600'],
+            'excerpt' => ['required', 'string', 'max:500'],
             'content' => ['required', 'string'],
             'author_name' => ['required', 'string', 'max:120'],
             'read_time' => ['nullable', 'integer', 'min:1', 'max:60'],
@@ -154,6 +154,7 @@ class PostController extends Controller
         ], [
             'title.required' => 'Judul konten wajib diisi.',
             'excerpt.required' => 'Ringkasan / snippet wajib diisi.',
+            'excerpt.max' => 'Ringkasan / snippet maksimal 500 karakter.',
             'content.required' => 'Isi konten wajib diisi.',
             'author_name.required' => 'Nama penulis wajib diisi.',
             'featured_image.image' => 'Gambar utama harus berupa file gambar yang valid.',

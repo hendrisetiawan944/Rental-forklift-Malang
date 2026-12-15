@@ -133,10 +133,10 @@
                 <!-- 3. Ringkasan / Snippet -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label for="post-excerpt" class="block text-xs font-bold text-slate-700">Ringkasan / Snippet (Maks 150 Karakter)</label>
-                        <span id="excerpt-counter" class="text-[11px] text-slate-400">0 / 150</span>
+                        <label for="post-excerpt" class="block text-xs font-bold text-slate-700">Ringkasan / Snippet (Maks 500 Karakter)</label>
+                        <span id="excerpt-counter" class="text-[11px] text-slate-400">0 / 500</span>
                     </div>
-                    <textarea id="post-excerpt" name="excerpt" rows="3" required
+                    <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="500" required
                               placeholder="Tuliskan ringkasan singkat berita atau artikel edukasi otomotif yang akan tampil di beranda..."
                               class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">{{ old('excerpt', $post->excerpt) }}</textarea>
                 </div>
@@ -385,8 +385,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateCounter() {
         if (!excerptInput || !excerptCounter) return;
         const len = excerptInput.value.length;
-        excerptCounter.textContent = `${len} / 150`;
-        excerptCounter.classList.toggle('text-amber-600', len > 150);
+        excerptCounter.textContent = `${len} / 500`;
+        excerptCounter.classList.toggle('text-amber-600', len > 500);
     }
     updateCounter();
     excerptInput?.addEventListener('input', updateCounter);
