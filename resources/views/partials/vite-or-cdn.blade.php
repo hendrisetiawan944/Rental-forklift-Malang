@@ -30,6 +30,22 @@
         html {
             scroll-behavior: smooth;
         }
+        [data-page-transition] {
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+        }
+        [data-page-transition].page-leaving {
+            opacity: 0.35;
+            transform: translateY(6px);
+            pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            [data-page-transition],
+            [data-page-transition].page-leaving {
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
         .editorial-content {
             color: #334155;
             line-height: 1.8;
@@ -116,6 +132,22 @@
 
                 if (reduced) return;
 
+                const pageRoot = document.querySelector('[data-page-transition]');
+                if (pageRoot) {
+                    pageRoot.classList.remove('page-leaving');
+                    const enterAnim = animate(
+                        pageRoot,
+                        { opacity: [0, 1], y: [12, 0] },
+                        { duration: 0.38, easing: [0.22, 1, 0.36, 1] }
+                    );
+                    enterAnim.finished
+                        .then(() => {
+                            pageRoot.style.opacity = '';
+                            pageRoot.style.transform = '';
+                        })
+                        .catch(() => {});
+                }
+
                 document.querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]').forEach((el) => {
                     press(el, (t) => {
                         animate(t, { scale: 0.98 }, { duration: 0.1, easing: 'ease-out' });
@@ -164,11 +196,7 @@
         };
 
         const schedule = () => {
-            if ('requestIdleCallback' in window) {
-                window.requestIdleCallback(startCdnMotion, { timeout: 300 });
-            } else {
-                window.requestAnimationFrame(startCdnMotion);
-            }
+            window.requestAnimationFrame(startCdnMotion);
         };
 
         if (document.readyState === 'loading') {

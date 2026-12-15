@@ -198,7 +198,7 @@
             </header>
 
             <!-- Konten Utama (Full Width) -->
-            <main class="flex-1 w-full max-w-none px-4 sm:px-6 lg:px-8 py-6">
+            <main class="flex-1 w-full max-w-none px-4 sm:px-6 lg:px-8 py-6" data-page-transition>
                 <!-- Breadcrumb Halaman -->
                 @hasSection('breadcrumb')
                     <nav class="text-xs text-slate-500 mb-2 flex items-center flex-wrap gap-1" aria-label="Breadcrumb">

@@ -92,7 +92,7 @@
     @endif
 
     <!-- Main Content -->
-    <main class="flex-1">
+    <main class="flex-1" data-page-transition>
         @yield('content')
     </main>
 

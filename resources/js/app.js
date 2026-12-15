@@ -18,14 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Inisialisasi animasi non-blocking agar tidak menahan initial paint
-    const startAnimations = () => {
+    // Inisialisasi animasi masuk halaman & interaksi secara responsif tanpa memblokir initial paint
+    window.requestAnimationFrame(() => {
         import('./animations').then(({ initAnimations }) => initAnimations());
-    };
-
-    if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(startAnimations, { timeout: 250 });
-    } else {
-        window.requestAnimationFrame(startAnimations);
-    }
+    });
 });

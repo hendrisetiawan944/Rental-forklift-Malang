@@ -44,7 +44,7 @@
     </div>
 
     <!-- Kartu Login Terpusat dengan Aksen Garis Biru Atas -->
-    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200/90 shadow-md shadow-slate-900/5 overflow-hidden">
+    <div data-page-transition class="w-full max-w-md bg-white rounded-2xl border border-slate-200/90 shadow-md shadow-slate-900/5 overflow-hidden">
         <div class="h-1 w-full bg-blue-600"></div>
 
         <div class="p-6 sm:p-8">

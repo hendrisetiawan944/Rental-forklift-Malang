@@ -41,6 +41,34 @@ export async function initAnimations() {
         return;
     }
 
+    // 0. Animasi Masuk Halaman (Page Enter) — halus, singkat & natural
+    const pageRoot = document.querySelector('[data-page-transition]');
+    if (pageRoot) {
+        pageRoot.classList.remove('page-leaving');
+        const enterAnim = animate(
+            pageRoot,
+            { opacity: [0, 1], y: [12, 0] },
+            { duration: 0.38, easing: [0.22, 1, 0.36, 1] }
+        );
+        enterAnim.finished
+            .then(() => {
+                pageRoot.style.opacity = '';
+                pageRoot.style.transform = '';
+            })
+            .catch(() => {});
+    }
+
+    // Pastikan state visual bersih ketika halaman dipulihkan dari bfcache
+    window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        const root = document.querySelector('[data-page-transition]');
+        if (root) {
+            root.classList.remove('page-leaving');
+            root.style.opacity = '';
+            root.style.transform = '';
+        }
+    });
+
     // 1. Motion Micro-Interactions (ringan & instan di semua halaman)
     document
         .querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]')

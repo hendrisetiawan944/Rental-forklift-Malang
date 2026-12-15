@@ -14,6 +14,26 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Transisi keluar halus saat berpindah halaman internal */
+[data-page-transition] {
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+[data-page-transition].page-leaving {
+    opacity: 0.35;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-page-transition],
+    [data-page-transition].page-leaving {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* Editorial rich-text content styling */
 .editorial-content {
     color: #334155;
