@@ -8,17 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn')
-    <style>
-        .login-surface {
-            background-color: #f8fafc;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.06), transparent 48%),
-                radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
-            background-size: 100% 100%, 24px 24px;
-        }
-    </style>
 </head>
-<body class="login-surface text-slate-800 antialiased min-h-screen flex items-center justify-center px-4 py-10">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center px-4 py-10">
     <!-- Overlay Loading Transisi Saat Masuk ke Panel Admin -->
     <div id="admin-login-overlay"
          class="fixed inset-0 z-50 hidden items-center justify-center bg-white/95 backdrop-blur-sm px-4"
