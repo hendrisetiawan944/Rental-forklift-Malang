@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Support\ImageUploadHelper;
+use App\Support\PublicCache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -92,6 +93,7 @@ class PostController extends Controller
 
         $post = Post::create($data);
         $post->tags()->sync($request->input('tags', []));
+        PublicCache::flush();
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $post->title . '" berhasil disimpan.');
@@ -122,6 +124,7 @@ class PostController extends Controller
 
         $post->update($data);
         $post->tags()->sync($request->input('tags', []));
+        PublicCache::flush();
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $post->title . '" berhasil diperbarui.');
@@ -132,6 +135,7 @@ class PostController extends Controller
         $title = $post->title;
         $this->deleteOldUploadedImage($post->featured_image);
         $post->delete();
+        PublicCache::flush();
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $title . '" berhasil dihapus.');

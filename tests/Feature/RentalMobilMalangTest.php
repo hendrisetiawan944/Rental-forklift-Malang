@@ -309,4 +309,28 @@ class RentalMobilMalangTest extends TestCase
             putenv('VERCEL');
         }
     }
+
+    public function test_public_listing_cache_invalidates_when_admin_creates_post(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $category = Category::firstOrFail();
+
+        // Hangatkan cache daftar berita publik
+        $this->get('/berita')->assertOk()->assertDontSee('Berita Baru Cache Test');
+
+        // Admin menambah berita baru -> harus otomatis flush cache publik
+        $this->actingAs($admin)->post('/admin/konten', [
+            'type' => 'news',
+            'title' => 'Berita Baru Cache Test',
+            'category_id' => $category->id,
+            'excerpt' => 'Ringkasan berita uji invalidasi cache.',
+            'content' => '<p>Konten berita uji cache.</p>',
+            'author_name' => 'Tim Redaksi',
+            'read_time' => 4,
+            'status' => 'published',
+        ])->assertRedirect(route('admin.posts.index'));
+
+        // Daftar berita publik langsung menampilkan berita baru
+        $this->get('/berita')->assertOk()->assertSee('Berita Baru Cache Test');
+    }
 }

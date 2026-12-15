@@ -67,6 +67,8 @@
                 <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
                     <img src="{{ $caseStudy->image_url }}"
                          alt="{{ $caseStudy->name }}"
+                         fetchpriority="high"
+                         decoding="async"
                          onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                          class="w-full aspect-[16/10] object-cover">
                 </div>
@@ -311,7 +313,7 @@
                         <a href="{{ route('case-studies.show', $rel->slug) }}"
                            class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-blue-300 hover:shadow-sm transition group">
                             <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                                <img src="{{ $rel->image_url }}" alt="{{ $rel->name }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover group-hover:scale-103 transition duration-500">
+                                <img src="{{ $rel->image_url }}" alt="{{ $rel->name }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover group-hover:scale-103 transition duration-500">
                             </div>
                             <div class="p-4">
                                 <span class="text-xs font-bold text-blue-600">{{ $rel->segment }}</span>

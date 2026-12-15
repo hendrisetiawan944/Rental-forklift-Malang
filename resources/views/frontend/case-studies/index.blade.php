@@ -44,7 +44,7 @@
             @forelse($caseStudies as $cs)
                 <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
                     <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                        <img src="{{ $cs->image_url }}" alt="{{ $cs->name }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
+                        <img src="{{ $cs->image_url }}" alt="{{ $cs->name }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-blue-600 text-white">{{ $cs->segment }}</span>
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-slate-800 border border-slate-200">
                             &#9733; {{ number_format($cs->rating, 1) }}

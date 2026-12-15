@@ -7,6 +7,7 @@ use App\Models\CarCaseStudy;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Support\ImageUploadHelper;
+use App\Support\PublicCache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -91,6 +92,7 @@ class CaseStudyController extends Controller
 
         $caseStudy = CarCaseStudy::create($data);
         $caseStudy->tags()->sync($request->input('tags', []));
+        PublicCache::flush();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $caseStudy->name . '" berhasil ditambahkan.');
@@ -122,6 +124,7 @@ class CaseStudyController extends Controller
 
         $caseStudy->update($data);
         $caseStudy->tags()->sync($request->input('tags', []));
+        PublicCache::flush();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $caseStudy->name . '" berhasil diperbarui.');
@@ -132,6 +135,7 @@ class CaseStudyController extends Controller
         $name = $caseStudy->name;
         $this->deleteOldUploadedImage($caseStudy->featured_image);
         $caseStudy->delete();
+        PublicCache::flush();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $name . '" berhasil dihapus.');

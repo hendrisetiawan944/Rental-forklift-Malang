@@ -46,7 +46,7 @@
                 @php $postRoute = $post->type === 'news' ? route('news.show', $post->slug) : route('articles.show', $post->slug); @endphp
                 <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
                     <a href="{{ $postRoute }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
-                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
+                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
                     </a>
                     <div class="p-5 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs text-slate-500 mb-2.5">

@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\PageView;
 use App\Models\Post;
+use App\Support\PublicCache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -25,63 +26,80 @@ class HomeController extends Controller
     {
         $activeSegment = $request->query('segmen', 'Semua');
 
-        $caseStudies = CarCaseStudy::select([
-            'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
-            'founder', 'founded_year', 'summary', 'featured_image', 'is_featured', 'views_count',
-        ])
-            ->published()
-            ->orderByDesc('is_featured')
-            ->orderByDesc('views_count')
-            ->take(12)
-            ->get();
+        $payload = PublicCache::remember('home_page', [], 90, function () {
+            $caseStudies = CarCaseStudy::select([
+                'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
+                'founder', 'founded_year', 'summary', 'featured_image', 'is_featured', 'views_count',
+            ])
+                ->published()
+                ->orderByDesc('is_featured')
+                ->orderByDesc('views_count')
+                ->take(12)
+                ->get();
 
-        $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'show_on_home', 'published_at', 'created_at'];
+            $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'show_on_home', 'published_at', 'created_at'];
 
-        // Ambil berita & artikel dalam 1 query tunggal (prioritas show_on_home lalu terbaru)
-        $recentPosts = Post::select($postListColumns)
-            ->published()
-            ->orderByDesc('show_on_home')
-            ->orderByDesc('published_at')
-            ->take(24)
-            ->get();
+            $recentPosts = Post::select($postListColumns)
+                ->published()
+                ->orderByDesc('show_on_home')
+                ->orderByDesc('published_at')
+                ->take(24)
+                ->get();
 
-        $latestNews = $recentPosts->where('type', 'news')->take(3)->values();
-        $latestArticles = $recentPosts->where('type', 'article')->take(3)->values();
+            return [
+                'caseStudies' => $caseStudies,
+                'latestNews' => $recentPosts->where('type', 'news')->take(3)->values(),
+                'latestArticles' => $recentPosts->where('type', 'article')->take(3)->values(),
+            ];
+        });
 
         return view('frontend.home', [
             'segments' => self::SEGMENTS,
             'activeSegment' => $activeSegment,
-            'caseStudies' => $caseStudies,
-            'latestNews' => $latestNews,
-            'latestArticles' => $latestArticles,
+            'caseStudies' => $payload['caseStudies'],
+            'latestNews' => $payload['latestNews'],
+            'latestArticles' => $payload['latestArticles'],
         ]);
     }
 
     public function caseStudies(Request $request): View
     {
-        $segment = $request->query('segmen', 'Semua');
+        $segment = (string) $request->query('segmen', 'Semua');
         $search = trim((string) $request->query('q', ''));
+        $page = max(1, (int) $request->query('page', 1));
+        $ttl = $search === '' ? 90 : 60;
 
-        $query = CarCaseStudy::select([
-            'id', 'category_id', 'name', 'slug', 'brand', 'segment', 'transmission',
-            'capacity', 'rating', 'founder', 'founded_year', 'summary', 'featured_image',
-            'is_featured', 'views_count',
-        ])->published();
+        $caseStudies = PublicCache::remember(
+            'case_studies_index',
+            ['segmen' => $segment, 'q' => $search, 'page' => $page],
+            $ttl,
+            function () use ($segment, $search) {
+                $query = CarCaseStudy::select([
+                    'id', 'name', 'slug', 'segment', 'transmission',
+                    'capacity', 'rating', 'founder', 'founded_year', 'summary', 'featured_image',
+                    'views_count',
+                ])->published();
 
-        if ($segment !== 'Semua' && $segment !== '') {
-            $query->where('segment', $segment);
-        }
+                if ($segment !== 'Semua' && $segment !== '') {
+                    $query->where('segment', $segment);
+                }
 
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('brand', 'like', "%{$search}%")
-                    ->orWhere('summary', 'like', "%{$search}%")
-                    ->orWhere('transmission', 'like', "%{$search}%");
-            });
-        }
+                if ($search !== '') {
+                    $query->where(function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('brand', 'like', "%{$search}%")
+                            ->orWhere('summary', 'like', "%{$search}%")
+                            ->orWhere('transmission', 'like', "%{$search}%");
+                    });
+                }
 
-        $caseStudies = $query->orderByDesc('is_featured')->orderByDesc('views_count')->paginate(9)->withQueryString();
+                return $query->orderByDesc('is_featured')
+                    ->orderByDesc('views_count')
+                    ->paginate(9);
+            }
+        );
+
+        $caseStudies->appends($request->query());
 
         return view('frontend.case-studies.index', [
             'segments' => self::SEGMENTS,
@@ -93,7 +111,7 @@ class HomeController extends Controller
 
     public function showCaseStudy(string $slug, Request $request): View
     {
-        $query = CarCaseStudy::with(['category', 'tags'])->where('slug', $slug);
+        $query = CarCaseStudy::with(['category:id,name,slug', 'tags:id,name,slug'])->where('slug', $slug);
 
         if (! auth()->check() || ! auth()->user()->isAdmin()) {
             $query->published();
@@ -125,12 +143,14 @@ class HomeController extends Controller
             });
         }
 
-        $related = CarCaseStudy::select(['id', 'name', 'slug', 'segment', 'transmission', 'capacity', 'featured_image'])
-            ->published()
-            ->where('id', '!=', $caseStudy->id)
-            ->orderByDesc('views_count')
-            ->take(3)
-            ->get();
+        $related = PublicCache::remember('case_study_related', ['exclude' => $caseStudy->id], 90, function () use ($caseStudy) {
+            return CarCaseStudy::select(['id', 'name', 'slug', 'segment', 'transmission', 'capacity', 'featured_image'])
+                ->published()
+                ->where('id', '!=', $caseStudy->id)
+                ->orderByDesc('views_count')
+                ->take(3)
+                ->get();
+        });
 
         return view('frontend.case-studies.show', [
             'caseStudy' => $caseStudy,
@@ -151,26 +171,43 @@ class HomeController extends Controller
     protected function renderPostIndex(Request $request, string $type, string $heading, string $subheading): View
     {
         $search = trim((string) $request->query('q', ''));
-        $categorySlug = $request->query('kategori', '');
+        $categorySlug = (string) $request->query('kategori', '');
+        $page = max(1, (int) $request->query('page', 1));
+        $ttl = $search === '' ? 90 : 60;
 
-        $query = Post::select([
-            'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
-            'read_time', 'published_at', 'created_at',
-        ])->with('category:id,name,slug')->published()->where('type', $type);
+        $posts = PublicCache::remember(
+            'posts_index_' . $type,
+            ['kategori' => $categorySlug, 'q' => $search, 'page' => $page],
+            $ttl,
+            function () use ($type, $search, $categorySlug) {
+                $query = Post::select([
+                    'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
+                    'read_time', 'published_at', 'created_at',
+                ])->with('category:id,name,slug')->published()->where('type', $type);
 
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('excerpt', 'like', "%{$search}%");
-            });
-        }
+                if ($search !== '') {
+                    $query->where(function ($q) use ($search) {
+                        $q->where('title', 'like', "%{$search}%")
+                            ->orWhere('excerpt', 'like', "%{$search}%");
+                    });
+                }
 
-        if ($categorySlug !== '') {
-            $query->whereHas('category', fn ($q) => $q->where('slug', $categorySlug));
-        }
+                if ($categorySlug !== '') {
+                    $query->whereHas('category', fn ($q) => $q->where('slug', $categorySlug));
+                }
 
-        $posts = $query->orderByDesc('published_at')->paginate(9)->withQueryString();
-        $categories = Category::whereIn('type', ['post', 'all'])->orderBy('name')->get();
+                return $query->orderByDesc('published_at')->paginate(9);
+            }
+        );
+
+        $posts->appends($request->query());
+
+        $categories = PublicCache::remember('post_categories', [], 120, function () {
+            return Category::select(['id', 'name', 'slug'])
+                ->whereIn('type', ['post', 'all'])
+                ->orderBy('name')
+                ->get();
+        });
 
         return view('frontend.posts.index', [
             'type' => $type,
@@ -185,7 +222,7 @@ class HomeController extends Controller
 
     public function showPost(string $slug, Request $request): View
     {
-        $query = Post::with(['category', 'tags'])->where('slug', $slug);
+        $query = Post::with(['category:id,name,slug', 'tags:id,name,slug'])->where('slug', $slug);
 
         if (! auth()->check() || ! auth()->user()->isAdmin()) {
             $query->published();
@@ -217,13 +254,15 @@ class HomeController extends Controller
             });
         }
 
-        $related = Post::select(['id', 'type', 'title', 'slug', 'featured_image', 'published_at', 'created_at'])
-            ->published()
-            ->where('type', $post->type)
-            ->where('id', '!=', $post->id)
-            ->orderByDesc('published_at')
-            ->take(3)
-            ->get();
+        $related = PublicCache::remember('post_related_' . $post->type, ['exclude' => $post->id], 90, function () use ($post) {
+            return Post::select(['id', 'type', 'title', 'slug', 'featured_image', 'published_at', 'created_at'])
+                ->published()
+                ->where('type', $post->type)
+                ->where('id', '!=', $post->id)
+                ->orderByDesc('published_at')
+                ->take(3)
+                ->get();
+        });
 
         return view('frontend.posts.show', [
             'post' => $post,
