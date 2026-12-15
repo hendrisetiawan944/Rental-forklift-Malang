@@ -87,7 +87,11 @@ class CarCaseStudy extends Model
 
         $raw = str_replace('\\', '/', trim($this->featured_image));
 
-        if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+        if (
+            str_starts_with($raw, 'data:image/')
+            || str_starts_with($raw, 'http://')
+            || str_starts_with($raw, 'https://')
+        ) {
             return $raw;
         }
 

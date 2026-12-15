@@ -11,6 +11,7 @@ use App\Models\Tag;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -228,5 +229,84 @@ class RentalMobilMalangTest extends TestCase
 
         $response->assertOk()
             ->assertSee('action="https://rentalmobilmalang.vercel.app/admin/login"', false);
+    }
+
+    public function test_image_upload_uses_data_uri_on_vercel_read_only_filesystem(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $category = Category::firstOrFail();
+
+        putenv('VERCEL=1');
+
+        try {
+            $this->actingAs($admin);
+
+            $sampleImage = UploadedFile::fake()->createWithContent(
+                'mobil.jpg',
+                file_get_contents(public_path('images/cars/honda-brio.jpg'))
+            );
+
+            $this->post('/admin/studi-kasus', [
+                'name' => 'Suzuki Ertiga Hybrid',
+                'brand' => 'Suzuki',
+                'segment' => 'MPV / Keluarga',
+                'category_id' => $category->id,
+                'transmission' => '4-Speed AT',
+                'capacity' => '7 Penumpang',
+                'engine' => '1.5L Smart Hybrid',
+                'fuel_type' => 'Hybrid / Bensin',
+                'drivetrain' => 'FWD',
+                'rating' => 4.5,
+                'read_time' => 6,
+                'author_name' => 'Tim Redaksi',
+                'summary' => 'MPV keluarga mild hybrid yang ekonomis.',
+                'founder' => 'Michio Suzuki',
+                'founded_year' => '1909',
+                'history_founding' => 'Sejarah Suzuki.',
+                'history_evolution' => 'Evolusi Ertiga.',
+                'tech_transmission' => 'AT konvensional halus.',
+                'tech_engine' => 'Mesin K15B + ISG.',
+                'tech_fuel' => 'Irit hingga 17 km/liter.',
+                'tech_chassis' => 'Platform HEARTECT.',
+                'pros' => ['Irit BBM'],
+                'cons' => ['Transmisi 4-percepatan'],
+                'conclusion' => 'Cocok untuk keluarga harian.',
+                'status' => 'published',
+                'featured_image' => $sampleImage,
+            ])->assertRedirect(route('admin.case-studies.index'));
+
+            $cs = CarCaseStudy::where('name', 'Suzuki Ertiga Hybrid')->firstOrFail();
+            $this->assertStringStartsWith('data:image/', $cs->featured_image);
+            $this->assertSame($cs->featured_image, $cs->image_url);
+
+            // Hapus kembali — tidak boleh error filesystem
+            $this->delete('/admin/studi-kasus/' . $cs->id)->assertRedirect(route('admin.case-studies.index'));
+
+            // Uji juga upload pada PostController
+            $samplePostImage = UploadedFile::fake()->createWithContent(
+                'berita.jpg',
+                file_get_contents(public_path('images/posts/malang-road.jpg'))
+            );
+
+            $this->post('/admin/konten', [
+                'type' => 'news',
+                'title' => 'Uji Upload Gambar Vercel',
+                'category_id' => $category->id,
+                'excerpt' => 'Ringkasan uji upload gambar tanpa tulis ke public.',
+                'content' => '<p>Isi berita uji upload.</p>',
+                'author_name' => 'Tim Redaksi',
+                'read_time' => 4,
+                'status' => 'published',
+                'featured_image' => $samplePostImage,
+            ])->assertRedirect(route('admin.posts.index'));
+
+            $post = Post::where('title', 'Uji Upload Gambar Vercel')->firstOrFail();
+            $this->assertStringStartsWith('data:image/', $post->featured_image);
+            $this->assertSame($post->featured_image, $post->image_url);
+
+            $this->delete('/admin/konten/' . $post->id)->assertRedirect(route('admin.posts.index'));
+        } finally {
+            putenv('VERCEL');
+        }
     }
 }

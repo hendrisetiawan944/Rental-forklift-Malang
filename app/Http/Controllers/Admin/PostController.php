@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
+use App\Support\ImageUploadHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -202,21 +202,11 @@ class PostController extends Controller
 
     protected function storeImage($file): string
     {
-        $dir = public_path('images/uploads/posts');
-        File::ensureDirectoryExists($dir);
-        $filename = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
-        $file->move($dir, $filename);
-
-        return 'images/uploads/posts/' . $filename;
+        return ImageUploadHelper::store($file, 'posts');
     }
 
     protected function deleteOldUploadedImage(?string $path): void
     {
-        if ($path && str_starts_with($path, 'images/uploads/')) {
-            $fullPath = public_path($path);
-            if (File::exists($fullPath)) {
-                File::delete($fullPath);
-            }
-        }
+        ImageUploadHelper::deleteOld($path);
     }
 }
