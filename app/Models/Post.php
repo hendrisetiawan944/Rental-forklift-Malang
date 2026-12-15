@@ -69,9 +69,7 @@ class Post extends Model
 
     public function getImageUrlAttribute(): string
     {
-        $fallback = file_exists(public_path('images/posts/malang-road.jpg'))
-            ? '/images/posts/malang-road.jpg'
-            : '/images/fallback-car.svg';
+        $fallback = '/images/posts/malang-road.jpg';
 
         if (! $this->featured_image) {
             return $fallback;
@@ -92,6 +90,11 @@ class Post extends Model
             if (file_exists(public_path($candidate))) {
                 return '/' . $candidate;
             }
+        }
+
+        // Di lingkungan serverless (Vercel), aset statis public/images/ disajikan oleh @vercel/static
+        if (str_starts_with(strtolower($normalized), 'images/') && ! str_starts_with(strtolower($normalized), 'images/uploads/')) {
+            return '/' . strtolower($normalized);
         }
 
         return $fallback;

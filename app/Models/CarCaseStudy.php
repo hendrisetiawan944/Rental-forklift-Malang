@@ -79,9 +79,7 @@ class CarCaseStudy extends Model
 
     public function getImageUrlAttribute(): string
     {
-        $fallback = file_exists(public_path('images/cars/innova-zenix.jpg'))
-            ? '/images/cars/innova-zenix.jpg'
-            : '/images/fallback-car.svg';
+        $fallback = '/images/cars/innova-zenix.jpg';
 
         if (! $this->featured_image) {
             return $fallback;
@@ -102,6 +100,11 @@ class CarCaseStudy extends Model
             if (file_exists(public_path($candidate))) {
                 return '/' . $candidate;
             }
+        }
+
+        // Di lingkungan serverless (Vercel), aset statis public/images/ disajikan oleh @vercel/static
+        if (str_starts_with(strtolower($normalized), 'images/') && ! str_starts_with(strtolower($normalized), 'images/uploads/')) {
+            return '/' . strtolower($normalized);
         }
 
         return $fallback;

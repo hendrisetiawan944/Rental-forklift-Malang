@@ -53,15 +53,10 @@
 
                 <!-- Kanan: Foto Mobil Hero -->
                 <div class="lg:col-span-6">
-                    @php
-                        $heroImage = file_exists(public_path('images/hero-car.jpg'))
-                            ? '/images/hero-car.jpg'
-                            : (file_exists(public_path('images/cars/innova-zenix.jpg')) ? '/images/cars/innova-zenix.jpg' : '/images/fallback-car.svg');
-                    @endphp
                     <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100 shadow-sm">
-                        <img src="{{ $heroImage }}"
+                        <img src="/images/hero-car.jpg"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
-                             onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
                              class="w-full h-[270px] sm:h-[340px] object-cover">
                     </div>
                 </div>
