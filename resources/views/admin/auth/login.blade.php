@@ -70,7 +70,7 @@
                     <span>Tetap masuk di browser ini</span>
                 </label>
 
-                <button type="submit"
+                <button type="submit" data-loading-text="Memproses login..."
                         class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                     Masuk ke Dashboard Admin &rarr;
                 </button>
@@ -82,5 +82,6 @@
             </div>
         </div>
     </div>
+    @include('partials.loading-ux')
 </body>
 </html>

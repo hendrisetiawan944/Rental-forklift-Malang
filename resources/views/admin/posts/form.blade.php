@@ -243,7 +243,7 @@
                             </svg>
                         </div>
                         <p class="text-xs font-bold text-slate-700">Klik atau Seret Gambar ke Sini</p>
-                        <p class="text-[11px] text-slate-400 mt-1">JPG, PNG maks 4MB, rekomendasi 1200x630 px</p>
+                        <p class="text-[11px] text-slate-400 mt-1">JPG, PNG maks 2MB, rekomendasi 1200x630 px</p>
                     </div>
 
                     <input type="file" name="featured_image" id="post-image-input" accept="image/jpeg,image/png,image/webp" class="hidden">

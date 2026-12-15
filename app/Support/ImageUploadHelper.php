@@ -76,12 +76,34 @@ class ImageUploadHelper
         $binary = $realPath && is_readable($realPath) ? file_get_contents($realPath) : '';
         $mime = $file->getMimeType() ?: 'image/jpeg';
 
+        if ($binary !== '' && class_exists(\Imagick::class)) {
+            try {
+                $im = new \Imagick();
+                $im->readImageBlob($binary);
+                $width = $im->getImageWidth();
+                if ($width > 1000) {
+                    $im->scaleImage(1000, 0);
+                }
+                $im->stripImage();
+                $im->setImageFormat('jpeg');
+                $im->setImageCompressionQuality(78);
+                $encoded = $im->getImageBlob();
+                $im->clear();
+                $im->destroy();
+                if (is_string($encoded) && $encoded !== '') {
+                    return 'data:image/jpeg;base64,' . base64_encode($encoded);
+                }
+            } catch (\Throwable) {
+                // Lanjut ke fallback GD / raw
+            }
+        }
+
         if ($binary !== '' && function_exists('imagecreatefromstring')) {
             $img = @imagecreatefromstring($binary);
             if ($img !== false) {
                 $width = imagesx($img);
                 $height = imagesy($img);
-                $maxWidth = 1200;
+                $maxWidth = 1000;
 
                 if ($width > $maxWidth && $height > 0) {
                     $newWidth = $maxWidth;
@@ -99,12 +121,12 @@ class ImageUploadHelper
                 }
 
                 ob_start();
-                if ($mime === 'image/png') {
-                    imagepng($img, null, 7);
-                } elseif ($mime === 'image/webp' && function_exists('imagewebp')) {
-                    imagewebp($img, null, 80);
+                if ($mime === 'image/webp' && function_exists('imagewebp')) {
+                    imagewebp($img, null, 78);
+                } elseif ($mime === 'image/png' && strlen($binary) <= 180000) {
+                    imagepng($img, null, 8);
                 } else {
-                    imagejpeg($img, null, 80);
+                    imagejpeg($img, null, 78);
                     $mime = 'image/jpeg';
                 }
                 $encoded = ob_get_clean();

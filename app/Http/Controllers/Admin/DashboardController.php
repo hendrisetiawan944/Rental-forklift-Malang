@@ -22,46 +22,67 @@ class DashboardController extends Controller
         $range = $request->query('range', '30d');
         $analytics = $this->buildTrafficAnalytics($range);
 
-        $totalCaseStudies = CarCaseStudy::count();
-        $publishedCaseStudies = CarCaseStudy::where('status', 'published')->count();
-        $totalPosts = Post::count();
-        $newsCount = Post::where('type', 'news')->count();
-        $articleCount = Post::where('type', 'article')->count();
+        // Agregasi tunggal per tabel untuk meminimalkan round-trip ke TiDB Cloud / MySQL
+        $csAgg = CarCaseStudy::selectRaw("
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as published,
+            COALESCE(SUM(views_count), 0) as total_views
+        ")->first();
+
+        $postAgg = Post::selectRaw("
+            COUNT(*) as total,
+            SUM(CASE WHEN type = 'news' THEN 1 ELSE 0 END) as news_count,
+            SUM(CASE WHEN type = 'article' THEN 1 ELSE 0 END) as article_count,
+            COALESCE(SUM(views_count), 0) as total_views
+        ")->first();
+
         $categoriesCount = Category::count();
         $tagsCount = Tag::count();
-        $totalReaders = (int) CarCaseStudy::sum('views_count') + (int) Post::sum('views_count');
         $todayVisits = PageView::where('viewed_at', '>=', Carbon::today())->count();
         $unreadMessages = ContactMessage::where('is_read', false)->count();
 
-        $topCaseStudies = CarCaseStudy::with('category')
+        // Pilih kolom ringkas saja (hindari LONGTEXT & featured_image)
+        $topCaseStudies = CarCaseStudy::select(['id', 'category_id', 'name', 'slug', 'segment', 'rating', 'views_count'])
             ->orderByDesc('views_count')
             ->take(5)
             ->get();
 
-        $recentPosts = Post::with('category')
+        $recentPosts = Post::select(['id', 'category_id', 'type', 'title', 'slug', 'status', 'views_count', 'published_at', 'updated_at'])
+            ->with('category:id,name')
             ->orderByDesc('updated_at')
             ->take(6)
             ->get();
 
-        // Kategori paling banyak dibaca (gabungan views studi kasus + berita/artikel)
-        $topCategories = Category::withCount(['caseStudies', 'posts'])
+        // Agregasi views per kategori tanpa N+1 query
+        $csViewsByCat = CarCaseStudy::select('category_id', DB::raw('COALESCE(SUM(views_count), 0) as views'))
+            ->whereNotNull('category_id')
+            ->groupBy('category_id')
+            ->pluck('views', 'category_id');
+
+        $postViewsByCat = Post::select('category_id', DB::raw('COALESCE(SUM(views_count), 0) as views'))
+            ->whereNotNull('category_id')
+            ->groupBy('category_id')
+            ->pluck('views', 'category_id');
+
+        $topCategories = Category::select(['id', 'name', 'slug'])
             ->get()
-            ->map(function (Category $cat) {
-                $csViews = (int) CarCaseStudy::where('category_id', $cat->id)->sum('views_count');
-                $postViews = (int) Post::where('category_id', $cat->id)->sum('views_count');
-                $cat->total_views = $csViews + $postViews;
+            ->map(function (Category $cat) use ($csViewsByCat, $postViewsByCat) {
+                $cat->total_views = (int) ($csViewsByCat[$cat->id] ?? 0) + (int) ($postViewsByCat[$cat->id] ?? 0);
                 return $cat;
             })
             ->sortByDesc('total_views')
             ->take(6)
             ->values();
 
-        // Tag paling banyak dibaca
-        $topTags = Tag::with(['caseStudies:id,views_count', 'posts:id,views_count'])
+        // Tag paling banyak dibaca dengan withSum & withCount (tanpa load model relasi penuh)
+        $topTags = Tag::select(['id', 'name', 'slug'])
+            ->withCount(['caseStudies', 'posts'])
+            ->withSum('caseStudies', 'views_count')
+            ->withSum('posts', 'views_count')
             ->get()
             ->map(function (Tag $tag) {
-                $tag->total_views = (int) $tag->caseStudies->sum('views_count') + (int) $tag->posts->sum('views_count');
-                $tag->items_count = $tag->caseStudies->count() + $tag->posts->count();
+                $tag->total_views = (int) ($tag->case_studies_sum_views_count ?? 0) + (int) ($tag->posts_sum_views_count ?? 0);
+                $tag->items_count = (int) $tag->case_studies_count + (int) $tag->posts_count;
                 return $tag;
             })
             ->sortByDesc('total_views')
@@ -69,22 +90,22 @@ class DashboardController extends Controller
             ->values();
 
         // Distribusi Segmen Studi Kasus
-        $segmentDistribution = CarCaseStudy::select('segment', DB::raw('COUNT(*) as total'), DB::raw('SUM(views_count) as total_views'))
+        $segmentDistribution = CarCaseStudy::select('segment', DB::raw('COUNT(*) as total'), DB::raw('COALESCE(SUM(views_count), 0) as total_views'))
             ->groupBy('segment')
             ->orderByDesc('total_views')
             ->get();
 
         return view('admin.dashboard', [
             'stats' => [
-                'total_case_studies' => $totalCaseStudies,
-                'published_case_studies' => $publishedCaseStudies,
-                'total_posts' => $totalPosts,
-                'news_count' => $newsCount,
-                'article_count' => $articleCount,
+                'total_case_studies' => (int) ($csAgg->total ?? 0),
+                'published_case_studies' => (int) ($csAgg->published ?? 0),
+                'total_posts' => (int) ($postAgg->total ?? 0),
+                'news_count' => (int) ($postAgg->news_count ?? 0),
+                'article_count' => (int) ($postAgg->article_count ?? 0),
                 'categories_count' => $categoriesCount,
                 'tags_count' => $tagsCount,
                 'taxonomy_total' => $categoriesCount + $tagsCount,
-                'total_readers' => $totalReaders,
+                'total_readers' => (int) ($csAgg->total_views ?? 0) + (int) ($postAgg->total_views ?? 0),
                 'today_visits' => $todayVisits,
                 'unread_messages' => $unreadMessages,
             ],
@@ -109,24 +130,30 @@ class DashboardController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $caseStudies = $q !== ''
-            ? CarCaseStudy::where('name', 'like', "%{$q}%")
-                ->orWhere('brand', 'like', "%{$q}%")
-                ->orWhere('segment', 'like', "%{$q}%")
+            ? CarCaseStudy::select(['id', 'name', 'brand', 'segment', 'slug'])
+                ->where(function ($query) use ($q) {
+                    $query->where('name', 'like', "%{$q}%")
+                        ->orWhere('brand', 'like', "%{$q}%")
+                        ->orWhere('segment', 'like', "%{$q}%");
+                })
                 ->latest()->take(10)->get()
             : collect();
 
         $posts = $q !== ''
-            ? Post::where('title', 'like', "%{$q}%")
-                ->orWhere('excerpt', 'like', "%{$q}%")
+            ? Post::select(['id', 'title', 'type', 'status', 'slug'])
+                ->where(function ($query) use ($q) {
+                    $query->where('title', 'like', "%{$q}%")
+                        ->orWhere('excerpt', 'like', "%{$q}%");
+                })
                 ->latest()->take(10)->get()
             : collect();
 
         $categories = $q !== ''
-            ? Category::where('name', 'like', "%{$q}%")->take(10)->get()
+            ? Category::select(['id', 'name', 'slug'])->where('name', 'like', "%{$q}%")->take(10)->get()
             : collect();
 
         $tags = $q !== ''
-            ? Tag::where('name', 'like', "%{$q}%")->take(10)->get()
+            ? Tag::select(['id', 'name', 'slug'])->where('name', 'like', "%{$q}%")->take(10)->get()
             : collect();
 
         return view('admin.search', compact('q', 'caseStudies', 'posts', 'categories', 'tags'));
@@ -140,16 +167,51 @@ class DashboardController extends Controller
         $peakLabel = '-';
         $peakValue = 0;
 
+        $driver = DB::connection()->getDriverName();
+
         if ($range === 'today') {
             $start = $now->copy()->startOfDay();
-            $views = PageView::where('viewed_at', '>=', $start)->get();
-            $grouped = $views->groupBy(fn ($v) => $v->viewed_at->format('H'));
-            $maxHour = (int) $now->format('G');
+            $bucketExpr = $driver === 'sqlite'
+                ? "strftime('%H', viewed_at)"
+                : "DATE_FORMAT(viewed_at, '%H')";
+        } elseif ($range === '7d') {
+            $start = $now->copy()->subDays(6)->startOfDay();
+            $bucketExpr = $driver === 'sqlite'
+                ? "strftime('%Y-%m-%d', viewed_at)"
+                : "DATE_FORMAT(viewed_at, '%Y-%m-%d')";
+        } elseif ($range === '6m') {
+            $start = $now->copy()->subMonths(5)->startOfMonth();
+            $bucketExpr = $driver === 'sqlite'
+                ? "strftime('%Y-%m', viewed_at)"
+                : "DATE_FORMAT(viewed_at, '%Y-%m')";
+        } elseif ($range === '1y') {
+            $start = $now->copy()->subMonths(11)->startOfMonth();
+            $bucketExpr = $driver === 'sqlite'
+                ? "strftime('%Y-%m', viewed_at)"
+                : "DATE_FORMAT(viewed_at, '%Y-%m')";
+        } else {
+            $range = '30d';
+            $start = $now->copy()->subDays(29)->startOfDay();
+            $bucketExpr = $driver === 'sqlite'
+                ? "strftime('%Y-%m-%d', viewed_at)"
+                : "DATE_FORMAT(viewed_at, '%Y-%m-%d')";
+        }
 
+        // Agregasi langsung di database (hanya mengembalikan 7–30 baris, bukan ribuan baris)
+        $grouped = PageView::selectRaw("{$bucketExpr} as bucket, COUNT(*) as total")
+            ->where('viewed_at', '>=', $start)
+            ->groupBy('bucket')
+            ->pluck('total', 'bucket');
+
+        $avgRaw = PageView::where('viewed_at', '>=', $start)->avg('read_seconds');
+        $avgSeconds = $avgRaw ? (int) round((float) $avgRaw) : 270;
+
+        if ($range === 'today') {
+            $maxHour = (int) $now->format('G');
             for ($h = 0; $h <= $maxHour; $h++) {
                 $key = str_pad((string) $h, 2, '0', STR_PAD_LEFT);
                 $label = $key . ':00';
-                $count = isset($grouped[$key]) ? $grouped[$key]->count() : 0;
+                $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
                 if ($count >= $peakValue) {
@@ -158,15 +220,11 @@ class DashboardController extends Controller
                 }
             }
         } elseif ($range === '7d') {
-            $start = $now->copy()->subDays(6)->startOfDay();
-            $views = PageView::where('viewed_at', '>=', $start)->get();
-            $grouped = $views->groupBy(fn ($v) => $v->viewed_at->format('Y-m-d'));
-
             for ($i = 6; $i >= 0; $i--) {
                 $day = $now->copy()->subDays($i);
                 $key = $day->format('Y-m-d');
                 $label = $day->translatedFormat('d M');
-                $count = isset($grouped[$key]) ? $grouped[$key]->count() : 0;
+                $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
                 if ($count >= $peakValue) {
@@ -175,15 +233,11 @@ class DashboardController extends Controller
                 }
             }
         } elseif ($range === '6m') {
-            $start = $now->copy()->subMonths(5)->startOfMonth();
-            $views = PageView::where('viewed_at', '>=', $start)->get();
-            $grouped = $views->groupBy(fn ($v) => $v->viewed_at->format('Y-m'));
-
             for ($i = 5; $i >= 0; $i--) {
                 $month = $now->copy()->subMonths($i);
                 $key = $month->format('Y-m');
                 $label = $month->translatedFormat('M Y');
-                $count = isset($grouped[$key]) ? $grouped[$key]->count() : 0;
+                $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
                 if ($count >= $peakValue) {
@@ -192,15 +246,11 @@ class DashboardController extends Controller
                 }
             }
         } elseif ($range === '1y') {
-            $start = $now->copy()->subMonths(11)->startOfMonth();
-            $views = PageView::where('viewed_at', '>=', $start)->get();
-            $grouped = $views->groupBy(fn ($v) => $v->viewed_at->format('Y-m'));
-
             for ($i = 11; $i >= 0; $i--) {
                 $month = $now->copy()->subMonths($i);
                 $key = $month->format('Y-m');
                 $label = $month->translatedFormat('M y');
-                $count = isset($grouped[$key]) ? $grouped[$key]->count() : 0;
+                $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
                 if ($count >= $peakValue) {
@@ -209,17 +259,11 @@ class DashboardController extends Controller
                 }
             }
         } else {
-            // Default 30d
-            $range = '30d';
-            $start = $now->copy()->subDays(29)->startOfDay();
-            $views = PageView::where('viewed_at', '>=', $start)->get();
-            $grouped = $views->groupBy(fn ($v) => $v->viewed_at->format('Y-m-d'));
-
             for ($i = 29; $i >= 0; $i--) {
                 $day = $now->copy()->subDays($i);
                 $key = $day->format('Y-m-d');
                 $label = $day->translatedFormat('d M');
-                $count = isset($grouped[$key]) ? $grouped[$key]->count() : 0;
+                $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
                 if ($count >= $peakValue) {
@@ -229,7 +273,6 @@ class DashboardController extends Controller
             }
         }
 
-        $avgSeconds = $views->count() > 0 ? (int) round($views->avg('read_seconds')) : 270;
         $avgMinutes = intdiv($avgSeconds, 60);
         $remSeconds = $avgSeconds % 60;
 

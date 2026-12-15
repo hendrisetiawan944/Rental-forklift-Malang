@@ -27,7 +27,11 @@ class CaseStudyController extends Controller
         $segment = $request->query('segment', '');
         $status = $request->query('status', '');
 
-        $query = CarCaseStudy::with('category');
+        $query = CarCaseStudy::select([
+            'id', 'category_id', 'name', 'slug', 'brand', 'segment', 'transmission',
+            'capacity', 'rating', 'founder', 'founded_year', 'featured_image',
+            'is_featured', 'status', 'views_count', 'updated_at',
+        ])->with('category:id,name');
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -165,7 +169,7 @@ class CaseStudyController extends Controller
             'author_name' => ['required', 'string', 'max:120'],
             'status' => ['required', 'in:published,draft'],
             'is_featured' => ['nullable', 'boolean'],
-            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['exists:tags,id'],
         ], [
@@ -177,6 +181,7 @@ class CaseStudyController extends Controller
             'founded_year.required' => 'Tahun berdiri pabrikan wajib diisi.',
             'conclusion.required' => 'Kesimpulan studi kasus wajib diisi.',
             'featured_image.image' => 'File foto utama harus berupa gambar (JPG, PNG, atau WEBP).',
+            'featured_image.max' => 'Ukuran foto utama maksimal 2 MB agar proses simpan cepat.',
         ]);
     }
 

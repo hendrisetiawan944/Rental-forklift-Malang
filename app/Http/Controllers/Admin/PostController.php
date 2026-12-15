@@ -21,7 +21,10 @@ class PostController extends Controller
         $status = $request->query('status', '');
         $categoryId = $request->query('category_id', '');
 
-        $query = Post::with(['category', 'tags']);
+        $query = Post::select([
+            'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
+            'status', 'show_on_home', 'views_count', 'published_at', 'created_at', 'updated_at',
+        ])->with('category:id,name');
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -148,7 +151,7 @@ class PostController extends Controller
             'status' => ['required', 'in:published,draft'],
             'published_at' => ['nullable', 'date'],
             'show_on_home' => ['nullable', 'boolean'],
-            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['exists:tags,id'],
         ], [
@@ -158,6 +161,7 @@ class PostController extends Controller
             'content.required' => 'Isi konten wajib diisi.',
             'author_name.required' => 'Nama penulis wajib diisi.',
             'featured_image.image' => 'Gambar utama harus berupa file gambar yang valid.',
+            'featured_image.max' => 'Ukuran gambar utama maksimal 2 MB agar proses simpan cepat.',
         ]);
     }
 

@@ -25,13 +25,19 @@ class HomeController extends Controller
     {
         $activeSegment = $request->query('segmen', 'Semua');
 
-        $caseStudies = CarCaseStudy::with(['category', 'tags'])
+        $caseStudies = CarCaseStudy::select([
+            'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
+            'founder', 'founded_year', 'summary', 'featured_image', 'is_featured', 'views_count',
+        ])
             ->published()
             ->orderByDesc('is_featured')
             ->orderByDesc('views_count')
+            ->take(12)
             ->get();
 
-        $latestNews = Post::with(['category', 'tags'])
+        $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at'];
+
+        $latestNews = Post::select($postListColumns)
             ->published()
             ->news()
             ->where('show_on_home', true)
@@ -40,7 +46,7 @@ class HomeController extends Controller
             ->get();
 
         if ($latestNews->count() < 3) {
-            $latestNews = Post::with(['category', 'tags'])
+            $latestNews = Post::select($postListColumns)
                 ->published()
                 ->news()
                 ->orderByDesc('published_at')
@@ -48,7 +54,7 @@ class HomeController extends Controller
                 ->get();
         }
 
-        $latestArticles = Post::with(['category', 'tags'])
+        $latestArticles = Post::select($postListColumns)
             ->published()
             ->articles()
             ->where('show_on_home', true)
@@ -57,7 +63,7 @@ class HomeController extends Controller
             ->get();
 
         if ($latestArticles->count() < 3) {
-            $latestArticles = Post::with(['category', 'tags'])
+            $latestArticles = Post::select($postListColumns)
                 ->published()
                 ->articles()
                 ->orderByDesc('published_at')
@@ -71,11 +77,6 @@ class HomeController extends Controller
             'caseStudies' => $caseStudies,
             'latestNews' => $latestNews,
             'latestArticles' => $latestArticles,
-            'stats' => [
-                'case_studies' => CarCaseStudy::published()->count(),
-                'posts' => Post::published()->count(),
-                'readers' => CarCaseStudy::sum('views_count') + Post::sum('views_count'),
-            ],
         ]);
     }
 
@@ -84,7 +85,11 @@ class HomeController extends Controller
         $segment = $request->query('segmen', 'Semua');
         $search = trim((string) $request->query('q', ''));
 
-        $query = CarCaseStudy::with(['category', 'tags'])->published();
+        $query = CarCaseStudy::select([
+            'id', 'category_id', 'name', 'slug', 'brand', 'segment', 'transmission',
+            'capacity', 'rating', 'founder', 'founded_year', 'summary', 'featured_image',
+            'is_featured', 'views_count',
+        ])->published();
 
         if ($segment !== 'Semua' && $segment !== '') {
             $query->where('segment', $segment);
@@ -134,7 +139,8 @@ class HomeController extends Controller
             ]);
         }
 
-        $related = CarCaseStudy::published()
+        $related = CarCaseStudy::select(['id', 'name', 'slug', 'segment', 'transmission', 'capacity', 'featured_image'])
+            ->published()
             ->where('id', '!=', $caseStudy->id)
             ->orderByDesc('views_count')
             ->take(3)
@@ -161,7 +167,10 @@ class HomeController extends Controller
         $search = trim((string) $request->query('q', ''));
         $categorySlug = $request->query('kategori', '');
 
-        $query = Post::with(['category', 'tags'])->published()->where('type', $type);
+        $query = Post::select([
+            'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
+            'read_time', 'published_at', 'created_at',
+        ])->with('category:id,name,slug')->published()->where('type', $type);
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -213,7 +222,8 @@ class HomeController extends Controller
             ]);
         }
 
-        $related = Post::published()
+        $related = Post::select(['id', 'type', 'title', 'slug', 'featured_image', 'published_at', 'created_at'])
+            ->published()
             ->where('type', $post->type)
             ->where('id', '!=', $post->id)
             ->orderByDesc('published_at')

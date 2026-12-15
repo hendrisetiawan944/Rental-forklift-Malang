@@ -151,6 +151,7 @@
         </div>
     </footer>
 
+    @include('partials.loading-ux')
     @stack('scripts')
 </body>
 </html>

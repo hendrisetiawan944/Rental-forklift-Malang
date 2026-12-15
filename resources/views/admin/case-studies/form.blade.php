@@ -331,7 +331,7 @@
                                     Hapus
                                 </button>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-2">Sesuai resolusi 1200x630 px (JPG, PNG, WEBP maks 4MB)</p>
+                            <p class="text-[11px] text-slate-400 mt-2">Sesuai resolusi 1200x630 px (JPG, PNG, WEBP maks 2MB)</p>
                         </div>
                     </div>
 
