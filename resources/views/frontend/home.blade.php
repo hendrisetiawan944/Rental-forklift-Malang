@@ -263,18 +263,26 @@
                 </div>
 
                 <!-- Formulir Pertanyaan -->
-                <div class="bg-slate-50/70 rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-                    <h3 class="text-sm font-bold text-slate-900 mb-4">Formulir Pertanyaan</h3>
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+                    <div class="pb-4 mb-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Formulir Pertanyaan</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Isi data berikut agar tim edukasi kami dapat menghubungi Anda.</p>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold">
+                            Respon Cepat
+                        </span>
+                    </div>
 
                     @if(session('contact_success'))
-                        <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-800 font-medium flex items-start gap-2">
+                        <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800 font-medium flex items-start gap-2.5">
                             <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <span>{{ session('contact_success') }}</span>
                         </div>
                     @endif
 
                     @if($errors->any())
-                        <div class="mb-4 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-700">
+                        <div class="mb-5 rounded-xl bg-red-50 border border-red-200 p-4 text-xs text-red-700">
                             <ul class="list-disc pl-4 space-y-0.5">
                                 @foreach($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -283,37 +291,41 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-3.5">
+                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
                         @csrf
                         @if(request('topik'))
                             <input type="hidden" name="subject" value="{{ request('topik') }}">
                         @endif
 
-                        <div>
-                            <label for="full_name" class="sr-only">Nama Lengkap</label>
-                            <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
-                                   placeholder="Nama Lengkap"
-                                   class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="full_name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
+                                       placeholder="Contoh: Budi Santoso"
+                                       class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">
+                            </div>
+
+                            <div>
+                                <label for="whatsapp" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
+                                <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
+                                       placeholder="Contoh: 0812-3456-7890"
+                                       class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">
+                            </div>
                         </div>
 
                         <div>
-                            <label for="whatsapp" class="sr-only">Nomor WhatsApp</label>
-                            <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
-                                   placeholder="Nomor WhatsApp"
-                                   class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
-                        </div>
-
-                        <div>
-                            <label for="message" class="sr-only">Pesan Anda</label>
+                            <label for="message" class="block text-xs font-bold text-slate-700 mb-1.5">Pesan Anda</label>
                             <textarea id="message" name="message" rows="4" required
-                                      placeholder="Pesan Anda"
-                                      class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">{{ old('message', request('topik') ? 'Halo tim Rental Mobil Malang, saya ingin berdiskusi mengenai ' . request('topik') . '.' : '') }}</textarea>
+                                      placeholder="Tuliskan pertanyaan Anda seputar studi kasus mobil, spesifikasi teknis, atau saran topik..."
+                                      class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Mobil Malang, saya ingin berdiskusi mengenai ' . request('topik') . '.' : '') }}</textarea>
                         </div>
 
-                        <button type="submit"
-                                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
-                            Kirim Pesan <span aria-hidden="true">&rarr;</span>
-                        </button>
+                        <div class="pt-1">
+                            <button type="submit" data-loading-text="Mengirim pesan..."
+                                    class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                                Kirim Pesan <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>

@@ -12,54 +12,59 @@
 </head>
 <body class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
-                <!-- Logo Brand -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="w-9 h-9 rounded-full border-2 border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"/>
-                            <circle cx="12" cy="12" r="2.2"/>
-                            <path stroke-linecap="round" d="M12 14.2V21M3.5 10.5h17"/>
-                        </svg>
-                    </div>
-                    <div class="leading-tight">
-                        <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
-                        <span class="block text-[10px] font-medium text-slate-500">Studi Kasus &amp; Edukasi Otomotif</span>
-                    </div>
-                </a>
+                <!-- Logo Brand (Kiri) -->
+                <div class="lg:flex-1 flex items-center">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
+                        <div class="w-9 h-9 rounded-full border-2 border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"/>
+                                <circle cx="12" cy="12" r="2.2"/>
+                                <path stroke-linecap="round" d="M12 14.2V21M3.5 10.5h17"/>
+                            </svg>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
+                            <span class="block text-[10px] font-medium text-slate-500">Studi Kasus &amp; Edukasi Otomotif</span>
+                        </div>
+                    </a>
+                </div>
 
-                <!-- Menu Navigasi Desktop -->
-                <nav class="hidden lg:flex items-center gap-6">
+                <!-- Menu Navigasi Desktop (Terpusat) -->
+                <nav class="hidden lg:flex items-center justify-center gap-7 mx-auto" aria-label="Navigasi Utama">
                     <a href="{{ route('home') }}"
-                       class="py-1 text-xs sm:text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600' }}">
+                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Beranda
                     </a>
                     <a href="{{ route('case-studies.index') }}"
-                       class="py-1 text-xs sm:text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600' }}">
+                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Studi Kasus Mobil
                     </a>
                     <a href="{{ route('news.index') }}"
-                       class="py-1 text-xs sm:text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600' }}">
+                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Berita
                     </a>
                     <a href="{{ route('articles.index') }}"
-                       class="py-1 text-xs sm:text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600' }}">
+                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Artikel
                     </a>
                     <a href="{{ route('home') }}#hubungi-kami"
-                       class="py-1 text-xs sm:text-[13px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 transition">
+                       class="py-1.5 text-[13px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-200 transition">
                         Hubungi Kami
                     </a>
                 </nav>
 
-                <!-- Mobile Hamburger -->
-                <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
+                <!-- Penyeimbang Kanan Desktop + Hamburger Mobile -->
+                <div class="lg:flex-1 flex items-center justify-end">
+                    <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi"
+                            class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
 

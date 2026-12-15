@@ -419,12 +419,8 @@
         </div>
 
         <!-- Bar Aksi Bawah (Sticky Footer Bar) -->
-        <div class="sticky bottom-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <p class="hidden sm:flex items-center gap-1.5 text-xs text-emerald-700 font-medium">
-                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                Data terhubung ke database MySQL Rental Mobil Malang
-            </p>
-            <div class="flex flex-wrap items-center justify-end gap-2.5 ml-auto">
+        <div class="sticky bottom-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
                 <a href="{{ route('admin.case-studies.index') }}"
                    class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
                     Batal
