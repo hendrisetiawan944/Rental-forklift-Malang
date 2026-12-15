@@ -252,9 +252,10 @@
                     <div class="mt-4 flex items-center gap-3.5">
                         <div class="w-28 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
                             <img id="post-image-preview"
-                                 src="{{ $isEdit && $post->featured_image ? $post->image_url : asset('images/cars/innova-zenix.jpg') }}"
-                                 data-default-src="{{ $isEdit && $post->featured_image ? $post->image_url : asset('images/cars/innova-zenix.jpg') }}"
+                                 src="{{ $isEdit && $post->featured_image ? $post->image_url : '/images/cars/innova-zenix.jpg' }}"
+                                 data-default-src="{{ $isEdit && $post->featured_image ? $post->image_url : '/images/cars/innova-zenix.jpg' }}"
                                  alt="Pratinjau Gambar Utama"
+                                 onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="flex-1 space-y-2">

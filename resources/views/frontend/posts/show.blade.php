@@ -41,7 +41,7 @@
         </div>
 
         <div class="my-7 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
-            <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="w-full max-h-[460px] object-cover">
+            <img src="{{ $post->image_url }}" alt="{{ $post->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full max-h-[460px] object-cover">
         </div>
 
         <div class="bg-blue-50/60 border-l-4 border-blue-600 rounded-r-xl p-5 mb-8 text-slate-700 text-base font-medium leading-relaxed">
@@ -80,7 +80,7 @@
                         @php $relUrl = $rel->type === 'news' ? route('news.show', $rel->slug) : route('articles.show', $rel->slug); @endphp
                         <a href="{{ $relUrl }}" class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-blue-300 transition group">
                             <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                                <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" class="w-full h-full object-cover">
+                                <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover">
                             </div>
                             <div class="p-4">
                                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 line-clamp-2">{{ $rel->title }}</h3>

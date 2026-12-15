@@ -311,9 +311,10 @@
                         <div id="cs-photo-trigger"
                              class="w-28 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 cursor-pointer hover:opacity-90 transition">
                             <img id="cs-image-preview"
-                                 src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : asset('images/cars/innova-zenix.jpg') }}"
-                                 data-default-src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : asset('images/cars/innova-zenix.jpg') }}"
+                                 src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : '/images/cars/innova-zenix.jpg' }}"
+                                 data-default-src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : '/images/cars/innova-zenix.jpg' }}"
                                  alt="Foto Utama Studi Kasus"
+                                 onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                                  class="w-full h-full object-cover">
                         </div>
 

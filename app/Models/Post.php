@@ -69,19 +69,32 @@ class Post extends Model
 
     public function getImageUrlAttribute(): string
     {
+        $fallback = file_exists(public_path('images/posts/malang-road.jpg'))
+            ? '/images/posts/malang-road.jpg'
+            : '/images/fallback-car.svg';
+
         if (! $this->featured_image) {
-            return asset('images/posts/malang-road.jpg');
+            return $fallback;
         }
 
-        if (str_starts_with($this->featured_image, 'http://') || str_starts_with($this->featured_image, 'https://')) {
-            return $this->featured_image;
+        $raw = str_replace('\\', '/', trim($this->featured_image));
+
+        if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+            return $raw;
         }
 
-        if (str_starts_with($this->featured_image, 'images/')) {
-            return asset($this->featured_image);
+        $normalized = ltrim($raw, '/');
+        $candidates = str_starts_with($normalized, 'images/') || str_starts_with($normalized, 'storage/')
+            ? [$normalized, strtolower($normalized)]
+            : ['storage/' . $normalized, 'images/' . $normalized, strtolower('images/' . $normalized)];
+
+        foreach (array_unique($candidates) as $candidate) {
+            if (file_exists(public_path($candidate))) {
+                return '/' . $candidate;
+            }
         }
 
-        return asset('storage/' . ltrim($this->featured_image, '/'));
+        return $fallback;
     }
 
     public function scopePublished($query)
