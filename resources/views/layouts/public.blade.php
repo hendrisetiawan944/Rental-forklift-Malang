@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includePublicNav' => true])
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
+<body data-page-type="public" class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,23 +30,23 @@
 
                 <!-- Menu Navigasi Desktop (Terpusat) -->
                 <nav class="hidden lg:flex items-center justify-center gap-7 mx-auto" aria-label="Navigasi Utama">
-                    <a href="{{ route('home') }}"
+                    <a href="{{ route('home') }}" data-motion="nav-link"
                        class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('case-studies.index') }}"
+                    <a href="{{ route('case-studies.index') }}" data-motion="nav-link"
                        class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Studi Kasus Mobil
                     </a>
-                    <a href="{{ route('news.index') }}"
+                    <a href="{{ route('news.index') }}" data-motion="nav-link"
                        class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Berita
                     </a>
-                    <a href="{{ route('articles.index') }}"
+                    <a href="{{ route('articles.index') }}" data-motion="nav-link"
                        class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Artikel
                     </a>
-                    <a href="{{ route('home') }}#hubungi-kami"
+                    <a href="{{ route('home') }}#hubungi-kami" data-motion="nav-link"
                        class="py-1.5 text-[13px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-200 transition">
                         Hubungi Kami
                     </a>

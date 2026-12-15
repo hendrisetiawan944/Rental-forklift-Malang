@@ -9,13 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn')
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center px-4 py-10">
+<body data-page-type="auth" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center px-4 py-10">
     <!-- Overlay Loading Transisi Saat Masuk ke Panel Admin -->
     <div id="admin-login-overlay"
          class="fixed inset-0 z-50 hidden items-center justify-center bg-white/95 backdrop-blur-sm px-4"
          role="status"
          aria-live="polite">
-        <div class="w-full max-w-sm rounded-2xl border border-slate-200/90 bg-white shadow-md shadow-slate-900/5 overflow-hidden">
+        <div id="admin-login-overlay-card" class="w-full max-w-sm rounded-2xl border border-slate-200/90 bg-white shadow-md shadow-slate-900/5 overflow-hidden">
             <div class="h-1 w-full bg-blue-600"></div>
             <div class="p-7 text-center space-y-5">
                 <div class="inline-flex items-center gap-3">
@@ -142,12 +142,14 @@
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('admin-login-form');
             const overlay = document.getElementById('admin-login-overlay');
+            const overlayCard = document.getElementById('admin-login-overlay-card');
             const progressFill = document.getElementById('overlay-progress-fill');
 
             function hideOverlay() {
                 if (!overlay) return;
                 overlay.classList.add('hidden');
                 overlay.classList.remove('flex');
+                overlay.style.opacity = '';
                 if (progressFill) progressFill.style.width = '25%';
             }
 
@@ -159,7 +161,9 @@
                 if (!form.checkValidity()) {
                     return;
                 }
-                if (overlay) {
+                if (typeof window.animateAdminLoginOverlay === 'function') {
+                    window.animateAdminLoginOverlay(overlay, overlayCard, progressFill);
+                } else if (overlay) {
                     overlay.classList.remove('hidden');
                     overlay.classList.add('flex');
                     if (progressFill) {

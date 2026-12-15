@@ -95,4 +95,73 @@
             });
         </script>
     @endif
+    <script type="module">
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+            const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }, { animate, press }] = await Promise.all([
+                import('https://cdn.jsdelivr.net/npm/lenis@1/+esm'),
+                import('https://cdn.jsdelivr.net/npm/gsap@3/+esm'),
+                import('https://cdn.jsdelivr.net/npm/gsap@3/ScrollTrigger/+esm'),
+                import('https://cdn.jsdelivr.net/npm/motion@12/+esm'),
+            ]);
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            window.animateAdminLoginOverlay = (overlay, card, progressFill) => {
+                if (!overlay) return;
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                if (reduced) {
+                    if (progressFill) progressFill.style.width = '82%';
+                    return;
+                }
+                animate(overlay, { opacity: [0, 1] }, { duration: 0.22, easing: 'ease-out' });
+                if (card) animate(card, { opacity: [0, 1], y: [10, 0], scale: [0.97, 1] }, { duration: 0.28, easing: 'ease-out' });
+                if (progressFill) animate(progressFill, { width: ['18%', '84%'] }, { duration: 0.9, easing: 'ease-out' });
+            };
+
+            if (!reduced) {
+                const run = () => {
+                    if (document.body?.dataset?.pageType === 'public') {
+                        document.documentElement.style.scrollBehavior = 'auto';
+                        const lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.4 });
+                        window.__lenis = lenis;
+                        lenis.on('scroll', ScrollTrigger.update);
+                        gsap.ticker.add((t) => lenis.raf(t * 1000));
+                        gsap.ticker.lagSmoothing(0);
+                    }
+
+                    const heroItems = document.querySelectorAll('[data-gsap="hero-item"]');
+                    if (heroItems.length) {
+                        gsap.from(heroItems, { y: 16, opacity: 0, duration: 0.52, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' });
+                    }
+                    const heroMedia = document.querySelector('[data-gsap="hero-media"]');
+                    if (heroMedia) {
+                        gsap.from(heroMedia, { y: 18, opacity: 0, duration: 0.6, delay: 0.12, ease: 'power2.out', clearProps: 'transform,opacity' });
+                    }
+                    document.querySelectorAll('[data-gsap="reveal-section"]').forEach((el) => {
+                        gsap.from(el, { y: 18, opacity: 0, duration: 0.48, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+                    });
+                    document.querySelectorAll('[data-gsap-stagger]').forEach((container) => {
+                        const kids = Array.from(container.children).filter((c) => !c.classList.contains('hidden'));
+                        if (kids.length) {
+                            gsap.from(kids, { y: 16, opacity: 0, duration: 0.46, stagger: 0.065, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: container, start: 'top 88%', once: true } });
+                        }
+                    });
+                    document.querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]').forEach((el) => {
+                        press(el, (t) => {
+                            animate(t, { scale: 0.98 }, { duration: 0.12, easing: 'ease-out' });
+                            return () => animate(t, { scale: 1 }, { duration: 0.16, easing: 'ease-out' });
+                        });
+                    });
+                };
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', run);
+                } else {
+                    run();
+                }
+            }
+        } catch (_) {}
+    </script>
 @endif

@@ -1,9 +1,10 @@
 import './bootstrap';
 import Chart from 'chart.js/auto';
+import { initAnimations } from './animations';
 
 window.Chart = Chart;
 
-// Mobile navigation toggle
+// Mobile navigation toggle & animations
 document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -12,4 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
             mobileMenu.classList.toggle('hidden');
         });
     }
+
+    initAnimations();
 });

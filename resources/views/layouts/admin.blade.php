@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includeCharts' => true])
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+<body data-page-type="admin" class="bg-[#F8FAFC] text-slate-800 antialiased">
     <div class="min-h-screen w-full">
         <!-- Mobile Sidebar Overlay -->
         <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
