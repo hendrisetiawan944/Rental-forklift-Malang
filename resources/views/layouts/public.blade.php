@@ -19,11 +19,7 @@
                 <div class="lg:flex-1 flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
                         <div class="w-9 h-9 rounded-full border-2 border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9"/>
-                                <circle cx="12" cy="12" r="2.2"/>
-                                <path stroke-linecap="round" d="M12 14.2V21M3.5 10.5h17"/>
-                            </svg>
+                            @include('partials.brand-icon', ['class' => 'w-5 h-5'])
                         </div>
                         <div class="leading-tight">
                             <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
@@ -108,11 +104,7 @@
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-full border-2 border-blue-500 text-blue-400 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9"/>
-                                <circle cx="12" cy="12" r="2.2"/>
-                                <path stroke-linecap="round" d="M12 14.2V21M3.5 10.5h17"/>
-                            </svg>
+                            @include('partials.brand-icon', ['class' => 'w-4 h-4'])
                         </div>
                         <div>
                             <span class="block text-white font-extrabold text-base tracking-tight leading-tight">Rental Mobil Malang</span>

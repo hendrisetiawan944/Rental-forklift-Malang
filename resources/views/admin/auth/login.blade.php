@@ -17,10 +17,8 @@
          aria-live="polite">
         <div class="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white shadow-sm p-7 text-center space-y-5">
             <div class="inline-flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                    </svg>
+                <div class="w-11 h-11 rounded-full border-2 border-blue-600 bg-blue-50/70 text-blue-600 flex items-center justify-center shadow-xs shrink-0">
+                    @include('partials.brand-icon', ['class' => 'w-6 h-6'])
                 </div>
                 <div class="text-left leading-tight">
                     <span class="block text-base font-extrabold text-slate-900 tracking-tight">Rental Mobil Malang</span>
@@ -47,10 +45,8 @@
         <!-- Badge Logo & Identitas di Atas Kartu -->
         <div class="pb-5 mb-6 border-b border-slate-100">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-blue-600 group-hover:bg-blue-700 text-white flex items-center justify-center shadow-xs transition shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                    </svg>
+                <div class="w-10 h-10 rounded-full border-2 border-blue-600 text-blue-600 group-hover:bg-blue-50 flex items-center justify-center transition shrink-0">
+                    @include('partials.brand-icon', ['class' => 'w-5 h-5'])
                 </div>
                 <div class="leading-tight">
                     <span class="block text-[15px] font-extrabold text-slate-900 tracking-tight">Rental Mobil Malang</span>
