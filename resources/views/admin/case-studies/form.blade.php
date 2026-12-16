@@ -331,7 +331,8 @@
                                     Hapus
                                 </button>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-2">Sesuai resolusi 1200x630 px (JPG, PNG, WEBP maks 2MB)</p>
+                            <p class="text-[11px] text-slate-400 mt-2">Otomatis dikompres ke maks 1100 px (JPEG) agar unggah &amp; simpan lebih cepat.</p>
+                            <p id="cs-image-status" class="hidden text-[11px] font-medium text-emerald-700 mt-1"></p>
                         </div>
                     </div>
 
@@ -440,6 +441,7 @@
 @endsection
 
 @push('scripts')
+@include('partials.image-compressor')
 <script>
 function addFindingRow(type) {
     const isPro = type === 'pros';
@@ -460,31 +462,70 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusSelect = document.getElementById('cs-status');
     const imgInput = document.getElementById('cs-image-input');
     const imgPreview = document.getElementById('cs-image-preview');
+    const imgStatus = document.getElementById('cs-image-status');
+    let pendingCompression = null;
 
-    // Bottom action bar handlers
-    document.getElementById('btn-cs-draft')?.addEventListener('click', () => {
-        if (statusSelect) statusSelect.value = 'draft';
-        form?.requestSubmit();
+    function triggerSubmit(statusValue, clickedBtn) {
+        if (statusSelect && statusValue) statusSelect.value = statusValue;
+        if (form) form._activeSubmitter = clickedBtn;
+        if (pendingCompression) {
+            pendingCompression.finally(() => form?.requestSubmit());
+        } else {
+            form?.requestSubmit();
+        }
+    }
+
+    // Bottom action bar handlers (instan tanpa delay buatan)
+    document.getElementById('btn-cs-draft')?.addEventListener('click', (e) => {
+        triggerSubmit('draft', e.currentTarget);
     });
 
-    document.getElementById('btn-cs-publish')?.addEventListener('click', () => {
-        if (statusSelect) statusSelect.value = 'published';
-        form?.requestSubmit();
+    document.getElementById('btn-cs-publish')?.addEventListener('click', (e) => {
+        triggerSubmit('published', e.currentTarget);
     });
 
-    // Photo controls
+    // Photo controls + kompresi otomatis HTML5 Canvas
     document.getElementById('btn-change-photo')?.addEventListener('click', () => imgInput?.click());
     document.getElementById('cs-photo-trigger')?.addEventListener('click', () => imgInput?.click());
     document.getElementById('btn-reset-photo')?.addEventListener('click', () => {
+        pendingCompression = null;
         if (imgInput) imgInput.value = '';
         if (imgPreview) imgPreview.src = imgPreview.dataset.defaultSrc;
+        if (imgStatus) {
+            imgStatus.textContent = '';
+            imgStatus.classList.add('hidden');
+        }
     });
 
     imgInput?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        if (file && imgPreview) {
-            imgPreview.src = URL.createObjectURL(file);
+        if (!file) return;
+
+        if (imgPreview) imgPreview.src = URL.createObjectURL(file);
+        if (imgStatus) {
+            imgStatus.textContent = 'Mengompres gambar...';
+            imgStatus.classList.remove('hidden', 'text-emerald-700');
+            imgStatus.classList.add('text-blue-600');
         }
+
+        pendingCompression = window.compressImageInputFile(file, imgInput, { maxWidth: 1100, quality: 0.78 })
+            .then((result) => {
+                if (result?.file && imgPreview) {
+                    imgPreview.src = URL.createObjectURL(result.file);
+                }
+                if (imgStatus && result) {
+                    const before = window.formatFileSize(result.originalSize);
+                    const after = window.formatFileSize(result.compressedSize);
+                    imgStatus.textContent = result.compressed
+                        ? `Siap diunggah: ${before} → ${after} (${result.width}px)`
+                        : `Siap diunggah: ${after}`;
+                    imgStatus.classList.remove('text-blue-600');
+                    imgStatus.classList.add('text-emerald-700');
+                }
+            })
+            .finally(() => {
+                pendingCompression = null;
+            });
     });
 
     // Section navigation active state

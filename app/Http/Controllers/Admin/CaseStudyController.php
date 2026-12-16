@@ -73,8 +73,8 @@ class CaseStudyController extends Controller
                 'cons' => [''],
             ]),
             'segments' => self::SEGMENTS,
-            'categories' => Category::whereIn('type', ['case_study', 'all'])->orderBy('name')->get(),
-            'tags' => Tag::orderBy('name')->get(),
+            'categories' => Category::select(['id', 'name'])->whereIn('type', ['case_study', 'all'])->orderBy('name')->get(),
+            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
             'isEdit' => false,
         ]);
     }
@@ -91,8 +91,11 @@ class CaseStudyController extends Controller
         }
 
         $caseStudy = CarCaseStudy::create($data);
-        $caseStudy->tags()->sync($request->input('tags', []));
-        PublicCache::flush();
+        $tagIds = $this->resolveValidTagIds($request->input('tags', []));
+        if ($tagIds !== []) {
+            $caseStudy->tags()->sync($tagIds);
+        }
+        PublicCache::flushCaseStudies();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $caseStudy->name . '" berhasil ditambahkan.');
@@ -100,13 +103,13 @@ class CaseStudyController extends Controller
 
     public function edit(CarCaseStudy $caseStudy): View
     {
-        $caseStudy->load('tags');
+        $caseStudy->load('tags:id,name');
 
         return view('admin.case-studies.form', [
             'caseStudy' => $caseStudy,
             'segments' => self::SEGMENTS,
-            'categories' => Category::whereIn('type', ['case_study', 'all'])->orderBy('name')->get(),
-            'tags' => Tag::orderBy('name')->get(),
+            'categories' => Category::select(['id', 'name'])->whereIn('type', ['case_study', 'all'])->orderBy('name')->get(),
+            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
             'isEdit' => true,
         ]);
     }
@@ -115,7 +118,7 @@ class CaseStudyController extends Controller
     {
         $validated = $this->validateData($request, $caseStudy->id);
         $data = $this->preparePayload($request, $validated, $caseStudy);
-        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['name'], $caseStudy->id);
+        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['name'], $caseStudy->id, $caseStudy->slug);
 
         if ($request->hasFile('featured_image')) {
             $this->deleteOldUploadedImage($caseStudy->featured_image);
@@ -123,8 +126,8 @@ class CaseStudyController extends Controller
         }
 
         $caseStudy->update($data);
-        $caseStudy->tags()->sync($request->input('tags', []));
-        PublicCache::flush();
+        $caseStudy->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+        PublicCache::flushCaseStudies();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $caseStudy->name . '" berhasil diperbarui.');
@@ -135,7 +138,7 @@ class CaseStudyController extends Controller
         $name = $caseStudy->name;
         $this->deleteOldUploadedImage($caseStudy->featured_image);
         $caseStudy->delete();
-        PublicCache::flush();
+        PublicCache::flushCaseStudies();
 
         return redirect()->route('admin.case-studies.index')
             ->with('success', 'Studi kasus "' . $name . '" berhasil dihapus.');
@@ -175,7 +178,7 @@ class CaseStudyController extends Controller
             'is_featured' => ['nullable', 'boolean'],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'tags' => ['nullable', 'array'],
-            'tags.*' => ['exists:tags,id'],
+            'tags.*' => ['integer'],
         ], [
             'name.required' => 'Nama model mobil wajib diisi.',
             'brand.required' => 'Merk / Brand wajib diisi.',
@@ -246,9 +249,30 @@ class CaseStudyController extends Controller
         ];
     }
 
-    protected function uniqueSlug(string $source, ?int $ignoreId = null): string
+    protected function resolveValidTagIds(mixed $rawTags): array
+    {
+        $ids = collect(is_array($rawTags) ? $rawTags : [])
+            ->map(fn ($id) => (int) $id)
+            ->filter(fn ($id) => $id > 0)
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($ids === []) {
+            return [];
+        }
+
+        return Tag::whereIn('id', $ids)->pluck('id')->all();
+    }
+
+    protected function uniqueSlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
     {
         $base = Str::slug($source) ?: 'studi-kasus-mobil';
+
+        if ($currentSlug !== null && $base === $currentSlug) {
+            return $currentSlug;
+        }
+
         $slug = $base;
         $counter = 2;
 

@@ -41,7 +41,7 @@ class TaxonomyController extends Controller
             'description' => $validated['description'] ?? null,
             'color' => $validated['color'] ?? 'blue',
         ]);
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Kategori "' . $validated['name'] . '" berhasil ditambahkan.');
@@ -63,7 +63,7 @@ class TaxonomyController extends Controller
             'description' => $validated['description'] ?? null,
             'color' => $validated['color'] ?? 'blue',
         ]);
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Kategori "' . $category->name . '" berhasil diperbarui.');
@@ -73,7 +73,7 @@ class TaxonomyController extends Controller
     {
         $name = $category->name;
         $category->delete();
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Kategori "' . $name . '" berhasil dihapus.');
@@ -93,7 +93,7 @@ class TaxonomyController extends Controller
             'name' => $validated['name'],
             'slug' => $slug,
         ]);
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Tag "' . $validated['name'] . '" berhasil ditambahkan.');
@@ -109,7 +109,7 @@ class TaxonomyController extends Controller
             'name' => $validated['name'],
             'slug' => $this->uniqueTagSlug($validated['name'], $tag->id),
         ]);
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Tag "' . $tag->name . '" berhasil diperbarui.');
@@ -119,7 +119,7 @@ class TaxonomyController extends Controller
     {
         $name = $tag->name;
         $tag->delete();
-        PublicCache::flush();
+        PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
             ->with('success', 'Tag "' . $name . '" berhasil dihapus.');

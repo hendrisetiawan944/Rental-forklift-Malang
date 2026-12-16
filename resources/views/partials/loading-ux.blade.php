@@ -108,10 +108,14 @@
 
         startProgress();
 
-        const submitter = e.submitter || form.querySelector('button[type="submit"], #btn-publish-now, #btn-cs-publish');
+        const submitter = form._activeSubmitter
+            || e.submitter
+            || form.querySelector('button[type="submit"], #btn-publish-now, #btn-cs-publish');
+        form._activeSubmitter = null;
+
         const buttons = form.querySelectorAll('button[type="submit"], #btn-save-draft, #btn-publish-now, #btn-cs-draft, #btn-cs-publish');
 
-        setTimeout(() => {
+        window.requestAnimationFrame(() => {
             buttons.forEach((btn) => {
                 if (btn.dataset.loadingActive === '1') return;
                 btn.dataset.loadingActive = '1';
@@ -123,7 +127,7 @@
                     btn.innerHTML = `${spinnerSvg}<span>${label}</span>`;
                 }
             });
-        }, 0);
+        });
     });
 })();
 </script>

@@ -243,8 +243,9 @@
                             </svg>
                         </div>
                         <p class="text-xs font-bold text-slate-700">Klik atau Seret Gambar ke Sini</p>
-                        <p class="text-[11px] text-slate-400 mt-1">JPG, PNG maks 2MB, rekomendasi 1200x630 px</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Otomatis dikompres ke maks 1100 px (JPEG) agar unggah &amp; simpan cepat</p>
                     </div>
+                    <p id="post-image-status" class="hidden text-[11px] font-medium text-emerald-700 mt-2"></p>
 
                     <input type="file" name="featured_image" id="post-image-input" accept="image/jpeg,image/png,image/webp" class="hidden">
 
@@ -344,6 +345,7 @@
 @endsection
 
 @push('scripts')
+@include('partials.image-compressor')
 <script>
 function execFmt(cmd, val = null) {
     document.getElementById('rich-editor')?.focus();
@@ -392,20 +394,33 @@ document.addEventListener('DOMContentLoaded', () => {
     excerptInput?.addEventListener('input', updateCounter);
 
     // Bottom action buttons ("Simpan ke Draft" vs "Publikasikan Sekarang")
-    document.getElementById('btn-save-draft')?.addEventListener('click', () => {
+    let pendingCompression = null;
+
+    function triggerPostSubmit(targetStatus, clickedBtn) {
         syncEditor();
-        if (statusSelect) statusSelect.value = 'draft';
-        form?.requestSubmit();
+        if (statusSelect && targetStatus) {
+            statusSelect.value = targetStatus;
+        }
+        if (form) form._activeSubmitter = clickedBtn;
+        if (pendingCompression) {
+            pendingCompression.finally(() => form?.requestSubmit());
+        } else {
+            form?.requestSubmit();
+        }
+    }
+
+    document.getElementById('btn-save-draft')?.addEventListener('click', (e) => {
+        triggerPostSubmit('draft', e.currentTarget);
     });
 
-    document.getElementById('btn-publish-now')?.addEventListener('click', () => {
-        syncEditor();
+    document.getElementById('btn-publish-now')?.addEventListener('click', (e) => {
+        let nextStatus = null;
         if (statusSelect && statusSelect.value !== 'draft') {
-            statusSelect.value = 'published';
+            nextStatus = 'published';
         } else if (statusSelect && !@json($isEdit)) {
-            statusSelect.value = 'published';
+            nextStatus = 'published';
         }
-        form?.requestSubmit();
+        triggerPostSubmit(nextStatus, e.currentTarget);
     });
 
     form?.addEventListener('submit', syncEditor);
@@ -489,17 +504,46 @@ document.addEventListener('DOMContentLoaded', () => {
     pickerDropdown?.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('click', () => pickerDropdown?.classList.add('hidden'));
 
-    // Featured Image Upload (Click + Drag & Drop + Reset)
+    // Featured Image Upload (Click + Drag & Drop + Kompresi Canvas + Reset)
     const dropzone = document.getElementById('image-dropzone');
     const imgInput = document.getElementById('post-image-input');
     const imgPreview = document.getElementById('post-image-preview');
+    const imgStatus = document.getElementById('post-image-status');
     const changeImgBtn = document.getElementById('btn-change-image');
     const resetImgBtn = document.getElementById('btn-reset-image');
 
     function handleImageFile(file) {
         if (!file || !file.type.startsWith('image/')) return;
         imgPreview.src = URL.createObjectURL(file);
-        if (autosaveText) autosaveText.textContent = `Gambar "${file.name}" siap diunggah`;
+        if (imgStatus) {
+            imgStatus.textContent = 'Mengompres gambar...';
+            imgStatus.classList.remove('hidden', 'text-emerald-700');
+            imgStatus.classList.add('text-blue-600');
+        }
+        if (autosaveText) autosaveText.textContent = 'Mengompres gambar agar proses simpan lebih cepat...';
+
+        pendingCompression = window.compressImageInputFile(file, imgInput, { maxWidth: 1100, quality: 0.78 })
+            .then((result) => {
+                if (result?.file && imgPreview) {
+                    imgPreview.src = URL.createObjectURL(result.file);
+                }
+                if (result) {
+                    const before = window.formatFileSize(result.originalSize);
+                    const after = window.formatFileSize(result.compressedSize);
+                    const summary = result.compressed
+                        ? `Gambar dikompres: ${before} → ${after} (${result.width}px)`
+                        : `Gambar siap diunggah (${after})`;
+                    if (imgStatus) {
+                        imgStatus.textContent = summary;
+                        imgStatus.classList.remove('text-blue-600');
+                        imgStatus.classList.add('text-emerald-700');
+                    }
+                    if (autosaveText) autosaveText.textContent = summary;
+                }
+            })
+            .finally(() => {
+                pendingCompression = null;
+            });
     }
 
     dropzone?.addEventListener('click', () => imgInput?.click());
@@ -535,8 +579,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     resetImgBtn?.addEventListener('click', () => {
+        pendingCompression = null;
         if (imgInput) imgInput.value = '';
         if (imgPreview) imgPreview.src = imgPreview.dataset.defaultSrc;
+        if (imgStatus) {
+            imgStatus.textContent = '';
+            imgStatus.classList.add('hidden');
+        }
     });
 });
 </script>

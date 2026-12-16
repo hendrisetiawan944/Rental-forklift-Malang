@@ -76,6 +76,15 @@ class ImageUploadHelper
         $binary = $realPath && is_readable($realPath) ? file_get_contents($realPath) : '';
         $mime = $file->getMimeType() ?: 'image/jpeg';
 
+        // Jika gambar sudah dikompres di browser (JPEG/WEBP <= 180 KB), langsung encode tanpa beban CPU server
+        if (
+            $binary !== ''
+            && strlen($binary) <= 180_000
+            && in_array($mime, ['image/jpeg', 'image/webp'], true)
+        ) {
+            return 'data:' . $mime . ';base64,' . base64_encode($binary);
+        }
+
         if ($binary !== '' && class_exists(\Imagick::class)) {
             try {
                 $im = new \Imagick();

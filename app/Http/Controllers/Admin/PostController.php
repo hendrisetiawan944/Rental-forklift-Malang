@@ -47,7 +47,7 @@ class PostController extends Controller
         }
 
         $posts = $query->orderByDesc('updated_at')->paginate(10)->withQueryString();
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::select(['id', 'name'])->orderBy('name')->get();
 
         return view('admin.posts.index', [
             'posts' => $posts,
@@ -74,8 +74,8 @@ class PostController extends Controller
                 'author_name' => auth()->user()->name ?? 'Tim Redaksi Otomotif',
                 'published_at' => now(),
             ]),
-            'categories' => Category::orderBy('name')->get(),
-            'tags' => Tag::orderBy('name')->get(),
+            'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),
+            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
             'isEdit' => false,
         ]);
     }
@@ -92,8 +92,11 @@ class PostController extends Controller
         }
 
         $post = Post::create($data);
-        $post->tags()->sync($request->input('tags', []));
-        PublicCache::flush();
+        $tagIds = $this->resolveValidTagIds($request->input('tags', []));
+        if ($tagIds !== []) {
+            $post->tags()->sync($tagIds);
+        }
+        PublicCache::flushPosts($post->type);
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $post->title . '" berhasil disimpan.');
@@ -101,21 +104,22 @@ class PostController extends Controller
 
     public function edit(Post $post): View
     {
-        $post->load('tags');
+        $post->load('tags:id,name');
 
         return view('admin.posts.form', [
             'post' => $post,
-            'categories' => Category::orderBy('name')->get(),
-            'tags' => Tag::orderBy('name')->get(),
+            'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),
+            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
             'isEdit' => true,
         ]);
     }
 
     public function update(Request $request, Post $post): RedirectResponse
     {
+        $previousType = $post->type;
         $validated = $this->validateData($request);
         $data = $this->preparePayload($request, $validated, $post);
-        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title'], $post->id);
+        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title'], $post->id, $post->slug);
 
         if ($request->hasFile('featured_image')) {
             $this->deleteOldUploadedImage($post->featured_image);
@@ -123,8 +127,8 @@ class PostController extends Controller
         }
 
         $post->update($data);
-        $post->tags()->sync($request->input('tags', []));
-        PublicCache::flush();
+        $post->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+        PublicCache::flushPosts($previousType === $post->type ? $post->type : null);
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $post->title . '" berhasil diperbarui.');
@@ -133,9 +137,10 @@ class PostController extends Controller
     public function destroy(Post $post): RedirectResponse
     {
         $title = $post->title;
+        $type = $post->type;
         $this->deleteOldUploadedImage($post->featured_image);
         $post->delete();
-        PublicCache::flush();
+        PublicCache::flushPosts($type);
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Konten "' . $title . '" berhasil dihapus.');
@@ -157,7 +162,7 @@ class PostController extends Controller
             'show_on_home' => ['nullable', 'boolean'],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'tags' => ['nullable', 'array'],
-            'tags.*' => ['exists:tags,id'],
+            'tags.*' => ['integer'],
         ], [
             'title.required' => 'Judul konten wajib diisi.',
             'excerpt.required' => 'Ringkasan / snippet wajib diisi.',
@@ -191,9 +196,30 @@ class PostController extends Controller
         ];
     }
 
-    protected function uniqueSlug(string $source, ?int $ignoreId = null): string
+    protected function resolveValidTagIds(mixed $rawTags): array
+    {
+        $ids = collect(is_array($rawTags) ? $rawTags : [])
+            ->map(fn ($id) => (int) $id)
+            ->filter(fn ($id) => $id > 0)
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($ids === []) {
+            return [];
+        }
+
+        return Tag::whereIn('id', $ids)->pluck('id')->all();
+    }
+
+    protected function uniqueSlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
     {
         $base = Str::slug($source) ?: 'konten-otomotif';
+
+        if ($currentSlug !== null && $base === $currentSlug) {
+            return $currentSlug;
+        }
+
         $slug = $base;
         $counter = 2;
 

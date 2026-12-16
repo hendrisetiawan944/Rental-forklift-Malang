@@ -41,14 +41,16 @@ export async function initAnimations() {
         return;
     }
 
-    // 0. Animasi Masuk Halaman (Page Enter) — halus, singkat & natural
+    const pageType = document.body?.dataset?.pageType || '';
+
+    // 0. Animasi Masuk Halaman (Page Enter) — halus di publik, super ringan & instan di admin
     const pageRoot = document.querySelector('[data-page-transition]');
     if (pageRoot) {
         pageRoot.classList.remove('page-leaving');
         const enterAnim = animate(
             pageRoot,
-            { opacity: [0, 1], y: [12, 0] },
-            { duration: 0.38, easing: [0.22, 1, 0.36, 1] }
+            pageType === 'admin' ? { opacity: [0.6, 1] } : { opacity: [0, 1], y: [12, 0] },
+            { duration: pageType === 'admin' ? 0.18 : 0.38, easing: [0.22, 1, 0.36, 1] }
         );
         enterAnim.finished
             .then(() => {
@@ -69,28 +71,29 @@ export async function initAnimations() {
         }
     });
 
-    // 1. Motion Micro-Interactions (ringan & instan di semua halaman)
-    document
-        .querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]')
-        .forEach((el) => {
-            press(el, (target) => {
-                animate(target, { scale: 0.98 }, { duration: 0.1, easing: 'ease-out' });
-                return () => {
-                    animate(target, { scale: 1 }, { duration: 0.14, easing: 'ease-out' });
-                };
+    // 1. Motion Micro-Interactions (hanya di halaman publik/auth agar tombol admin tetap instan)
+    if (pageType !== 'admin') {
+        document
+            .querySelectorAll('[data-motion="btn"], .segment-btn, button[type="submit"]')
+            .forEach((el) => {
+                press(el, (target) => {
+                    animate(target, { scale: 0.98 }, { duration: 0.1, easing: 'ease-out' });
+                    return () => {
+                        animate(target, { scale: 1 }, { duration: 0.14, easing: 'ease-out' });
+                    };
+                });
+            });
+
+        document.querySelectorAll('[data-motion="nav-link"]').forEach((link) => {
+            link.addEventListener('mouseenter', () => {
+                animate(link, { y: -1 }, { duration: 0.14, easing: 'ease-out' });
+            });
+            link.addEventListener('mouseleave', () => {
+                animate(link, { y: 0 }, { duration: 0.16, easing: 'ease-out' });
             });
         });
+    }
 
-    document.querySelectorAll('[data-motion="nav-link"]').forEach((link) => {
-        link.addEventListener('mouseenter', () => {
-            animate(link, { y: -1 }, { duration: 0.14, easing: 'ease-out' });
-        });
-        link.addEventListener('mouseleave', () => {
-            animate(link, { y: 0 }, { duration: 0.16, easing: 'ease-out' });
-        });
-    });
-
-    const pageType = document.body?.dataset?.pageType || '';
     const hasGsapNodes = Boolean(
         document.querySelector('[data-gsap], [data-gsap-stagger]')
     );
