@@ -4,30 +4,25 @@
 
 @section('content')
     <!-- 1. HERO SECTION -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-[#F2F4F7] to-[#EAEEF2] border-b border-slate-200/80">
-        <!-- Aksen Latar Studio Halus Seperti Contoh MYAUTO (Bidang Diagonal + Pola Titik Samar di Tengah-Kanan) -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-[#F3F4F6] to-[#EDF0F4] border-b border-slate-200/80">
+        <!-- Aksen Latar Studio Halus (Pola Titik & Bidang Diagonal Samar di Tengah-Kanan) -->
         <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
-            <div class="absolute inset-0 opacity-45"
-                 style="background-image: radial-gradient(rgba(148, 163, 184, 0.36) 1px, transparent 1px); background-size: 18px 18px;"></div>
-            <!-- Bidang diagonal studio terang halus dari tengah-bawah ke kanan-atas -->
-            <div class="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[68%] h-[340px] -rotate-[18deg] bg-gradient-to-r from-slate-200/50 via-slate-100/60 to-white/70"></div>
-            <!-- Area kiri tetap bersih & tenang agar teks sangat mudah dibaca -->
+            <div class="absolute inset-0 opacity-40"
+                 style="background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px); background-size: 18px 18px;"></div>
+            <div class="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[66%] h-[330px] -rotate-[18deg] bg-gradient-to-r from-slate-200/40 via-slate-100/50 to-white/60"></div>
             <div class="absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/88 to-transparent"></div>
         </div>
 
         <!-- Container Terkunci max-w-7xl: Posisi & Skala 100% Stabil di Semua Level Zoom -->
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[490px] flex items-center">
-            <!-- Visual SUV Hero Desktop: Besar di Tengah-Kanan, Tajam Penuh & Menyatu Tanpa Bingkai -->
-            <div class="hidden lg:block absolute inset-y-0 right-0 w-[58%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[500px] flex items-center">
+            <!-- Visual SUV Hero Desktop: Besar di Tengah-Kanan, Sedikit Turun, Menyatu Penuh Tanpa Batas Kotak -->
+            <div class="hidden lg:block absolute inset-y-0 right-0 w-[60%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
                 <img src="{{ asset('images/cars/mobil.jpeg') }}"
                      alt="Model Mobil Studi Kasus Rental Mobil Malang"
                      fetchpriority="high"
                      decoding="async"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-cover object-[96%_36%] scale-[1.08] -translate-x-5 translate-y-3 mix-blend-multiply">
-                <!-- Hilangkan batas tepi lantai studio secara halus tanpa efek awan pada mobil -->
-                <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#F3F5F8] to-transparent"></div>
-                <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#F3F5F8]/90 to-transparent"></div>
+                     class="w-full h-full object-cover object-[95%_40%] scale-[1.12] -translate-x-6 translate-y-5 brightness-[1.07] contrast-[1.06] mix-blend-multiply">
             </div>
 
             <!-- Kiri: Konten Hero (z-10, Ruang Aman, 100% Bebas Tumpukan di Semua Zoom) -->
@@ -82,7 +77,7 @@
                  fetchpriority="high"
                  decoding="async"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[86%_45%] block mix-blend-multiply">
+                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[86%_45%] block brightness-[1.07] contrast-[1.06] mix-blend-multiply">
         </div>
     </section>
 
