@@ -51,15 +51,15 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Foto Mobil Hero -->
-                <div class="lg:col-span-6" data-gsap="hero-media">
-                    <div class="rounded-2xl overflow-hidden border border-slate-200/80 ring-1 ring-slate-900/5 bg-slate-100 shadow-md">
-                        <img src="/images/hero-car.jpg"
+                <!-- Kanan: Visual Mobil Hero (Tanpa Bingkai Kotak, Menyatu Halus dengan Latar) -->
+                <div class="lg:col-span-6 flex items-center justify-center lg:justify-end" data-gsap="hero-media">
+                    <div class="relative w-full max-w-xl lg:max-w-none">
+                        <img src="{{ asset('images/cars/mobil.jpeg') }}"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="w-full h-[270px] sm:h-[350px] object-cover">
+                             class="hero-car-blend w-full h-[240px] sm:h-[310px] lg:h-[350px] xl:h-[380px] object-cover object-[74%_56%] select-none">
                     </div>
                 </div>
             </div>
