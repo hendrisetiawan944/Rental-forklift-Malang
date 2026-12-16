@@ -91,19 +91,19 @@ class RentalMobilMalangTest extends TestCase
 
     public function test_admin_pages_require_admin_authentication(): void
     {
-        $this->get('/admin/dashboard')->assertRedirect(route('admin.login'));
-        $this->get('/admin/studi-kasus')->assertRedirect(route('admin.login'));
-        $this->get('/admin/konten')->assertRedirect(route('admin.login'));
+        $this->get('/backoffice/dashboard')->assertRedirect(route('admin.login'));
+        $this->get('/backoffice/studi-kasus')->assertRedirect(route('admin.login'));
+        $this->get('/backoffice/konten')->assertRedirect(route('admin.login'));
 
         $member = User::where('role', 'member')->firstOrFail();
-        $this->actingAs($member)->get('/admin/dashboard')->assertRedirect(route('home'));
+        $this->actingAs($member)->get('/backoffice/dashboard')->assertRedirect(route('home'));
     }
 
     public function test_admin_author_options_use_the_admin_and_preserve_existing_authors(): void
     {
         $this->actingAs(User::where('role', 'admin')->firstOrFail());
 
-        $this->get('/admin/konten/create')
+        $this->get('/backoffice/konten/create')
             ->assertOk()
             ->assertSee('<option value="Admin Rental Mobil Malang"', false)
             ->assertDontSee('<option value="Tim Redaksi Rental Mobil Malang"', false)
@@ -111,7 +111,7 @@ class RentalMobilMalangTest extends TestCase
             ->assertDontSee('<option value="Tim Teknis Otomotif"', false)
             ->assertDontSee('<option value="Edukasi Rental Mobil Malang"', false);
 
-        $this->get('/admin/studi-kasus/create')
+        $this->get('/backoffice/studi-kasus/create')
             ->assertOk()
             ->assertSee('<option value="Admin Rental Mobil Malang"', false)
             ->assertDontSee('<option value="Tim Redaksi Rental Mobil Malang"', false)
@@ -120,28 +120,28 @@ class RentalMobilMalangTest extends TestCase
             ->assertDontSee('<option value="Edukasi Rental Mobil Malang"', false);
 
         $legacyPost = Post::where('author_name', '!=', 'Admin Rental Mobil Malang')->firstOrFail();
-        $this->get('/admin/konten/' . $legacyPost->id . '/edit')
+        $this->get('/backoffice/konten/' . $legacyPost->id . '/edit')
             ->assertOk()
             ->assertSee('<option value="' . e($legacyPost->author_name) . '" selected>', false);
 
         $legacyCaseStudy = CarCaseStudy::where('author_name', '!=', 'Admin Rental Mobil Malang')->firstOrFail();
-        $this->get('/admin/studi-kasus/' . $legacyCaseStudy->id . '/edit')
+        $this->get('/backoffice/studi-kasus/' . $legacyCaseStudy->id . '/edit')
             ->assertOk()
             ->assertSee('<option value="' . e($legacyCaseStudy->author_name) . '" selected>', false);
     }
 
     public function test_admin_login_and_dashboard_analytics_work(): void
     {
-        $this->get('/admin/login')->assertOk()->assertSee('Masuk ke Panel Admin');
+        $this->get('/backoffice/login')->assertOk()->assertSee('Masuk ke Panel Admin');
 
-        $loginRes = $this->post('/admin/login', [
+        $loginRes = $this->post('/backoffice/login', [
             'email' => 'admin@rentalmobilmalang.id',
             'password' => 'password123',
         ]);
 
         $loginRes->assertRedirect(route('admin.dashboard'));
 
-        $this->get('/admin/dashboard')
+        $this->get('/backoffice/dashboard')
             ->assertOk()
             ->assertSee('Total Studi Kasus')
             ->assertSee('Tren Pembaca')
@@ -149,7 +149,7 @@ class RentalMobilMalangTest extends TestCase
             ->assertSee('Aktivitas Konten Terbaru');
 
         foreach (['today', '7d', '30d', '6m', '1y'] as $range) {
-            $this->getJson('/admin/dashboard/chart-data?range=' . $range)
+            $this->getJson('/backoffice/dashboard/chart-data?range=' . $range)
                 ->assertOk()
                 ->assertJsonStructure(['range', 'labels', 'values', 'peak_value', 'peak_label', 'avg_read_time']);
         }
@@ -164,10 +164,10 @@ class RentalMobilMalangTest extends TestCase
         $this->actingAs($admin);
 
         // 1. CRUD Studi Kasus
-        $this->get('/admin/studi-kasus')->assertOk();
-        $this->get('/admin/studi-kasus/create')->assertOk();
+        $this->get('/backoffice/studi-kasus')->assertOk();
+        $this->get('/backoffice/studi-kasus/create')->assertOk();
 
-        $this->post('/admin/studi-kasus', [
+        $this->post('/backoffice/studi-kasus', [
             'name' => 'Toyota Avanza Veloz',
             'brand' => 'Toyota',
             'segment' => 'MPV / Keluarga',
@@ -197,14 +197,14 @@ class RentalMobilMalangTest extends TestCase
         ])->assertRedirect(route('admin.case-studies.index'));
 
         $createdCs = CarCaseStudy::where('name', 'Toyota Avanza Veloz')->firstOrFail();
-        $this->get('/admin/studi-kasus/' . $createdCs->id . '/edit')->assertOk();
-        $this->delete('/admin/studi-kasus/' . $createdCs->id)->assertRedirect(route('admin.case-studies.index'));
+        $this->get('/backoffice/studi-kasus/' . $createdCs->id . '/edit')->assertOk();
+        $this->delete('/backoffice/studi-kasus/' . $createdCs->id)->assertRedirect(route('admin.case-studies.index'));
 
         // 2. CRUD Berita & Artikel
-        $this->get('/admin/konten')->assertOk();
-        $this->get('/admin/konten/create')->assertOk();
+        $this->get('/backoffice/konten')->assertOk();
+        $this->get('/backoffice/konten/create')->assertOk();
 
-        $this->post('/admin/konten', [
+        $this->post('/backoffice/konten', [
             'type' => 'article',
             'title' => 'Tips Berkendara Aman di Jalur Pujon Malang',
             'category_id' => $category->id,
@@ -218,28 +218,28 @@ class RentalMobilMalangTest extends TestCase
         ])->assertRedirect(route('admin.posts.index'));
 
         $createdPost = Post::where('title', 'Tips Berkendara Aman di Jalur Pujon Malang')->firstOrFail();
-        $this->get('/admin/konten/' . $createdPost->id . '/edit')->assertOk();
-        $this->delete('/admin/konten/' . $createdPost->id)->assertRedirect(route('admin.posts.index'));
+        $this->get('/backoffice/konten/' . $createdPost->id . '/edit')->assertOk();
+        $this->delete('/backoffice/konten/' . $createdPost->id)->assertRedirect(route('admin.posts.index'));
 
         // 3. Kategori & Tag
-        $this->get('/admin/kategori-tag')->assertOk();
-        $this->post('/admin/kategori', ['name' => 'Crossover', 'type' => 'case_study'])->assertRedirect(route('admin.taxonomy.index'));
-        $this->post('/admin/tag', ['name' => 'Touring Malang'])->assertRedirect(route('admin.taxonomy.index'));
+        $this->get('/backoffice/kategori-tag')->assertOk();
+        $this->post('/backoffice/kategori', ['name' => 'Crossover', 'type' => 'case_study'])->assertRedirect(route('admin.taxonomy.index'));
+        $this->post('/backoffice/tag', ['name' => 'Touring Malang'])->assertRedirect(route('admin.taxonomy.index'));
         $this->assertDatabaseHas('categories', ['name' => 'Crossover']);
         $this->assertDatabaseHas('tags', ['name' => 'Touring Malang']);
 
         // 4. Pesan Masuk & Pengaturan Akun
-        $this->get('/admin/pesan')->assertOk();
-        $this->get('/admin/pengaturan-akun')->assertOk();
+        $this->get('/backoffice/pesan')->assertOk();
+        $this->get('/backoffice/pengaturan-akun')->assertOk();
 
-        $this->put('/admin/pengaturan-akun/profil', [
+        $this->put('/backoffice/pengaturan-akun/profil', [
             'name' => 'Admin Rental Mobil Malang',
             'email' => 'admin@rentalmobilmalang.id',
             'job_title' => 'Chief Editor & Admin',
             'items_per_page' => 15,
         ])->assertRedirect(route('admin.settings.account'));
 
-        $this->put('/admin/pengaturan-akun/password', [
+        $this->put('/backoffice/pengaturan-akun/password', [
             'current_password' => 'password123',
             'password' => 'newpassword123',
             'password_confirmation' => 'newpassword123',
@@ -256,10 +256,10 @@ class RentalMobilMalangTest extends TestCase
             'HTTP_X_FORWARDED_HOST' => 'rentalmobilmalang.vercel.app',
             'HTTP_X_FORWARDED_PORT' => '443',
             'REMOTE_ADDR' => '10.0.0.1',
-        ])->get('/admin/login');
+        ])->get('/backoffice/login');
 
         $response->assertOk()
-            ->assertSee('action="https://rentalmobilmalang.vercel.app/admin/login"', false);
+            ->assertSee('action="https://rentalmobilmalang.vercel.app/backoffice/login"', false);
     }
 
     public function test_image_upload_uses_data_uri_on_vercel_read_only_filesystem(): void
@@ -277,7 +277,7 @@ class RentalMobilMalangTest extends TestCase
                 file_get_contents(public_path('images/cars/honda-brio.jpg'))
             );
 
-            $this->post('/admin/studi-kasus', [
+            $this->post('/backoffice/studi-kasus', [
                 'name' => 'Suzuki Ertiga Hybrid',
                 'brand' => 'Suzuki',
                 'segment' => 'MPV / Keluarga',
@@ -311,7 +311,7 @@ class RentalMobilMalangTest extends TestCase
             $this->assertSame($cs->featured_image, $cs->image_url);
 
             // Hapus kembali — tidak boleh error filesystem
-            $this->delete('/admin/studi-kasus/' . $cs->id)->assertRedirect(route('admin.case-studies.index'));
+            $this->delete('/backoffice/studi-kasus/' . $cs->id)->assertRedirect(route('admin.case-studies.index'));
 
             // Uji juga upload pada PostController
             $samplePostImage = UploadedFile::fake()->createWithContent(
@@ -319,7 +319,7 @@ class RentalMobilMalangTest extends TestCase
                 file_get_contents(public_path('images/posts/malang-road.jpg'))
             );
 
-            $this->post('/admin/konten', [
+            $this->post('/backoffice/konten', [
                 'type' => 'news',
                 'title' => 'Uji Upload Gambar Vercel',
                 'category_id' => $category->id,
@@ -335,7 +335,7 @@ class RentalMobilMalangTest extends TestCase
             $this->assertStringStartsWith('data:image/', $post->featured_image);
             $this->assertSame($post->featured_image, $post->image_url);
 
-            $this->delete('/admin/konten/' . $post->id)->assertRedirect(route('admin.posts.index'));
+            $this->delete('/backoffice/konten/' . $post->id)->assertRedirect(route('admin.posts.index'));
         } finally {
             putenv('VERCEL');
         }
@@ -350,7 +350,7 @@ class RentalMobilMalangTest extends TestCase
         $this->get('/berita')->assertOk()->assertDontSee('Berita Baru Cache Test');
 
         // Admin menambah berita baru -> harus otomatis flush cache publik
-        $this->actingAs($admin)->post('/admin/konten', [
+        $this->actingAs($admin)->post('/backoffice/konten', [
             'type' => 'news',
             'title' => 'Berita Baru Cache Test',
             'category_id' => $category->id,
@@ -430,8 +430,8 @@ class RentalMobilMalangTest extends TestCase
             'status' => 'published',
         ];
 
-        $this->actingAs($admin)->post('/admin/konten', $payload)->assertRedirect(route('admin.posts.index'));
-        $this->actingAs($admin)->post('/admin/konten', $payload)->assertRedirect(route('admin.posts.index'));
+        $this->actingAs($admin)->post('/backoffice/konten', $payload)->assertRedirect(route('admin.posts.index'));
+        $this->actingAs($admin)->post('/backoffice/konten', $payload)->assertRedirect(route('admin.posts.index'));
 
         $posts = Post::where('title', 'Uji Judul Duplikat Otomotif')->orderBy('id')->get();
         $this->assertCount(2, $posts);
@@ -449,7 +449,7 @@ class RentalMobilMalangTest extends TestCase
         $this->assertStringContainsString('<ul><li>Efisiensi BBM tinggi</li></ul>', $sanitized);
 
         // Update post ke-2 dengan slug yang sama dengan post pertama -> tetap harus unik
-        $this->actingAs($admin)->put('/admin/konten/' . $posts[1]->id, array_merge($payload, [
+        $this->actingAs($admin)->put('/backoffice/konten/' . $posts[1]->id, array_merge($payload, [
             'slug' => 'uji-judul-duplikat-otomotif',
         ]))->assertRedirect(route('admin.posts.index'));
 

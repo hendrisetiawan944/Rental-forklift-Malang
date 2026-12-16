@@ -29,7 +29,7 @@ Route::post('/daftar', [PublicAuthController::class, 'register'])->name('public.
 Route::post('/keluar', [PublicAuthController::class, 'logout'])->name('public.logout');
 
 // ================= ADMIN BACKEND =================
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('backoffice')->name('admin.')->group(function () {
     // Login Admin
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
