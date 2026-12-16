@@ -5,6 +5,7 @@
 <script>
 (function () {
     const bar = document.getElementById('nav-progress-bar');
+    const skeleton = document.getElementById('page-transition-skeleton');
     const prefersReducedMotion = () =>
         typeof window !== 'undefined' &&
         window.matchMedia &&
@@ -12,6 +13,42 @@
 
     let timer = null;
     let safetyTimer = null;
+    let skeletonTimer = null;
+
+    function resolveSkeletonMode(targetPath) {
+        if (!targetPath) return 'grid';
+        const clean = targetPath.replace(/\/+$/, '');
+        if (/^\/(?:studi-kasus|berita|artikel)\/[^/]+$/.test(clean)) {
+            return 'detail';
+        }
+        return 'grid';
+    }
+
+    function showSkeleton(targetPath) {
+        if (!skeleton) return;
+        clearTimeout(skeletonTimer);
+
+        const mode = resolveSkeletonMode(targetPath);
+        skeleton.querySelectorAll('[data-skeleton-panel]').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.dataset.skeletonPanel !== mode);
+        });
+
+        // Tampilkan halus setelah 80ms agar tidak berkedip pada respons instan
+        skeletonTimer = setTimeout(() => {
+            skeleton.classList.remove('hidden');
+            window.requestAnimationFrame(() => {
+                skeleton.classList.remove('opacity-0');
+                skeleton.classList.add('opacity-100');
+            });
+        }, 80);
+    }
+
+    function hideSkeleton() {
+        clearTimeout(skeletonTimer);
+        if (!skeleton) return;
+        skeleton.classList.remove('opacity-100');
+        skeleton.classList.add('opacity-0', 'hidden');
+    }
 
     function startProgress() {
         if (!bar) return;
@@ -28,11 +65,12 @@
         }, 180);
 
         // Pengaman jika navigasi dibatalkan atau server tidak merespons
-        safetyTimer = setTimeout(resetTransitionState, 12000);
+        safetyTimer = setTimeout(resetTransitionState, 10000);
     }
 
-    function startPageLeave() {
+    function startPageLeave(targetPath) {
         startProgress();
+        showSkeleton(targetPath);
         if (prefersReducedMotion()) return;
         const pageRoot = document.querySelector('[data-page-transition]');
         if (pageRoot) {
@@ -43,6 +81,7 @@
     function resetTransitionState() {
         clearInterval(timer);
         clearTimeout(safetyTimer);
+        hideSkeleton();
 
         if (bar) {
             bar.style.opacity = '0';
@@ -66,10 +105,11 @@
         });
     }
 
-    // Reset bersih saat kembali lewat Back/Forward browser (bfcache)
+    // Pastikan skeleton selalu tertutup saat halaman selesai dimuat atau kembali lewat Back/Forward (bfcache)
+    resetTransitionState();
     window.addEventListener('pageshow', resetTransitionState);
 
-    // Indikator instan & fade-out halus saat klik tautan navigasi internal
+    // Indikator instan, skeleton loading & fade-out halus saat klik tautan navigasi internal
     document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
             return;
@@ -95,11 +135,11 @@
             if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) {
                 return;
             }
-            startPageLeave();
+            startPageLeave(url.pathname);
         } catch (_) {}
     });
 
-    // Status loading & disable otomatis pada tombol saat form disubmit
+    // Status loading & disable otomatis pada tombol saat form disubmit (+ skeleton untuk form pencarian/filter GET publik)
     const spinnerSvg = '<svg class="w-3.5 h-3.5 animate-spin inline-block mr-1.5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>';
 
     document.addEventListener('submit', (e) => {
@@ -107,6 +147,15 @@
         if (!form || e.defaultPrevented) return;
 
         startProgress();
+
+        if ((form.method || 'get').toLowerCase() === 'get' && skeleton) {
+            try {
+                const actionUrl = new URL(form.action || window.location.href, window.location.origin);
+                showSkeleton(actionUrl.pathname);
+            } catch (_) {
+                showSkeleton(window.location.pathname);
+            }
+        }
 
         const submitter = form._activeSubmitter
             || e.submitter

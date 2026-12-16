@@ -98,6 +98,8 @@
         @yield('content')
     </main>
 
+    @include('partials.page-skeleton')
+
     <!-- Footer Gelap -->
     <footer class="bg-[#0B1324] text-slate-300 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
