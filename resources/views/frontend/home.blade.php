@@ -120,74 +120,185 @@
         </div>
     </section>
 
-    <!-- 2. SECTION STUDI KASUS MOBIL POPULER -->
+    <!-- 2. SECTION STUDI KASUS MOBIL POPULER & TARIF SEWA -->
     <section id="studi-kasus-populer" class="bg-slate-50/90 border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <!-- Baris Header & Toggle Paket -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">Studi Kasus Pilihan</span>
-                    <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-slate-900 tracking-tight mt-1">Studi Kasus Mobil Populer</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-2xl">
-                        Analisis mendalam sejarah, spesifikasi, transmisi, dan hasil uji performa mobil pilihan
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">STUDI KASUS PILIHAN &amp; TARIF SEWA</span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-1">Studi Kasus Mobil Populer</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
+                        Analisis mendalam sejarah, spesifikasi, transmisi, dan hasil uji performa mobil pilihan &mdash; lengkap dengan paket harga sewa harian maupun mingguan.
                     </p>
                 </div>
-                <a href="{{ route('case-studies.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700 shrink-0">
-                    Lihat Semua Studi Kasus &rarr;
-                </a>
+
+                <div class="flex flex-col items-start lg:items-end gap-2.5 shrink-0">
+                    <a href="#layanan-transparansi" class="text-xs font-semibold text-blue-600 hover:text-blue-700 transition">
+                        Lihat Semua Paket Layanan &rarr;
+                    </a>
+                    <!-- Toggle Paket Sewa -->
+                    <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs" id="package-toggle-bar">
+                        <button type="button" data-package="self_drive"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-xs transition cursor-pointer">
+                            Lepas Kunci
+                        </button>
+                        <button type="button" data-package="driver_bbm"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-600 transition cursor-pointer">
+                            + Driver &amp; BBM
+                        </button>
+                        <button type="button" data-package="weekly"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-600 transition cursor-pointer">
+                            Paket Mingguan
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Filter Kategori / Segmen -->
-            <div class="flex flex-wrap items-center gap-2 mb-8" id="segment-filter-bar">
-                @foreach($segments as $seg)
-                    <button type="button"
-                            data-segment="{{ $seg }}"
-                            class="segment-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer {{ $activeSegment === $seg ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200/90 hover:border-blue-300 hover:text-blue-600' }}">
-                        {{ $seg }}
-                    </button>
-                @endforeach
+            <!-- Baris Filter Kategori & Info Tarif Aktif -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-8">
+                <div class="flex flex-wrap items-center gap-2" id="segment-filter-bar">
+                    @foreach($segments as $seg)
+                        <button type="button"
+                                data-segment="{{ $seg }}"
+                                class="segment-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer {{ $activeSegment === $seg ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200/90 hover:border-blue-300 hover:text-blue-600' }}">
+                            {{ $seg === 'Semua' ? 'SEMUA' : $seg }}
+                        </button>
+                    @endforeach
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/70 border border-blue-100 text-[11px] text-slate-600 self-start md:self-auto">
+                    <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="active-rate-info">Menampilkan tarif <strong class="text-slate-800">Lepas Kunci / 24 Jam</strong> area Malang Raya.</span>
+                </div>
             </div>
 
-            <!-- Grid 3 Kartu Studi Kasus -->
+            <!-- Grid 3 Kartu Studi Kasus & Tarif Sewa -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="case-studies-grid" data-gsap-stagger>
                 @forelse($caseStudies as $cs)
+                    @php
+                        $rp = $cs->rental_profile;
+                        $unitPayload = [
+                            'id' => $cs->id,
+                            'name' => $cs->name,
+                            'slug' => $cs->slug,
+                            'brand' => $cs->brand ?: $cs->founder,
+                            'segment' => $cs->segment,
+                            'transmission' => $cs->transmission,
+                            'capacity' => $cs->capacity,
+                            'founded_year' => $cs->founded_year,
+                            'summary' => $cs->summary,
+                            'image_url' => $cs->image_url,
+                            'detail_url' => route('case-studies.show', $cs->slug),
+                            'fuel_badge' => $rp['fuel_badge'],
+                            'fuel_short' => $rp['fuel_short'],
+                            'city_score' => $rp['city_score'],
+                            'hill_score' => $rp['hill_score'],
+                            'best_route' => $rp['best_route'],
+                            'price_self_drive' => $rp['price_self_drive'],
+                            'price_driver_bbm' => $rp['price_driver_bbm'],
+                            'price_weekly_day' => $rp['price_weekly_day'],
+                            'suspension_note' => $rp['suspension_note'],
+                            'pros' => $rp['pros'],
+                            'cons' => $rp['cons'],
+                            'rating_display' => $rp['rating_display'],
+                            'rent_count_label' => $rp['rent_count_label'],
+                        ];
+                    @endphp
                     <article data-segment="{{ $cs->segment }}"
+                             data-unit='@json($unitPayload)'
                              class="case-study-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
-                        <a href="{{ route('case-studies.show', $cs->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
-                            <img src="{{ $cs->image_url }}"
-                                 alt="{{ $cs->name }}"
-                                 loading="lazy"
-                                 decoding="async"
-                                 onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
-                                 class="w-full h-full object-cover hover:scale-102 transition duration-500">
-                        </a>
+                        <!-- Area Foto + Badge BBM Kiri Atas + Bandingkan Kanan Atas -->
+                        <div class="relative bg-gradient-to-b from-slate-50/90 via-white to-blue-50/35 border-b border-slate-100">
+                            <div class="absolute top-3 inset-x-3 z-10 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/95 border border-slate-200/80 text-[10px] font-bold text-blue-700 shadow-2xs">
+                                    {{ $rp['fuel_badge'] }}
+                                </span>
+                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 border border-slate-200/80 text-[10px] font-semibold text-slate-600 hover:border-blue-300 cursor-pointer shadow-2xs select-none">
+                                    <input type="checkbox" class="compare-checkbox w-3 h-3 rounded border-slate-300 text-blue-600 focus:ring-blue-500" value="{{ $cs->id }}">
+                                    <span>Bandingkan</span>
+                                </label>
+                            </div>
+
+                            <button type="button" class="btn-open-study block w-full aspect-[16/10] overflow-hidden cursor-pointer">
+                                <img src="{{ $cs->image_url }}"
+                                     alt="{{ $cs->name }}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
+                                     class="w-full h-full object-cover hover:scale-103 transition duration-500">
+                            </button>
+                        </div>
 
                         <div class="p-5 flex-1 flex flex-col">
-                            <!-- Tag Segmen / Transmisi / Kapasitas -->
+                            <!-- Badge Kategori / Transmisi / Kapasitas -->
                             <div class="mb-2.5">
                                 <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50/90 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wide">
                                     {{ $cs->segment }} &bull; {{ $cs->transmission }} &bull; {{ $cs->capacity }}
                                 </span>
                             </div>
 
+                            <!-- Nama Model & Pabrikan -->
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
                                 <a href="{{ route('case-studies.show', $cs->slug) }}" class="hover:text-blue-600 transition">
                                     {{ $cs->name }}
                                 </a>
                             </h3>
 
-                            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 mb-3">
-                                Pendiri: <span class="font-semibold text-slate-700">{{ $cs->founder }}</span> &bull; Berdiri: <span class="font-semibold text-slate-700">{{ $cs->founded_year }}</span>
+                            <p class="text-[11px] text-slate-500 mt-1 mb-2.5">
+                                Pabrikan: <span class="font-semibold text-slate-700">{{ $cs->brand ?: $cs->founder }}</span> &bull; Tahun: <span class="font-semibold text-slate-700">{{ $cs->founded_year }}</span>
                             </p>
 
-                            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3 flex-1">
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 flex-1">
                                 {{ $cs->summary }}
                             </p>
 
-                            <div class="mt-4 pt-3.5 border-t border-slate-100">
-                                <a href="{{ route('case-studies.show', $cs->slug) }}"
-                                   class="block w-full text-center py-2 rounded-lg border border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/60 text-xs font-semibold text-blue-600 transition">
-                                    Lihat Studi Kasus <span aria-hidden="true">&rarr;</span>
-                                </a>
+                            <!-- Indikator Persentase Rute Kota Malang & Tanjakan Batu/Bromo -->
+                            <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-slate-100">
+                                <div>
+                                    <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600 mb-1">
+                                        <span>Rute Kota Malang ({{ $rp['city_score'] }}%)</span>
+                                    </div>
+                                    <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-sky-500" style="width: {{ $rp['city_score'] }}%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600 mb-1">
+                                        <span>Tanjakan Batu/Bromo ({{ $rp['hill_score'] }}%)</span>
+                                    </div>
+                                    <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-blue-600" style="width: {{ $rp['hill_score'] }}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kotak Harga Sewa + Kapasitas -->
+                            <div class="mt-4 rounded-xl bg-slate-50/80 border border-slate-200/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="card-price-label block text-[10px] font-semibold text-slate-500">Lepas Kunci / 24 Jam</span>
+                                    <div class="flex items-baseline gap-1 mt-0.5">
+                                        <span class="card-price-value text-base font-extrabold text-blue-600">
+                                            Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}
+                                        </span>
+                                        <span class="text-[11px] text-slate-500">/hari</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold shrink-0">
+                                    {{ $cs->capacity }}
+                                </span>
+                            </div>
+
+                            <!-- 2 Tombol Aksi: Studi Kasus & Sewa Unit -->
+                            <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+                                <button type="button"
+                                        class="btn-open-study py-2 px-3 rounded-xl border border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/50 text-xs font-semibold text-slate-700 hover:text-blue-700 transition cursor-pointer">
+                                    Studi Kasus
+                                </button>
+                                <button type="button"
+                                        class="btn-open-booking py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white shadow-xs transition cursor-pointer">
+                                    Sewa Unit
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -208,6 +319,117 @@
                 </div>
                 <p class="text-sm font-bold text-slate-800">Belum Ada Studi Kasus untuk Segmen Ini</p>
                 <p class="text-xs text-slate-500 mt-1">Silakan pilih kategori segmen lain untuk melihat model mobil yang tersedia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 SECTION LAYANAN & STANDAR TRANSPARANSI (TEPAT DI ATAS BERITA) -->
+    <section id="layanan-transparansi" class="bg-white border-b border-slate-200/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10" data-gsap="reveal-section">
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                    LAYANAN &amp; STANDAR TRANSPARANSI
+                </span>
+                <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-2.5">
+                    Standar Baru Sewa Mobil Berbasis Data
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                    Kami menggabungkan keterbukaan data studi kasus kendaraan dengan kemudahan layanan rental profesional di Malang Raya.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Keunggulan Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6" data-gsap-stagger>
+                <div class="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Audit Teknis &amp; Servis Berkala</h3>
+                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                        Setiap unit memiliki catatan studi kasus aktual &mdash; mulai dari konsumsi BBM riil, kondisi suspensi, hingga kalibrasi pengereman sebelum diserahkan kepada penyewa.
+                    </p>
+                </div>
+
+                <!-- Highlight Biru -->
+                <div class="rounded-2xl bg-blue-600 text-white p-6 space-y-3 shadow-md shadow-blue-600/20">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Lepas Kunci &amp; Driver Lokal Malang</h3>
+                    <p class="text-xs sm:text-[13px] text-blue-100 leading-relaxed">
+                        Bebas memilih paket Lepas Kunci 24 Jam untuk fleksibilitas penuh, atau paket All-In Driver Lokal yang menguasai rute wisata Batu, Bromo, dan pantai selatan.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Tarif Transparan &amp; Antar-Jemput</h3>
+                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                        Tanpa biaya tersembunyi. Gratis pengantaran unit ke Stasiun Malang Kota Baru maupun hotel dalam kota, serta dukungan layanan Bandara Abdulrachman Saleh.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Paket Layanan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-gsap-stagger>
+                <!-- Paket 01 -->
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-xs flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold">Paket 01</span>
+                        <span class="text-[11px] font-medium text-slate-400">24 Jam Penuh</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Sewa Lepas Kunci</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Ideal untuk penyewa yang ingin berkendara mandiri.</p>
+                    <ul class="space-y-2 text-xs text-slate-600 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Wajib memiliki e-KTP &amp; SIM A aktif</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Area penggunaan Malang Raya &amp; Batu</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Gratis antar-jemput Stasiun Kota Baru</li>
+                    </ul>
+                    <button type="button" data-select-package="self_drive"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-xs font-bold text-blue-600 transition cursor-pointer">
+                        Tampilkan Tarif Lepas Kunci
+                    </button>
+                </div>
+
+                <!-- Paket 02 (Populer) -->
+                <div class="rounded-2xl bg-white border-2 border-blue-600 p-6 shadow-sm flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-[10px] font-bold">Paket 02 &bull; Populer</span>
+                        <span class="text-[11px] font-semibold text-blue-600">12 Jam / Hari</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Dengan Driver + BBM</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Terima beres tanpa repot menyetir atau isi bensin.</p>
+                    <ul class="space-y-2 text-xs text-slate-600 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Termasuk Unit + Jasa Driver + BBM</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Tanpa syarat deposit / jaminan dokumen</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Rekomendasi kuliner &amp; wisata Batu-Malang</li>
+                    </ul>
+                    <button type="button" data-select-package="driver_bbm"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white shadow-xs transition cursor-pointer">
+                        Tampilkan Tarif Driver + BBM
+                    </button>
+                </div>
+
+                <!-- Paket 03 -->
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-xs flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold">Paket 03</span>
+                        <span class="text-[11px] font-bold text-emerald-600">Hemat hingga 15%</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Paket Mingguan / Dinas</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Solusi hemat untuk kunjungan kerja &amp; liburan panjang.</p>
+                    <ul class="space-y-2 text-xs text-slate-600 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Durasi sewa 7 hari penuh lebih ekonomis</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Prioritas unit tahun terbaru &amp; hybrid</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&#10003;</span> Tersedia kwitansi / invoice resmi kantor</li>
+                    </ul>
+                    <button type="button" data-select-package="weekly"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-xs font-bold text-blue-600 transition cursor-pointer">
+                        Tampilkan Tarif Mingguan
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -389,26 +611,118 @@
             </div>
         </div>
     </section>
+
+    @include('partials.unit-booking-modal')
 @endsection
 
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    const WHATSAPP_NUMBER = '6283866123474';
     const buttons = document.querySelectorAll('.segment-btn');
-    const cards = document.querySelectorAll('.case-study-card');
+    const pkgButtons = document.querySelectorAll('.pkg-toggle-btn');
+    const cards = Array.from(document.querySelectorAll('.case-study-card'));
     const emptyMsg = document.getElementById('empty-segment-msg');
+    const activeRateInfo = document.getElementById('active-rate-info');
 
+    let activePackage = 'self_drive';
+    let activeUnit = null;
+    const comparedUnits = new Map();
+
+    const packageMeta = {
+        self_drive: {
+            cardLabel: 'Lepas Kunci / 24 Jam',
+            infoHtml: 'Menampilkan tarif <strong class="text-slate-800">Lepas Kunci / 24 Jam</strong> area Malang Raya.',
+            waLabel: 'Lepas Kunci Harian (24 Jam)',
+            priceKey: 'price_self_drive',
+        },
+        driver_bbm: {
+            cardLabel: '+ Driver & BBM / 12 Jam',
+            infoHtml: 'Menampilkan tarif <strong class="text-slate-800">Dengan Driver + BBM (12 Jam/Hari)</strong> area Malang Raya.',
+            waLabel: 'Dengan Driver + BBM (12 Jam / Hari)',
+            priceKey: 'price_driver_bbm',
+        },
+        weekly: {
+            cardLabel: 'Paket Mingguan / Hari (Hemat 15%)',
+            infoHtml: 'Menampilkan tarif <strong class="text-slate-800">Paket Mingguan / Dinas</strong> (hemat hingga 15% per hari).',
+            waLabel: 'Paket Mingguan / Dinas (Hemat 15%)',
+            priceKey: 'price_weekly_day',
+        },
+    };
+
+    function formatRupiah(num) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
+    }
+
+    function getUnitFromCard(card) {
+        try {
+            return JSON.parse(card.dataset.unit || '{}');
+        } catch (_) {
+            return null;
+        }
+    }
+
+    // 1. Toggle Paket Tarif
+    function setActivePackage(pkgKey) {
+        activePackage = packageMeta[pkgKey] ? pkgKey : 'self_drive';
+        const meta = packageMeta[activePackage];
+
+        pkgButtons.forEach((btn) => {
+            const active = btn.dataset.package === activePackage;
+            btn.classList.toggle('bg-blue-600', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('shadow-xs', active);
+            btn.classList.toggle('text-slate-600', !active);
+        });
+
+        if (activeRateInfo) {
+            activeRateInfo.innerHTML = meta.infoHtml;
+        }
+
+        cards.forEach((card) => {
+            const unit = getUnitFromCard(card);
+            if (!unit) return;
+            const labelEl = card.querySelector('.card-price-label');
+            const valEl = card.querySelector('.card-price-value');
+            if (labelEl) labelEl.textContent = meta.cardLabel;
+            if (valEl) valEl.textContent = formatRupiah(unit[meta.priceKey]);
+        });
+    }
+
+    pkgButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActivePackage(btn.dataset.package));
+    });
+
+    // Tombol "Tampilkan Tarif ..." di Section Layanan & Standar Transparansi
+    document.querySelectorAll('.btn-jump-package').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setActivePackage(btn.dataset.selectPackage);
+            const target = document.getElementById('studi-kasus-populer');
+            if (target) {
+                if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+                    window.__lenis.scrollTo(target, { offset: -72 });
+                } else {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    // 2. Filter Kategori / Segmen
     function filterSegment(segment) {
         let visibleCount = 0;
-        cards.forEach(card => {
-            const match = segment === 'Semua' || card.dataset.segment === segment;
+        cards.forEach((card) => {
+            const cardSeg = card.dataset.segment || '';
+            const match = segment === 'Semua'
+                || cardSeg === segment
+                || (segment === 'SUV / Hybrid' && (cardSeg === 'EV / Hybrid' || cardSeg === 'SUV / Hybrid'));
             card.classList.toggle('hidden', !match);
             if (match) visibleCount++;
         });
         if (emptyMsg) {
             emptyMsg.classList.toggle('hidden', visibleCount > 0);
         }
-        buttons.forEach(btn => {
+        buttons.forEach((btn) => {
             const isActive = btn.dataset.segment === segment;
             btn.classList.toggle('bg-blue-600', isActive);
             btn.classList.toggle('text-white', isActive);
@@ -416,11 +730,11 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.toggle('shadow-xs', isActive);
             btn.classList.toggle('bg-white', !isActive);
             btn.classList.toggle('text-slate-600', !isActive);
-            btn.classList.toggle('border-slate-200', !isActive);
+            btn.classList.toggle('border-slate-200/90', !isActive);
         });
     }
 
-    buttons.forEach(btn => {
+    buttons.forEach((btn) => {
         btn.addEventListener('click', () => filterSegment(btn.dataset.segment));
     });
 
@@ -428,6 +742,297 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initialSegment && initialSegment !== 'Semua') {
         filterSegment(initialSegment);
     }
+
+    // 3. Modal Detail Unit & Kalkulator Sewa + Booking WhatsApp
+    const modal = document.getElementById('unit-detail-modal');
+    const closeModalBtn = document.getElementById('close-unit-modal');
+    const tabBtns = document.querySelectorAll('.modal-tab-btn');
+    const tabAnalysis = document.getElementById('modal-tab-analysis');
+    const tabCalculator = document.getElementById('modal-tab-calculator');
+    const goCalcBtn = document.getElementById('btn-go-calculator');
+
+    const calcPackage = document.getElementById('calc-package');
+    const calcDuration = document.getElementById('calc-duration');
+    const calcDurationBadge = document.getElementById('calc-duration-badge');
+    const calcStartDate = document.getElementById('calc-start-date');
+    const calcLocation = document.getElementById('calc-location');
+    const calcBabySeat = document.getElementById('calc-addon-babyseat');
+    const calcOutZone = document.getElementById('calc-addon-outzone');
+    const waBtn = document.getElementById('btn-booking-whatsapp');
+
+    function switchModalTab(tabName) {
+        const isCalc = tabName === 'calculator';
+        tabAnalysis?.classList.toggle('hidden', isCalc);
+        tabCalculator?.classList.toggle('hidden', !isCalc);
+
+        tabBtns.forEach((btn) => {
+            const active = btn.dataset.modalTab === tabName;
+            btn.classList.toggle('border-blue-600', active);
+            btn.classList.toggle('text-blue-600', active);
+            btn.classList.toggle('font-bold', active);
+            btn.classList.toggle('border-transparent', !active);
+            btn.classList.toggle('text-slate-500', !active);
+            btn.classList.toggle('font-semibold', !active);
+        });
+
+        if (isCalc) updateCalculator();
+    }
+
+    function updateCalculator() {
+        if (!activeUnit) return;
+
+        const pkgKey = calcPackage?.value || activePackage || 'self_drive';
+        const meta = packageMeta[pkgKey] || packageMeta.self_drive;
+        const days = Math.max(1, Math.min(14, parseInt(calcDuration?.value || '1', 10) || 1));
+
+        if (calcDurationBadge) {
+            calcDurationBadge.textContent = `${days} Hari`;
+        }
+
+        const unitRate = Number(activeUnit[meta.priceKey] || activeUnit.price_self_drive || 350000);
+        const baseSubtotal = unitRate * days;
+
+        const selectedLocOption = calcLocation?.options[calcLocation.selectedIndex];
+        const locationLabel = selectedLocOption?.value || 'Stasiun Kota Baru Malang';
+        const locationFee = Number(selectedLocOption?.dataset?.fee || 0);
+
+        let addonsTotal = 0;
+        const selectedAddons = [];
+        if (calcBabySeat?.checked) {
+            addonsTotal += 35000 * days;
+            selectedAddons.push(`Child / Baby Seat (${days} hari)`);
+        }
+        if (calcOutZone?.checked) {
+            addonsTotal += 100000;
+            selectedAddons.push('Antar-Jemput Luar Zona (Surabaya / Juanda)');
+        }
+
+        const grandTotal = baseSubtotal + locationFee + addonsTotal;
+
+        const baseLabelEl = document.getElementById('calc-summary-base-label');
+        const baseEl = document.getElementById('calc-summary-base');
+        const locEl = document.getElementById('calc-summary-location');
+        const addonEl = document.getElementById('calc-summary-addons');
+        const totalEl = document.getElementById('calc-summary-total');
+
+        if (baseLabelEl) baseLabelEl.textContent = `Sewa armada (${days} hari)`;
+        if (baseEl) baseEl.textContent = formatRupiah(baseSubtotal);
+        if (locEl) locEl.textContent = formatRupiah(locationFee);
+        if (addonEl) addonEl.textContent = formatRupiah(addonsTotal);
+        if (totalEl) totalEl.textContent = formatRupiah(grandTotal);
+
+        const dateVal = calcStartDate?.value || '-';
+        const addonsText = selectedAddons.length > 0 ? selectedAddons.join(', ') : 'Tidak ada';
+
+        const waLines = [
+            'Halo Admin Rental Mobil Malang, saya ingin konfirmasi ketersediaan & booking unit:',
+            '',
+            `• Model Mobil: ${activeUnit.name}`,
+            `• Paket Layanan: ${meta.waLabel}`,
+            `• Durasi Sewa: ${days} Hari`,
+            `• Tanggal Mulai: ${dateVal}`,
+            `• Lokasi Serah Terima: ${locationLabel}`,
+            `• Layanan Tambahan: ${addonsText}`,
+            `• Total Estimasi: ${formatRupiah(grandTotal)}`,
+            '',
+            'Mohon informasi ketersediaan unit tersebut. Terima kasih.',
+        ];
+
+        if (waBtn) {
+            waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`;
+        }
+    }
+
+    function openUnitModal(unit, initialTab = 'analysis') {
+        if (!unit || !modal) return;
+        activeUnit = unit;
+
+        document.getElementById('modal-unit-meta').textContent = `${(unit.segment || '').toUpperCase()} • Pabrikan: ${unit.brand || '-'} • Tahun: ${unit.founded_year || '-'}`;
+        document.getElementById('modal-unit-title').textContent = unit.name || '';
+        document.getElementById('modal-unit-rating').innerHTML = `&#9733; ${unit.rating_display || '4.8'} (${unit.rent_count_label || '120+ Sewa'})`;
+
+        const imgEl = document.getElementById('modal-unit-image');
+        if (imgEl) {
+            imgEl.src = unit.image_url || '/images/fallback-car.svg';
+            imgEl.alt = unit.name || 'Unit Mobil';
+        }
+
+        document.getElementById('modal-unit-spec-tag').textContent = `${(unit.segment || '').toUpperCase()} • ${(unit.transmission || '').toUpperCase()} • ${(unit.capacity || '').toUpperCase()}`;
+        document.getElementById('modal-unit-summary').textContent = unit.summary || '';
+        document.getElementById('modal-unit-fuel').textContent = unit.fuel_short || unit.fuel_badge || '15,8 km/L';
+        document.getElementById('modal-unit-capacity').textContent = unit.capacity || '7 Penumpang';
+        document.getElementById('modal-unit-route').textContent = unit.best_route || 'Malang & Batu';
+        document.getElementById('modal-unit-suspension').textContent = unit.suspension_note || '';
+        document.getElementById('modal-unit-start-price').textContent = formatRupiah(unit.price_self_drive);
+
+        const fullLink = document.getElementById('modal-full-study-link');
+        if (fullLink) fullLink.href = unit.detail_url || '#';
+
+        const prosList = document.getElementById('modal-unit-pros');
+        if (prosList) {
+            prosList.innerHTML = (unit.pros || []).map((p) => (
+                `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${p}</span></li>`
+            )).join('');
+        }
+
+        const consList = document.getElementById('modal-unit-cons');
+        if (consList) {
+            consList.innerHTML = (unit.cons || []).map((c) => (
+                `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${c}</span></li>`
+            )).join('');
+        }
+
+        if (calcPackage) calcPackage.value = activePackage;
+        if (calcDuration) calcDuration.value = activePackage === 'weekly' ? '7' : '1';
+        if (calcBabySeat) calcBabySeat.checked = false;
+        if (calcOutZone) calcOutZone.checked = false;
+
+        switchModalTab(initialTab);
+        updateCalculator();
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeUnitModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    cards.forEach((card) => {
+        const unit = getUnitFromCard(card);
+        if (!unit) return;
+
+        card.querySelectorAll('.btn-open-study').forEach((btn) => {
+            btn.addEventListener('click', () => openUnitModal(unit, 'analysis'));
+        });
+
+        card.querySelectorAll('.btn-open-booking').forEach((btn) => {
+            btn.addEventListener('click', () => openUnitModal(unit, 'calculator'));
+        });
+    });
+
+    tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchModalTab(btn.dataset.modalTab));
+    });
+
+    goCalcBtn?.addEventListener('click', () => switchModalTab('calculator'));
+    closeModalBtn?.addEventListener('click', closeUnitModal);
+    modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeUnitModal();
+    });
+
+    document.querySelectorAll('.calc-day-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (calcDuration) calcDuration.value = btn.dataset.presetDays;
+            if (btn.dataset.presetDays === '7' && calcPackage) {
+                calcPackage.value = 'weekly';
+            }
+            updateCalculator();
+        });
+    });
+
+    [calcPackage, calcDuration, calcStartDate, calcLocation, calcBabySeat, calcOutZone].forEach((el) => {
+        el?.addEventListener('input', updateCalculator);
+        el?.addEventListener('change', updateCalculator);
+    });
+
+    // 4. Fitur Bandingkan Unit (Checkbox di Kanan Atas Kartu)
+    const compareBar = document.getElementById('compare-floating-bar');
+    const compareCountBadge = document.getElementById('compare-count-badge');
+    const compareNamesText = document.getElementById('compare-names-text');
+    const compareModal = document.getElementById('compare-units-modal');
+    const compareModalBody = document.getElementById('compare-modal-body');
+
+    function renderCompareBar() {
+        const list = Array.from(comparedUnits.values());
+        if (!compareBar) return;
+        if (list.length === 0) {
+            compareBar.classList.add('hidden');
+            compareBar.classList.remove('flex');
+            return;
+        }
+        compareBar.classList.remove('hidden');
+        compareBar.classList.add('flex');
+        if (compareCountBadge) compareCountBadge.textContent = String(list.length);
+        if (compareNamesText) compareNamesText.textContent = list.map((u) => u.name).join(' vs ');
+    }
+
+    cards.forEach((card) => {
+        const unit = getUnitFromCard(card);
+        const cb = card.querySelector('.compare-checkbox');
+        if (!unit || !cb) return;
+
+        cb.addEventListener('change', () => {
+            if (cb.checked) {
+                if (comparedUnits.size >= 3) {
+                    cb.checked = false;
+                    return;
+                }
+                comparedUnits.set(String(unit.id), unit);
+            } else {
+                comparedUnits.delete(String(unit.id));
+            }
+            renderCompareBar();
+        });
+    });
+
+    document.getElementById('btn-clear-compare')?.addEventListener('click', () => {
+        comparedUnits.clear();
+        document.querySelectorAll('.compare-checkbox').forEach((cb) => { cb.checked = false; });
+        renderCompareBar();
+    });
+
+    document.getElementById('btn-open-compare-modal')?.addEventListener('click', () => {
+        const list = Array.from(comparedUnits.values());
+        if (!compareModal || !compareModalBody || list.length === 0) return;
+
+        compareModalBody.innerHTML = `
+            <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200">
+                        <th class="py-2.5 pr-4 text-slate-500 font-bold w-40">Spesifikasi</th>
+                        ${list.map((u) => `<th class="py-2.5 px-3 font-extrabold text-slate-900">${u.name}</th>`).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Segmen</td>${list.map((u) => `<td class="py-2.5 px-3">${u.segment}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Transmisi</td>${list.map((u) => `<td class="py-2.5 px-3">${u.transmission}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Kapasitas</td>${list.map((u) => `<td class="py-2.5 px-3">${u.capacity}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Konsumsi BBM</td>${list.map((u) => `<td class="py-2.5 px-3 font-semibold text-blue-600">${u.fuel_badge}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Rute Kota / Tanjakan</td>${list.map((u) => `<td class="py-2.5 px-3">${u.city_score}% / ${u.hill_score}%</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">Lepas Kunci / 24 Jam</td>${list.map((u) => `<td class="py-2.5 px-3 font-extrabold text-blue-600">${formatRupiah(u.price_self_drive)}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-500 font-semibold">+ Driver &amp; BBM</td>${list.map((u) => `<td class="py-2.5 px-3 font-bold text-slate-800">${formatRupiah(u.price_driver_bbm)}</td>`).join('')}</tr>
+                </tbody>
+            </table>
+        `;
+
+        compareModal.classList.remove('hidden');
+        compareModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    });
+
+    function closeCompareModal() {
+        if (!compareModal) return;
+        compareModal.classList.add('hidden');
+        compareModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('close-compare-modal')?.addEventListener('click', closeCompareModal);
+    compareModal?.addEventListener('click', (e) => {
+        if (e.target === compareModal) closeCompareModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeUnitModal();
+            closeCompareModal();
+        }
+    });
 });
 </script>
 @endpush

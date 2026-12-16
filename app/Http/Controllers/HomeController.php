@@ -19,7 +19,7 @@ class HomeController extends Controller
         'MPV / Keluarga',
         'City Car',
         'SUV',
-        'EV / Hybrid',
+        'SUV / Hybrid',
     ];
 
     public function index(Request $request): View
@@ -28,8 +28,9 @@ class HomeController extends Controller
 
         $payload = PublicCache::remember('home_page', [], 90, function () {
             $caseStudies = CarCaseStudy::select([
-                'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
-                'founder', 'founded_year', 'summary', 'featured_image', 'is_featured', 'views_count',
+                'id', 'name', 'slug', 'brand', 'segment', 'transmission', 'capacity', 'rating',
+                'founder', 'founded_year', 'summary', 'tech_fuel', 'tech_chassis', 'pros', 'cons',
+                'featured_image', 'is_featured', 'views_count',
             ])
                 ->published()
                 ->orderByDesc('is_featured')
@@ -81,7 +82,11 @@ class HomeController extends Controller
                 ])->published();
 
                 if ($segment !== 'Semua' && $segment !== '') {
-                    $query->where('segment', $segment);
+                    if ($segment === 'SUV / Hybrid' || $segment === 'EV / Hybrid') {
+                        $query->whereIn('segment', ['EV / Hybrid', 'SUV / Hybrid']);
+                    } else {
+                        $query->where('segment', $segment);
+                    }
                 }
 
                 if ($search !== '') {
