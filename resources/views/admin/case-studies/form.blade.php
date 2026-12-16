@@ -417,21 +417,21 @@
                     </label>
 
                     <!-- Tombol Aksi Publikasi -->
-                    <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
-                        <button type="button" id="btn-cs-publish"
-                                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
-                            <span>Simpan &amp; Publikasikan</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </button>
-                        <div class="grid grid-cols-2 gap-2">
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <a href="{{ route('admin.case-studies.index') }}"
+                           class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                            Batal
+                        </a>
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="btn-cs-draft"
-                                    class="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                                    class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
                                 Simpan ke Draft
                             </button>
-                            <a href="{{ route('admin.case-studies.index') }}"
-                               class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-xs font-semibold text-slate-600 transition">
-                                Batal
-                            </a>
+                            <button type="button" id="btn-cs-publish"
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                                <span>Simpan &amp; Publikasikan</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
                         </div>
                     </div>
                 </div>
