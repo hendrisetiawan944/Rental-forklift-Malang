@@ -7,13 +7,13 @@
     <section class="relative overflow-hidden bg-gradient-to-r from-white via-[#F7F9FC] to-[#EEF2F7] border-b border-slate-200/80">
         <!-- Aksen Studio Halus: Grid Titik Samar di Sisi Kanan & Cahaya Lantai Studio -->
         <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
-            <div class="absolute inset-y-0 right-0 w-1/2 opacity-40"
+            <div class="absolute inset-y-0 right-0 w-[48%] opacity-30"
                  style="background-image: radial-gradient(rgba(148, 163, 184, 0.45) 1px, transparent 1px); background-size: 14px 14px;"></div>
             <div class="absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-white via-white/90 to-transparent"></div>
         </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-10 lg:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
                 <!-- Kiri: Konten Hero -->
                 <div class="lg:col-span-5 xl:col-span-5 space-y-5">
                     <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-blue-700 text-[10px] font-bold tracking-wider uppercase shadow-2xs">
@@ -60,7 +60,7 @@
 
                 <!-- Kanan: Panggung Studio SUV Perak + 3 Callout Garis Penunjuk + Cincin Cahaya Halus -->
                 <div class="lg:col-span-7 xl:col-span-7 relative" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[660px] aspect-[16/10] flex items-center justify-center">
+                    <div class="relative mx-auto w-full max-w-[660px] aspect-[16/10] flex items-center justify-center lg:-ml-[30%] lg:mr-[-1.5rem] lg:w-[133%] lg:max-w-none lg:aspect-auto lg:h-[37vw] lg:max-h-[500px]">
                         <!-- Aksen Cincin Cahaya Lantai Studio Halus -->
                         <div class="pointer-events-none select-none absolute inset-x-4 bottom-[10%] h-[30%] rounded-[100%] border border-sky-300/55 shadow-[0_0_24px_rgba(56,189,248,0.22)]" aria-hidden="true"></div>
                         <div class="pointer-events-none select-none absolute inset-x-10 bottom-[13%] h-[23%] rounded-[100%] border border-blue-200/60" aria-hidden="true"></div>
@@ -71,7 +71,12 @@
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="relative z-10 w-full h-full object-contain object-center scale-[1.06] translate-y-2 brightness-[1.13] contrast-[1.08] mix-blend-multiply select-none">
+                             class="absolute inset-0 z-10 w-full h-full object-contain object-center brightness-[1.13] contrast-[1.08] mix-blend-multiply select-none lg:object-cover"
+                             style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);">
+
+                        <div class="pointer-events-none absolute inset-0 z-10"
+                             style="background: linear-gradient(to right, #F8FAFC 0%, rgba(248, 250, 252, 0.86) 12%, transparent 38%);"
+                             aria-hidden="true"></div>
 
                         <!-- Garis Penunjuk Callout SVG (Desktop & Tablet) -->
                         <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 660 412" fill="none" aria-hidden="true">
@@ -80,8 +85,8 @@
                             <circle cx="298" cy="98" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
 
                             <!-- Garis untuk Luxury SUV -->
-                            <path d="M168 148 L206 148 L234 176" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="236" cy="178" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <path d="M330 148 L368 148 L396 176" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="398" cy="178" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
 
                             <!-- Garis untuk Turbo Engine -->
                             <path d="M518 62 L486 62 L456 92" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
@@ -94,7 +99,7 @@
                         </div>
 
                         <!-- Label Callout 2: Luxury SUV -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[31%] left-[9%] z-20 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                        <div class="hidden sm:inline-flex items-center absolute top-[31%] left-[34%] z-20 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
                             Luxury SUV
                         </div>
 
