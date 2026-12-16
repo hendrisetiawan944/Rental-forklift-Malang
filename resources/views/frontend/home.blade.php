@@ -4,38 +4,40 @@
 
 @section('content')
     <!-- 1. HERO SECTION -->
-    <section class="relative overflow-hidden bg-gradient-to-r from-[#F6F8FA] via-[#EFF2F5] to-[#EAEFF3] border-b border-slate-200/80">
-        <!-- Aksen Pola Studio Halus (Titik & Garis Geometris Samar di Area Tengah-Kanan) -->
-        <div class="pointer-events-none select-none absolute inset-0 opacity-45"
-             style="background-image: radial-gradient(rgba(148, 163, 184, 0.38) 1px, transparent 1px); background-size: 20px 20px;"
-             aria-hidden="true"></div>
-        <div class="pointer-events-none select-none absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#F6F8FA] via-[#F6F8FA]/85 to-transparent" aria-hidden="true"></div>
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-[#F2F4F7] to-[#EAEEF2] border-b border-slate-200/80">
+        <!-- Aksen Latar Studio Halus Seperti Contoh MYAUTO (Bidang Diagonal + Pola Titik Samar di Tengah-Kanan) -->
+        <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-0 opacity-45"
+                 style="background-image: radial-gradient(rgba(148, 163, 184, 0.36) 1px, transparent 1px); background-size: 18px 18px;"></div>
+            <!-- Bidang diagonal studio terang halus dari tengah-bawah ke kanan-atas -->
+            <div class="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[68%] h-[340px] -rotate-[18deg] bg-gradient-to-r from-slate-200/50 via-slate-100/60 to-white/70"></div>
+            <!-- Area kiri tetap bersih & tenang agar teks sangat mudah dibaca -->
+            <div class="absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/88 to-transparent"></div>
+        </div>
 
-        <!-- Container Terkunci max-w-7xl: Proporsi Teks, Mobil & Glass Badge 100% Stabil di Semua Zoom -->
+        <!-- Container Terkunci max-w-7xl: Posisi & Skala 100% Stabil di Semua Level Zoom -->
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[490px] flex items-center">
-            <!-- Visual SUV Hero Desktop: Lebih Maju ke Tengah-Kanan, Sedikit Turun, Tanpa Batas Kotak -->
-            <div class="hidden lg:block absolute inset-y-0 -right-2 w-[62%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
+            <!-- Visual SUV Hero Desktop: Lebih Maju ke Tengah-Kanan & Sedikit Turun, Tanpa Batas Kotak -->
+            <div class="hidden lg:block absolute inset-y-0 right-0 w-[58%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
                 <img src="{{ asset('images/cars/mobil.jpeg') }}"
-                     alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                     alt="Range Rover Velar — Studi Kasus Rental Mobil Malang"
                      fetchpriority="high"
                      decoding="async"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-cover object-[70%_42%]">
-                <!-- Penyatuan mulus tepi lantai studio agar tidak tampak batas kotak persegi panjang -->
-                <div class="absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#F2F4F7] via-[#EFF2F5]/80 to-transparent"></div>
-                <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAEFF3] to-transparent"></div>
-                <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#EFF2F5]/80 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#EAEFF3]/75 to-transparent"></div>
+                     class="w-full h-full object-cover object-[96%_36%] scale-[1.08] -translate-x-5 translate-y-3 mix-blend-multiply">
+                <!-- Hilangkan batas tepi lantai studio secara halus tanpa efek awan pada mobil -->
+                <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#F3F5F8] to-transparent"></div>
+                <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#F3F5F8]/90 to-transparent"></div>
             </div>
 
-            <!-- Floating Glass Badge di Dekat Bagian Bawah-Kanan Mobil (Desktop) -->
+            <!-- Kartu Kaca Tipis Transparan ala MYAUTO di Bawah-Kanan Mobil (Desktop) -->
             <a href="{{ route('case-studies.index', ['segmen' => 'SUV']) }}"
-               class="hidden lg:flex group absolute right-8 bottom-9 z-20 items-center gap-4 px-4 py-3 rounded-xl bg-white/75 hover:bg-white/92 backdrop-blur-md border border-white/85 ring-1 ring-slate-900/5 shadow-sm hover:shadow-md transition-all duration-200">
+               class="hidden lg:flex group absolute right-10 bottom-10 z-20 items-center justify-between gap-7 min-w-[190px] px-5 py-3.5 rounded-xl bg-white/65 hover:bg-white/85 backdrop-blur-md border border-white/90 ring-1 ring-slate-900/5 shadow-xs hover:shadow-sm transition-all duration-200">
                 <div class="leading-tight">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">STUDI KASUS UNGGULAN</span>
-                    <span class="block text-sm font-bold text-slate-900 mt-0.5 group-hover:text-blue-600 transition">SUV &amp; Analisis Teknis</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500">RANGE ROVER</span>
+                    <span class="block text-[15px] font-bold text-slate-900 mt-0.5">Velar</span>
                 </div>
-                <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-slate-600 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
@@ -85,21 +87,21 @@
             </div>
         </div>
 
-        <!-- Visual SUV Hero Mobile & Tablet: Penuh & Rapi di Bawah Teks + Glass Badge Ringkas -->
-        <div class="lg:hidden relative w-full">
+        <!-- Visual SUV Hero Mobile & Tablet: Penuh & Rapi di Bawah Teks + Kartu Kaca Ringkas -->
+        <div class="lg:hidden relative w-full overflow-hidden">
             <img src="{{ asset('images/cars/mobil.jpeg') }}"
-                 alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                 alt="Range Rover Velar — Studi Kasus Rental Mobil Malang"
                  fetchpriority="high"
                  decoding="async"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[74%_48%] block">
+                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[86%_45%] block mix-blend-multiply">
             <a href="{{ route('case-studies.index', ['segmen' => 'SUV']) }}"
-               class="absolute right-4 bottom-4 inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-md border border-white/85 ring-1 ring-slate-900/5 shadow-sm">
+               class="absolute right-4 bottom-4 inline-flex items-center justify-between gap-4 min-w-[155px] px-4 py-2.5 rounded-xl bg-white/70 backdrop-blur-md border border-white/90 ring-1 ring-slate-900/5 shadow-xs">
                 <div class="leading-tight">
-                    <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">STUDI KASUS UNGGULAN</span>
-                    <span class="block text-xs font-bold text-slate-900 mt-0.5">SUV &amp; Analisis Teknis</span>
+                    <span class="block text-[9px] font-semibold uppercase tracking-widest text-slate-500">RANGE ROVER</span>
+                    <span class="block text-xs font-bold text-slate-900 mt-0.5">Velar</span>
                 </div>
-                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
