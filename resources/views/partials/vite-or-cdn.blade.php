@@ -94,6 +94,12 @@
             color: #2563eb;
             text-decoration: underline;
         }
+        .rich-editor-field:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            pointer-events: none;
+            display: block;
+        }
     </style>
     @if (!empty($includeCharts))
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

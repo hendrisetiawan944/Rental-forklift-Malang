@@ -15,15 +15,16 @@
         $currentType = old('type', $post->type ?: 'news');
         $selectedTagIds = collect(old('tags', $isEdit ? $post->tags->pluck('id')->all() : []))->map(fn ($id) => (int) $id)->values()->all();
         $allTagsPayload = $tags->map(fn ($t) => ['id' => (int) $t->id, 'name' => $t->name])->values()->all();
-        $defaultAuthor = old('author_name', $post->author_name ?: 'Tim Redaksi Rental Mobil Malang');
-        $authorPresets = array_values(array_unique(array_filter([
+        $defaultAuthor = old('author_name', $isEdit ? ($post->author_name ?: 'Tim Redaksi Rental Mobil Malang') : 'Tim Redaksi Rental Mobil Malang');
+        $authorPresets = [
             'Tim Redaksi Rental Mobil Malang',
             'Redaksi Berita Otomotif',
             'Tim Teknis Otomotif',
             'Edukasi Rental Mobil Malang',
-            auth()->user()->name ?? null,
-            $defaultAuthor,
-        ])));
+        ];
+        if ($isEdit && $defaultAuthor !== '' && ! in_array($defaultAuthor, $authorPresets, true)) {
+            $authorPresets[] = $defaultAuthor;
+        }
     @endphp
 
     <form id="post-form" method="POST"
@@ -205,7 +206,8 @@
                         <!-- Area Editor Konten -->
                         <div id="rich-editor"
                              contenteditable="true"
-                             class="min-h-[260px] p-4 bg-white editorial-content text-sm outline-none">{!! old('content', $post->content ?: '<p>Malang, ' . now()->translatedFormat('d F Y') . ' — Mulai tuliskan isi berita atau panduan edukasi otomotif lengkap di sini...</p>') !!}</div>
+                             data-placeholder="Mulai tuliskan atau tempel isi berita atau panduan edukasi otomotif di sini..."
+                             class="rich-editor-field min-h-[260px] p-4 bg-white editorial-content text-sm outline-none">{!! old('content', $post->content ?? '') !!}</div>
                     </div>
                     <textarea name="content" id="content-hidden" class="hidden">{{ old('content', $post->content) }}</textarea>
                 </div>
@@ -375,7 +377,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Sync rich-text content on submit & edit
     function syncEditor() {
-        if (editor && hiddenContent) {
+        if (!editor || !hiddenContent) return;
+        const plain = (editor.textContent || '').trim();
+        const hasMedia = editor.querySelector('img') !== null;
+        if (plain === '' && !hasMedia) {
+            if (editor.innerHTML !== '') editor.innerHTML = '';
+            hiddenContent.value = '';
+        } else {
             hiddenContent.value = editor.innerHTML;
         }
     }

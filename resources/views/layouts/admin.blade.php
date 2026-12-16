@@ -130,48 +130,30 @@
                 </div>
 
                 <!-- Kolom Pencarian Global + Aksi Topbar -->
-                <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto">
                     <form method="GET" action="{{ route('admin.search') }}" class="hidden md:flex items-center relative">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari data, artikel, berita..."
                                class="w-56 xl:w-64 pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
                     </form>
 
-                    <!-- Tombol + Buat Konten -->
-                    <div class="relative">
-                        <button id="quick-add-btn" type="button"
-                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
-                            <span>+ Buat Konten</span>
-                        </button>
-                        <div id="quick-add-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 z-50">
-                            <a href="{{ route('admin.posts.create', ['type' => 'news']) }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                                Berita Otomotif Baru
-                            </a>
-                            <a href="{{ route('admin.posts.create', ['type' => 'article']) }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                Artikel &amp; Tips Baru
-                            </a>
-                            <a href="{{ route('admin.case-studies.create') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                                Studi Kasus Mobil Baru
-                            </a>
-                        </div>
+                    <!-- Notifikasi & Bantuan -->
+                    <div class="flex items-center gap-1">
+                        <a href="{{ route('admin.messages.index') }}" title="Notifikasi Pesan Masuk"
+                           class="relative inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
+                            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            @if(($unreadMessagesCount ?? 0) > 0)
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+                            @endif
+                        </a>
+
+                        <a href="{{ route('admin.settings.account') }}" title="Bantuan & Pengaturan"
+                           class="hidden sm:inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
+                            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </a>
                     </div>
 
-                    <!-- Notifikasi & Bantuan -->
-                    <a href="{{ route('admin.messages.index') }}" title="Notifikasi Pesan Masuk"
-                       class="relative p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
-                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                        @if(($unreadMessagesCount ?? 0) > 0)
-                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white"></span>
-                        @endif
-                    </a>
-
-                    <a href="{{ route('admin.settings.account') }}" title="Bantuan & Pengaturan"
-                       class="hidden sm:inline-flex p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
-                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </a>
+                    <span class="hidden sm:block h-6 w-px bg-slate-200/80" aria-hidden="true"></span>
 
                     <!-- Profil Admin -->
                     <a href="{{ route('admin.settings.account') }}"
@@ -187,7 +169,7 @@
                     </a>
 
                     <!-- Tombol Keluar / Logout -->
-                    <form method="POST" action="{{ route('admin.logout') }}">
+                    <form method="POST" action="{{ route('admin.logout') }}" class="flex items-center">
                         @csrf
                         <button type="submit"
                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition cursor-pointer">
@@ -230,8 +212,6 @@
             const backdrop = document.getElementById('sidebar-backdrop');
             const openBtn = document.getElementById('open-sidebar-btn');
             const closeBtn = document.getElementById('close-sidebar-btn');
-            const quickAddBtn = document.getElementById('quick-add-btn');
-            const quickAddMenu = document.getElementById('quick-add-menu');
 
             function toggleSidebar(open) {
                 sidebar?.classList.toggle('-translate-x-full', !open);
@@ -241,15 +221,6 @@
             openBtn?.addEventListener('click', () => toggleSidebar(true));
             closeBtn?.addEventListener('click', () => toggleSidebar(false));
             backdrop?.addEventListener('click', () => toggleSidebar(false));
-
-            quickAddBtn?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                quickAddMenu?.classList.toggle('hidden');
-            });
-
-            document.addEventListener('click', () => {
-                quickAddMenu?.classList.add('hidden');
-            });
         });
     </script>
     @include('partials.loading-ux')
