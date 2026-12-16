@@ -375,4 +375,55 @@ class RentalMobilMalangTest extends TestCase
             $this->assertDatabaseHas('categories', ['slug' => $catSlug]);
         }
     }
+
+    public function test_post_slug_is_always_unique_and_stray_html_markup_is_sanitized(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $category = Category::firstOrFail();
+
+        $dirtyContent = '<!--bindings={"ng-reflect-ng-if":"true"}-->'
+            . '<p data-path-to-node="0" class="ng-star-inserted">'
+            . '<ng-star-inserted><span data-path-to-node="0,0" class="ng-star-inserted"><strong>Toyota Innova Zenix</strong> sangat nyaman di Malang.</span></ng-star-inserted>'
+            . '<!----></p>'
+            . '<h3 _ngcontent-abc-c12="">Keunggulan Utama</h3>'
+            . '<ul><li>Efisiensi BBM tinggi</li></ul>';
+
+        $payload = [
+            'type' => 'news',
+            'title' => 'Uji Judul Duplikat Otomotif',
+            'category_id' => $category->id,
+            'excerpt' => 'Ringkasan uji slug unik dan pembersihan HTML.',
+            'content' => $dirtyContent,
+            'author_name' => 'Tim Redaksi',
+            'read_time' => 4,
+            'status' => 'published',
+        ];
+
+        $this->actingAs($admin)->post('/admin/konten', $payload)->assertRedirect(route('admin.posts.index'));
+        $this->actingAs($admin)->post('/admin/konten', $payload)->assertRedirect(route('admin.posts.index'));
+
+        $posts = Post::where('title', 'Uji Judul Duplikat Otomotif')->orderBy('id')->get();
+        $this->assertCount(2, $posts);
+        $this->assertSame('uji-judul-duplikat-otomotif', $posts[0]->slug);
+        $this->assertSame('uji-judul-duplikat-otomotif-2', $posts[1]->slug);
+
+        // Pastikan komentar HTML dan markup Angular/data-path-to-node dibersihkan
+        $sanitized = $posts[0]->content;
+        $this->assertStringNotContainsString('<!--', $sanitized);
+        $this->assertStringNotContainsString('ng-star-inserted', $sanitized);
+        $this->assertStringNotContainsString('data-path-to-node', $sanitized);
+        $this->assertStringNotContainsString('_ngcontent', $sanitized);
+        $this->assertStringContainsString('<p><strong>Toyota Innova Zenix</strong> sangat nyaman di Malang.</p>', $sanitized);
+        $this->assertStringContainsString('<h3>Keunggulan Utama</h3>', $sanitized);
+        $this->assertStringContainsString('<ul><li>Efisiensi BBM tinggi</li></ul>', $sanitized);
+
+        // Update post ke-2 dengan slug yang sama dengan post pertama -> tetap harus unik
+        $this->actingAs($admin)->put('/admin/konten/' . $posts[1]->id, array_merge($payload, [
+            'slug' => 'uji-judul-duplikat-otomotif',
+        ]))->assertRedirect(route('admin.posts.index'));
+
+        $posts[1]->refresh();
+        $this->assertNotSame($posts[0]->slug, $posts[1]->slug);
+        $this->assertNotEmpty($posts[1]->slug);
+    }
 }

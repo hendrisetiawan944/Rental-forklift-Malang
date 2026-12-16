@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Str;
 
 class Post extends Model
 {
@@ -35,6 +36,52 @@ class Post extends Model
             'show_on_home' => 'boolean',
             'published_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Post $post): void {
+            $rawSlug = trim((string) $post->slug);
+            if ($rawSlug === '') {
+                $post->slug = static::generateUniqueSlug((string) $post->title, $post->exists ? $post->id : null);
+            }
+        });
+    }
+
+    public static function generateUniqueSlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
+    {
+        $base = Str::limit(Str::slug($source), 180, '');
+        if ($base === '') {
+            $base = 'konten-otomotif-' . Str::lower(Str::random(5));
+        }
+
+        if (
+            $currentSlug !== null
+            && trim($currentSlug) !== ''
+            && $base === $currentSlug
+            && ! static::where('slug', $currentSlug)
+                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            return $currentSlug;
+        }
+
+        $slug = $base;
+        $counter = 2;
+
+        while (
+            static::where('slug', $slug)
+                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            if ($counter <= 20) {
+                $slug = $base . '-' . $counter++;
+            } else {
+                $slug = $base . '-' . Str::lower(Str::random(5));
+            }
+        }
+
+        return $slug;
     }
 
     public function category(): BelongsTo

@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
+use App\Support\ContentSanitizer;
 use App\Support\ImageUploadHelper;
 use App\Support\PublicCache;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -85,13 +87,19 @@ class PostController extends Controller
         $validated = $this->validateData($request);
         $data = $this->preparePayload($request, $validated);
         $data['user_id'] = auth()->id();
-        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title']);
+        $slugSource = trim((string) ($validated['slug'] ?? '')) ?: $validated['title'];
+        $data['slug'] = $this->uniqueSlug($slugSource);
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
         }
 
-        $post = Post::create($data);
+        $post = $this->persistWithUniqueSlug(function (string $slug) use ($data): Post {
+            $data['slug'] = $slug;
+
+            return Post::create($data);
+        }, $data['slug'], $slugSource);
+
         $tagIds = $this->resolveValidTagIds($request->input('tags', []));
         if ($tagIds !== []) {
             $post->tags()->sync($tagIds);
@@ -119,14 +127,21 @@ class PostController extends Controller
         $previousType = $post->type;
         $validated = $this->validateData($request);
         $data = $this->preparePayload($request, $validated, $post);
-        $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['title'], $post->id, $post->slug);
+        $slugSource = trim((string) ($validated['slug'] ?? '')) ?: $validated['title'];
+        $data['slug'] = $this->uniqueSlug($slugSource, $post->id, $post->slug);
 
         if ($request->hasFile('featured_image')) {
             $this->deleteOldUploadedImage($post->featured_image);
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
         }
 
-        $post->update($data);
+        $this->persistWithUniqueSlug(function (string $slug) use ($post, $data): Post {
+            $data['slug'] = $slug;
+            $post->update($data);
+
+            return $post;
+        }, $data['slug'], $slugSource, $post->id);
+
         $post->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
         PublicCache::flushPosts($previousType === $post->type ? $post->type : null);
 
@@ -185,9 +200,9 @@ class PostController extends Controller
         return [
             'category_id' => $validated['category_id'] ?? null,
             'type' => $validated['type'],
-            'title' => $validated['title'],
-            'excerpt' => $validated['excerpt'],
-            'content' => $validated['content'],
+            'title' => trim($validated['title']),
+            'excerpt' => trim($validated['excerpt']),
+            'content' => ContentSanitizer::clean($validated['content']),
             'author_name' => $validated['author_name'],
             'read_time' => $validated['read_time'] ?? 5,
             'status' => $status,
@@ -214,24 +229,37 @@ class PostController extends Controller
 
     protected function uniqueSlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
     {
-        $base = Str::slug($source) ?: 'konten-otomotif';
+        return Post::generateUniqueSlug($source, $ignoreId, $currentSlug);
+    }
 
-        if ($currentSlug !== null && $base === $currentSlug) {
-            return $currentSlug;
+    protected function persistWithUniqueSlug(callable $callback, string $initialSlug, string $source, ?int $ignoreId = null): Post
+    {
+        $slug = $initialSlug;
+        $base = Str::limit(Str::slug($source), 180, '') ?: 'konten-otomotif';
+
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            try {
+                return $callback($slug);
+            } catch (QueryException $e) {
+                if (! $this->isDuplicateSlugException($e) || $attempt === 4) {
+                    throw $e;
+                }
+
+                $slug = $this->uniqueSlug($base . '-' . Str::lower(Str::random(5)), $ignoreId);
+            }
         }
 
-        $slug = $base;
-        $counter = 2;
+        return $callback($base . '-' . Str::lower(Str::random(6)));
+    }
 
-        while (
-            Post::where('slug', $slug)
-                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-                ->exists()
-        ) {
-            $slug = $base . '-' . $counter++;
-        }
+    protected function isDuplicateSlugException(QueryException $e): bool
+    {
+        $sqlState = (string) ($e->errorInfo[0] ?? $e->getCode());
+        $driverCode = (int) ($e->errorInfo[1] ?? 0);
+        $message = strtolower($e->getMessage());
 
-        return $slug;
+        return ($sqlState === '23000' || $driverCode === 1062)
+            && (str_contains($message, 'slug') || str_contains($message, 'duplicate') || str_contains($message, 'unique'));
     }
 
     protected function storeImage($file): string
