@@ -19,7 +19,7 @@
                      fetchpriority="high"
                      decoding="async"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-contain object-right origin-right scale-[1.08] brightness-[1.13] contrast-[1.08] mix-blend-multiply">
+                     class="w-full h-full object-contain object-right origin-right scale-[0.98] brightness-[1.13] contrast-[1.08] mix-blend-multiply">
             </div>
 
             <!-- Kiri: Konten Hero (z-10, Ruang Aman, 100% Bebas Tumpukan di Semua Zoom) -->
@@ -74,7 +74,7 @@
                  fetchpriority="high"
                  decoding="async"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-contain object-center block brightness-[1.13] contrast-[1.08] mix-blend-multiply">
+                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-contain object-center scale-[0.94] block brightness-[1.13] contrast-[1.08] mix-blend-multiply">
         </div>
     </section>
 
