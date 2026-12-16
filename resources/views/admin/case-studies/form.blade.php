@@ -15,15 +15,11 @@
         $prosItems = old('pros', $caseStudy->pros ?: ['']);
         $consItems = old('cons', $caseStudy->cons ?: ['']);
         $selectedTags = old('tags', $isEdit ? $caseStudy->tags->pluck('id')->all() : []);
-        $defaultCsAuthor = old('author_name', $isEdit ? ($caseStudy->author_name ?: 'Tim Redaksi Rental Mobil Malang') : 'Tim Redaksi Rental Mobil Malang');
-        $csAuthorPresets = [
-            'Tim Redaksi Rental Mobil Malang',
-            'Redaksi Berita Otomotif',
-            'Tim Teknis Otomotif',
-            'Edukasi Rental Mobil Malang',
-        ];
-        if ($isEdit && $defaultCsAuthor !== '' && ! in_array($defaultCsAuthor, $csAuthorPresets, true)) {
-            $csAuthorPresets[] = $defaultCsAuthor;
+        $storedCsAuthor = $isEdit ? $caseStudy->author_name : null;
+        $selectedCsAuthor = old('author_name', $storedCsAuthor ?: 'Admin Rental Mobil Malang');
+        $csAuthorOptions = ['Admin Rental Mobil Malang'];
+        if ($isEdit && $storedCsAuthor && ! in_array($storedCsAuthor, $csAuthorOptions, true)) {
+            $csAuthorOptions[] = $storedCsAuthor;
         }
     @endphp
 
@@ -189,8 +185,8 @@
                                 <label for="cs-author" class="block text-[11px] font-semibold text-slate-500 mb-1">Penulis / Author</label>
                                 <select id="cs-author" name="author_name" required
                                         class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-900 focus:border-blue-500 outline-none">
-                                    @foreach($csAuthorPresets as $authorOption)
-                                        <option value="{{ $authorOption }}" {{ $defaultCsAuthor === $authorOption ? 'selected' : '' }}>
+                                    @foreach($csAuthorOptions as $authorOption)
+                                        <option value="{{ $authorOption }}" {{ $selectedCsAuthor === $authorOption ? 'selected' : '' }}>
                                             {{ $authorOption }}
                                         </option>
                                     @endforeach

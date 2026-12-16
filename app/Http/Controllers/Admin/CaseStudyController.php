@@ -68,7 +68,7 @@ class CaseStudyController extends Controller
                 'status' => 'published',
                 'rating' => 4.7,
                 'read_time' => 7,
-                'author_name' => 'Tim Redaksi Rental Mobil Malang',
+                'author_name' => 'Admin Rental Mobil Malang',
                 'pros' => [''],
                 'cons' => [''],
             ]),

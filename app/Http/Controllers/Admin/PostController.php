@@ -73,7 +73,7 @@ class PostController extends Controller
                 'status' => 'published',
                 'show_on_home' => true,
                 'read_time' => 5,
-                'author_name' => 'Tim Redaksi Rental Mobil Malang',
+                'author_name' => 'Admin Rental Mobil Malang',
                 'published_at' => now(),
             ]),
             'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),

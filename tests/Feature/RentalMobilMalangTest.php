@@ -99,6 +99,37 @@ class RentalMobilMalangTest extends TestCase
         $this->actingAs($member)->get('/admin/dashboard')->assertRedirect(route('home'));
     }
 
+    public function test_admin_author_options_use_the_admin_and_preserve_existing_authors(): void
+    {
+        $this->actingAs(User::where('role', 'admin')->firstOrFail());
+
+        $this->get('/admin/konten/create')
+            ->assertOk()
+            ->assertSee('<option value="Admin Rental Mobil Malang"', false)
+            ->assertDontSee('<option value="Tim Redaksi Rental Mobil Malang"', false)
+            ->assertDontSee('<option value="Redaksi Berita Otomotif"', false)
+            ->assertDontSee('<option value="Tim Teknis Otomotif"', false)
+            ->assertDontSee('<option value="Edukasi Rental Mobil Malang"', false);
+
+        $this->get('/admin/studi-kasus/create')
+            ->assertOk()
+            ->assertSee('<option value="Admin Rental Mobil Malang"', false)
+            ->assertDontSee('<option value="Tim Redaksi Rental Mobil Malang"', false)
+            ->assertDontSee('<option value="Redaksi Berita Otomotif"', false)
+            ->assertDontSee('<option value="Tim Teknis Otomotif"', false)
+            ->assertDontSee('<option value="Edukasi Rental Mobil Malang"', false);
+
+        $legacyPost = Post::where('author_name', '!=', 'Admin Rental Mobil Malang')->firstOrFail();
+        $this->get('/admin/konten/' . $legacyPost->id . '/edit')
+            ->assertOk()
+            ->assertSee('<option value="' . e($legacyPost->author_name) . '" selected>', false);
+
+        $legacyCaseStudy = CarCaseStudy::where('author_name', '!=', 'Admin Rental Mobil Malang')->firstOrFail();
+        $this->get('/admin/studi-kasus/' . $legacyCaseStudy->id . '/edit')
+            ->assertOk()
+            ->assertSee('<option value="' . e($legacyCaseStudy->author_name) . '" selected>', false);
+    }
+
     public function test_admin_login_and_dashboard_analytics_work(): void
     {
         $this->get('/admin/login')->assertOk()->assertSee('Masuk ke Panel Admin');

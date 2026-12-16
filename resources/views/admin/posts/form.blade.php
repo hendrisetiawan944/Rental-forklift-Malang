@@ -15,15 +15,11 @@
         $currentType = old('type', $post->type ?: 'news');
         $selectedTagIds = collect(old('tags', $isEdit ? $post->tags->pluck('id')->all() : []))->map(fn ($id) => (int) $id)->values()->all();
         $allTagsPayload = $tags->map(fn ($t) => ['id' => (int) $t->id, 'name' => $t->name])->values()->all();
-        $defaultAuthor = old('author_name', $isEdit ? ($post->author_name ?: 'Tim Redaksi Rental Mobil Malang') : 'Tim Redaksi Rental Mobil Malang');
-        $authorPresets = [
-            'Tim Redaksi Rental Mobil Malang',
-            'Redaksi Berita Otomotif',
-            'Tim Teknis Otomotif',
-            'Edukasi Rental Mobil Malang',
-        ];
-        if ($isEdit && $defaultAuthor !== '' && ! in_array($defaultAuthor, $authorPresets, true)) {
-            $authorPresets[] = $defaultAuthor;
+        $storedAuthor = $isEdit ? $post->author_name : null;
+        $selectedAuthor = old('author_name', $storedAuthor ?: 'Admin Rental Mobil Malang');
+        $authorOptions = ['Admin Rental Mobil Malang'];
+        if ($isEdit && $storedAuthor && ! in_array($storedAuthor, $authorOptions, true)) {
+            $authorOptions[] = $storedAuthor;
         }
     @endphp
 
@@ -287,8 +283,8 @@
                         <label for="post-author" class="block text-xs font-semibold text-slate-600 mb-1.5">Penulis / Author</label>
                         <select id="post-author" name="author_name"
                                 class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
-                            @foreach($authorPresets as $authorOption)
-                                <option value="{{ $authorOption }}" {{ $defaultAuthor === $authorOption ? 'selected' : '' }}>
+                            @foreach($authorOptions as $authorOption)
+                                <option value="{{ $authorOption }}" {{ $selectedAuthor === $authorOption ? 'selected' : '' }}>
                                     {{ $authorOption }}
                                 </option>
                             @endforeach
