@@ -434,95 +434,224 @@
         </div>
     </section>
 
-    <!-- 3. SECTION BERITA TERBARU -->
-    <section class="bg-white border-b border-slate-200/80 py-16 lg:py-20">
+    <!-- 3. SECTION BERITA OTOMOTIF & WISATA MALANG (LAYOUT ASIMETRIS 2 KOLOM) -->
+    <section class="bg-slate-50/90 border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">Kabar Otomotif</span>
-                    <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-slate-900 tracking-tight mt-1">Berita Terbaru</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                        Informasi terkini mengenai industri otomotif, rilis model baru, dan perkembangan teknologi
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                        WARTA TERKINI &amp; INFO RUTE
+                    </span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-2">
+                        Berita Otomotif &amp; <span class="text-blue-600">Wisata Malang</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-2xl">
+                        Informasi terkini mengenai industri otomotif, kondisi rute wisata Malang Raya, rilis model baru, dan perkembangan teknologi kendaraan.
                     </p>
                 </div>
-                <a href="{{ route('news.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700 shrink-0">
-                    Lihat Semua Berita &rarr;
-                </a>
+
+                <div class="flex items-center gap-3 self-start md:self-end shrink-0">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                        Diperbarui {{ now()->translatedFormat('F Y') }}
+                    </span>
+                    <a href="{{ route('news.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700 transition">
+                        Semua Berita &rarr;
+                    </a>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-gsap-stagger>
-                @forelse($latestNews as $news)
-                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden hover:border-blue-200/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
-                        <a href="{{ route('news.show', $news->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
-                            <img src="{{ $news->image_url }}" alt="{{ $news->title }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
-                        </a>
-                        <div class="p-5 flex-1 flex flex-col">
-                            <time datetime="{{ optional($news->published_at)->toDateString() }}" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 font-medium mb-2">
-                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                {{ optional($news->published_at ?? $news->created_at)->translatedFormat('d M Y') }}
-                            </time>
-                            <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug mb-2">
-                                <a href="{{ route('news.show', $news->slug) }}" class="hover:text-blue-600 transition">
-                                    {{ $news->title }}
+            @php
+                $featuredNews = $latestNews->first();
+                $sideNews = $latestNews->slice(1, 3)->values();
+            @endphp
+
+            @if($featuredNews)
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Kolom Kiri: 1 Kartu Berita Utama Besar dengan Banner Biru Bergradasi -->
+                    <article class="{{ $sideNews->isNotEmpty() ? 'lg:col-span-6' : 'lg:col-span-12' }} bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col">
+                        <div class="relative bg-gradient-to-br from-blue-600 via-blue-700 to-sky-600 p-6 sm:p-7 min-h-[220px] flex flex-col justify-between overflow-hidden">
+                            <img src="{{ $featuredNews->image_url }}"
+                                 alt="{{ $featuredNews->title }}"
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none select-none">
+                            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-[10px] font-bold uppercase tracking-wider text-white">
+                                    {{ $featuredNews->category?->name ?? 'Berita Utama' }}
+                                </span>
+                                <time datetime="{{ optional($featuredNews->published_at ?? $featuredNews->created_at)->toDateString() }}"
+                                      class="text-[11px] font-medium text-blue-100">
+                                    {{ optional($featuredNews->published_at ?? $featuredNews->created_at)->translatedFormat('d F Y') }}
+                                </time>
+                            </div>
+
+                            <h3 class="relative z-10 text-xl sm:text-2xl font-extrabold text-white leading-snug tracking-tight mt-6">
+                                <a href="{{ route('news.show', $featuredNews->slug) }}" class="hover:underline">
+                                    {{ $featuredNews->title }}
                                 </a>
                             </h3>
-                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 flex-1">
-                                {{ $news->excerpt }}
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-4">
+                                {{ $featuredNews->excerpt }}
                             </p>
+
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <div class="text-xs text-slate-500">
+                                    <span class="font-bold text-slate-800">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Mobil Malang' }}</span>
+                                    <span class="mx-1.5 text-slate-300">&bull;</span>
+                                    <span>{{ $featuredNews->read_time ?: 4 }} menit baca</span>
+                                </div>
+                                <a href="{{ route('news.show', $featuredNews->slug) }}"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition">
+                                    <span>Baca Selengkapnya</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
                         </div>
                     </article>
-                @empty
-                    <div class="col-span-full bg-slate-50/70 rounded-2xl border border-dashed border-slate-300/90 py-12 px-6 text-center">
-                        <div class="w-11 h-11 mx-auto rounded-full bg-white border border-slate-200 text-slate-400 flex items-center justify-center mb-3 shadow-xs">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+
+                    <!-- Kolom Kanan: 3 Kartu Berita Ringkas Bertumpuk -->
+                    @if($sideNews->isNotEmpty())
+                        <div class="lg:col-span-6 flex flex-col gap-4 justify-between">
+                            @foreach($sideNews as $newsItem)
+                                <article class="flex-1 bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-blue-200/90 hover:shadow-sm transition-all duration-200 p-5 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                            <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wide">
+                                                {{ $newsItem->category?->name ?? 'Berita Otomotif' }}
+                                            </span>
+                                            <time datetime="{{ optional($newsItem->published_at ?? $newsItem->created_at)->toDateString() }}"
+                                                  class="text-[11px] text-slate-400 font-medium">
+                                                {{ optional($newsItem->published_at ?? $newsItem->created_at)->translatedFormat('d M Y') }}
+                                            </time>
+                                        </div>
+
+                                        <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
+                                            <a href="{{ route('news.show', $newsItem->slug) }}" class="hover:text-blue-600 transition line-clamp-2">
+                                                {{ $newsItem->title }}
+                                            </a>
+                                        </h3>
+
+                                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 mt-1.5">
+                                            {{ $newsItem->excerpt }}
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                                        <span class="text-slate-400 font-medium">{{ $newsItem->read_time ?: 4 }} menit baca</span>
+                                        <a href="{{ route('news.show', $newsItem->slug) }}"
+                                           class="inline-flex items-center gap-1 font-bold text-blue-600 hover:text-blue-700 transition">
+                                            <span>Baca Berita</span>
+                                            <span aria-hidden="true">&rsaquo;</span>
+                                        </a>
+                                    </div>
+                                </article>
+                            @endforeach
                         </div>
-                        <p class="text-sm font-bold text-slate-800">Belum Ada Berita Terbaru</p>
-                        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Berita otomotif terbaru akan segera ditampilkan di sini setelah dipublikasikan.</p>
+                    @endif
+                </div>
+            @else
+                <div class="bg-white rounded-2xl border border-dashed border-slate-300/90 py-12 px-6 text-center shadow-xs">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
                     </div>
-                @endforelse
-            </div>
+                    <p class="text-sm font-bold text-slate-800">Belum Ada Berita Terbaru</p>
+                    <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Berita otomotif dan info rute Malang terbaru akan segera ditampilkan di sini setelah dipublikasikan.</p>
+                </div>
+            @endif
         </div>
     </section>
 
-    <!-- 4. SECTION ARTIKEL & TIPS OTOMOTIF -->
-    <section class="bg-slate-50/90 border-b border-slate-200/80 py-16 lg:py-20">
+    <!-- 4. SECTION ARTIKEL & PANDUAN PERJALANAN -->
+    <section class="bg-white border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">Edukasi &amp; Panduan</span>
-                    <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-slate-900 tracking-tight mt-1">Artikel &amp; Tips Otomotif</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                        Panduan berkendara, perawatan mobil, dan rekomendasi mendalam untuk Anda
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                        EDUKASI &amp; JURNAL BERKENDARA
+                    </span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-2">
+                        Artikel &amp; <span class="text-blue-600">Panduan Perjalanan</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-2xl">
+                        Panduan berkendara, perawatan mobil, persiapan rute pegunungan, dan rekomendasi armada terbaik untuk Anda.
                     </p>
                 </div>
-                <a href="{{ route('articles.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700 shrink-0">
-                    Lihat Semua Artikel &rarr;
+
+                <a href="#studi-kasus-populer" class="text-xs font-semibold text-blue-600 hover:text-blue-700 shrink-0 transition">
+                    Cek Ketersediaan Armada &rarr;
                 </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-gsap-stagger>
                 @forelse($latestArticles as $article)
+                    @php
+                        $guideNumber = str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT);
+                    @endphp
                     <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden hover:border-blue-200/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
-                        <a href="{{ route('articles.show', $article->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
-                            <img src="{{ $article->image_url }}" alt="{{ $article->title }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback-car.svg';" class="w-full h-full object-cover hover:scale-102 transition duration-500">
-                        </a>
-                        <div class="p-5 flex-1 flex flex-col">
-                            <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug mb-2">
-                                <a href="{{ route('articles.show', $article->slug) }}" class="hover:text-blue-600 transition">
+                        <!-- Area Banner Bernomor Besar Samar ("01", "02", "03") -->
+                        <div class="relative h-32 bg-gradient-to-br from-blue-50 via-slate-50 to-sky-50 border-b border-slate-100 px-5 pt-4 overflow-hidden">
+                            <span class="pointer-events-none select-none absolute right-4 bottom-0 text-[4.5rem] font-black leading-none text-blue-600/10 tracking-tighter">
+                                {{ $guideNumber }}
+                            </span>
+                            <div class="relative z-10 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 text-[10px] font-bold text-blue-700 shadow-2xs truncate max-w-[65%]">
+                                    {{ $article->category?->name ?? 'Panduan Otomotif' }}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-slate-200/70 text-[10px] font-semibold text-slate-500 shrink-0">
+                                    {{ $article->read_time ?: 5 }} mnt baca
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Ikon Kecil di Bawah Banner -->
+                        <div class="-mt-5 ml-5 relative z-10 w-10 h-10 rounded-xl bg-blue-600 text-white shadow-sm ring-4 ring-white flex items-center justify-center">
+                            @if($loop->iteration === 1)
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            @elseif($loop->iteration === 2)
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            @else
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            @endif
+                        </div>
+
+                        <div class="p-5 pt-3 flex-1 flex flex-col">
+                            <div class="text-[11px] text-slate-400 font-medium mb-2 flex items-center gap-1.5">
+                                <time datetime="{{ optional($article->published_at ?? $article->created_at)->toDateString() }}">
+                                    {{ optional($article->published_at ?? $article->created_at)->translatedFormat('d M Y') }}
+                                </time>
+                                <span>&bull;</span>
+                                <span class="truncate">{{ $article->category?->name ?? 'Edukasi' }}</span>
+                            </div>
+
+                            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug mb-2">
+                                <a href="{{ route('articles.show', $article->slug) }}" class="hover:text-blue-600 transition line-clamp-2">
                                     {{ $article->title }}
                                 </a>
                             </h3>
+
                             <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 flex-1">
                                 {{ $article->excerpt }}
                             </p>
+
+                            <div class="mt-5 pt-3.5 border-t border-slate-100">
+                                <a href="{{ route('articles.show', $article->slug) }}"
+                                   class="block w-full text-center py-2.5 px-4 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-blue-600 hover:border-blue-600 hover:text-white text-xs font-bold text-slate-700 transition">
+                                    Baca Panduan Lengkap
+                                </a>
+                            </div>
                         </div>
                     </article>
                 @empty
-                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300/90 py-12 px-6 text-center shadow-xs">
-                        <div class="w-11 h-11 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                    <div class="col-span-full bg-slate-50/70 rounded-2xl border border-dashed border-slate-300/90 py-12 px-6 text-center">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-white border border-slate-200 text-slate-400 flex items-center justify-center mb-3 shadow-xs">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         </div>
-                        <p class="text-sm font-bold text-slate-800">Belum Ada Artikel &amp; Tips</p>
+                        <p class="text-sm font-bold text-slate-800">Belum Ada Artikel &amp; Panduan</p>
                         <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Artikel panduan berkendara dan tips perawatan mobil akan tampil di sini setelah diterbitkan.</p>
                     </div>
                 @endforelse

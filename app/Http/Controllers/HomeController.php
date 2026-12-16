@@ -38,9 +38,13 @@ class HomeController extends Controller
                 ->take(12)
                 ->get();
 
-            $postListColumns = ['id', 'type', 'title', 'slug', 'excerpt', 'featured_image', 'show_on_home', 'published_at', 'created_at'];
+            $postListColumns = [
+                'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
+                'author_name', 'read_time', 'show_on_home', 'published_at', 'created_at',
+            ];
 
             $recentPosts = Post::select($postListColumns)
+                ->with('category:id,name')
                 ->published()
                 ->orderByDesc('show_on_home')
                 ->orderByDesc('published_at')
@@ -49,7 +53,7 @@ class HomeController extends Controller
 
             return [
                 'caseStudies' => $caseStudies,
-                'latestNews' => $recentPosts->where('type', 'news')->take(3)->values(),
+                'latestNews' => $recentPosts->where('type', 'news')->take(4)->values(),
                 'latestArticles' => $recentPosts->where('type', 'article')->take(3)->values(),
             ];
         });

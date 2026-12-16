@@ -35,7 +35,9 @@ class RentalMobilMalangTest extends TestCase
             ->assertSee('Toyota Innova Zenix')
             ->assertSee('Honda Brio')
             ->assertSee('Mitsubishi Pajero Sport')
-            ->assertSee('Berita Terbaru')
+            ->assertSee('Standar Baru Sewa Mobil Berbasis Data')
+            ->assertSee('Berita Otomotif')
+            ->assertSee('Panduan Perjalanan')
             ->assertSee('Hubungi Kami');
     }
 
