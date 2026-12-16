@@ -92,7 +92,7 @@
         @endif
 
         <!-- Tata Letak 2 Kolom (Kiri 8 Kolom, Kanan 4 Kolom) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pb-6">
             <!-- KOLOM KIRI UTAMA -->
             <div class="lg:col-span-8 space-y-5">
                 <!-- BAGIAN 1: Informasi Umum & Profil Mobil -->
@@ -384,9 +384,9 @@
                     </div>
                 </div>
 
-                <!-- Card 3: Status Publikasi -->
+                <!-- Card 3: Pengaturan Publikasi -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-                    <h3 class="text-sm font-bold text-slate-900">Status Publikasi</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Pengaturan Publikasi</h3>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -415,26 +415,26 @@
                             <span class="w-10 h-5.5 bg-slate-200 rounded-full peer peer-checked:bg-blue-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:shadow-xs after:transition-all peer-checked:after:translate-x-[18px]"></span>
                         </span>
                     </label>
-                </div>
-            </div>
-        </div>
 
-        <!-- Bar Aksi Bawah (Sticky Footer Bar) -->
-        <div class="sticky bottom-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
-            <div class="flex flex-wrap items-center justify-end gap-2.5">
-                <a href="{{ route('admin.case-studies.index') }}"
-                   class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
-                    Batal
-                </a>
-                <button type="button" id="btn-cs-draft"
-                        class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
-                    Simpan sebagai Draft
-                </button>
-                <button type="button" id="btn-cs-publish"
-                        class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
-                    <span>{{ $isEdit ? 'Simpan & Perbarui Publikasi' : 'Simpan & Publikasikan' }}</span>
-                    <span aria-hidden="true">&rarr;</span>
-                </button>
+                    <!-- Tombol Aksi Publikasi -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                        <button type="button" id="btn-cs-publish"
+                                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                            <span>Simpan &amp; Publikasikan</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-cs-draft"
+                                    class="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                                Simpan ke Draft
+                            </button>
+                            <a href="{{ route('admin.case-studies.index') }}"
+                               class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-xs font-semibold text-slate-600 transition">
+                                Batal
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </form>
