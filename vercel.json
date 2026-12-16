@@ -33,8 +33,15 @@
             "dest": "/public/storage/$1"
         },
         {
+            "src": "/favicon.svg",
+            "headers": {
+                "cache-control": "public, max-age=86400"
+            },
+            "dest": "/public/favicon.svg"
+        },
+        {
             "src": "/favicon.ico",
-            "dest": "/public/favicon.ico"
+            "dest": "/public/favicon.svg"
         },
         {
             "src": "/robots.txt",
