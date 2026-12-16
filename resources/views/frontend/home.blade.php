@@ -11,15 +11,15 @@
              aria-hidden="true"></div>
 
         <!-- Container Terkunci max-w-7xl: Proporsi & Posisi 100% Stabil di Semua Level Zoom -->
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[480px] flex items-center">
-            <!-- Visual SUV Hero Desktop: Ukuran Pas & Utuh di Sisi Kanan, Jarak Aman dari Teks Kiri -->
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[470px] flex items-center">
+            <!-- Visual SUV Hero Desktop: Ukuran Pas & Utuh di Sisi Kanan, Menyatu Penuh Tanpa Garis Tepi -->
             <div class="hidden lg:block absolute inset-0 pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
                 <img src="{{ asset('images/cars/mobil.jpeg') }}"
                      alt="Model Mobil Studi Kasus Rental Mobil Malang"
                      fetchpriority="high"
                      decoding="async"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-contain object-right origin-right scale-[0.98] brightness-[1.13] contrast-[1.08] mix-blend-multiply">
+                     class="w-full h-full object-contain object-right origin-right scale-[0.88] brightness-[1.18] contrast-[1.12] mix-blend-multiply">
             </div>
 
             <!-- Kiri: Konten Hero (z-10, Ruang Aman, 100% Bebas Tumpukan di Semua Zoom) -->
@@ -74,7 +74,7 @@
                  fetchpriority="high"
                  decoding="async"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-contain object-center scale-[0.94] block brightness-[1.13] contrast-[1.08] mix-blend-multiply">
+                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-contain object-center scale-[0.86] block brightness-[1.18] contrast-[1.12] mix-blend-multiply">
         </div>
     </section>
 
