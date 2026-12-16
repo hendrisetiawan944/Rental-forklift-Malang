@@ -25,7 +25,7 @@
                         </div>
                         <div class="leading-tight">
                             <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
-                            <span class="block text-[10px] font-medium text-slate-500">Studi Kasus &amp; Edukasi Otomotif</span>
+                            <span class="block text-[10px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </a>
                 </div>
@@ -54,8 +54,20 @@
                     </a>
                 </nav>
 
-                <!-- Penyeimbang Kanan Desktop + Hamburger Mobile -->
-                <div class="lg:flex-1 flex items-center justify-end">
+                <!-- Pencarian Studi Kasus Desktop (Kanan) + Hamburger Mobile -->
+                <div class="lg:flex-1 flex items-center justify-end gap-2">
+                    <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-52 xl:w-56">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="search"
+                               name="q"
+                               value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
+                               placeholder="Cari Studi Kasus"
+                               aria-label="Cari Studi Kasus"
+                               class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50/90 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                    </form>
+
                     <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi"
                             class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -68,6 +80,17 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-4 space-y-1.5">
+            <form method="GET" action="{{ route('case-studies.index') }}" class="relative mb-2.5">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="search"
+                       name="q"
+                       value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
+                       placeholder="Cari Studi Kasus"
+                       aria-label="Cari Studi Kasus"
+                       class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+            </form>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
             <a href="{{ route('case-studies.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('case-studies.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Studi Kasus Mobil</a>
             <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Berita</a>

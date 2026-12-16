@@ -4,77 +4,114 @@
 
 @section('content')
     <!-- 1. HERO SECTION -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F3F4F6] to-[#EEF1F5] border-b border-slate-200/80">
-        <!-- Aksen Pola Titik Studio Samar Merata di Seluruh Latar Hero (Tanpa Blok Setengah/Garis Tengah) -->
-        <div class="pointer-events-none select-none absolute inset-0 opacity-30"
-             style="background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px); background-size: 20px 20px;"
-             aria-hidden="true"></div>
-
-        <!-- Container Terkunci max-w-7xl: Proporsi & Posisi 100% Stabil di Semua Level Zoom -->
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[490px] flex items-center">
-            <!-- Visual SUV Hero Desktop: Mengisi Penuh Container max-w-7xl (Tanpa Garis Batas Tengah, Tanpa Kartu Velar) -->
-            <div class="hidden lg:block absolute inset-0 pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
-                <img src="{{ asset('images/cars/mobil.jpeg') }}"
-                     alt="Model Mobil Studi Kasus Rental Mobil Malang"
-                     fetchpriority="high"
-                     decoding="async"
-                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-cover object-[82%_46%] scale-[1.03] translate-y-2 brightness-[1.11] contrast-[1.08] mix-blend-multiply">
-            </div>
-
-            <!-- Kiri: Konten Hero (z-10, Ruang Aman, 100% Bebas Tumpukan di Semua Zoom) -->
-            <div class="relative z-10 w-full lg:w-[45%] lg:pr-6 space-y-4 sm:space-y-5">
-                <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50/90 border border-blue-200/70 text-blue-700 text-[10px] font-bold tracking-wider uppercase">
-                    <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    PLATFORM EDUKASI &amp; STUDI KASUS OTOMOTIF TERBAIK
-                </div>
-
-                <h1 data-gsap="hero-item" class="text-3xl sm:text-4xl lg:text-[2.4rem] xl:text-[2.6rem] font-extrabold text-slate-900 tracking-tight leading-[1.13]">
-                    Studi Kasus &amp; Analisis Mendalam Berbagai Model Mobil
-                </h1>
-
-                <p data-gsap="hero-item" class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                    Pelajari sejarah, tokoh pendiri, tahun berdiri pabrikan, spesifikasi teknis, transmisi matic/manual, performa, serta ulasan mendalam setiap model mobil legendaris.
-                </p>
-
-                <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3 pt-1">
-                    <a href="#studi-kasus-populer" data-motion="btn"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
-                        Jelajahi Studi Kasus
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
-                    <a href="{{ route('case-studies.index') }}" data-motion="btn"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200/90 shadow-xs transition">
-                        Lihat Daftar Mobil
-                    </a>
-                </div>
-
-                <!-- Daftar Poin Keunggulan -->
-                <div data-gsap="hero-item" class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-slate-200/80 text-xs text-slate-600 font-medium">
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Sejarah &amp; Asal-Usul
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Analisis Teknis &amp; Transmisi
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Kelebihan &amp; Tantangan
-                    </span>
-                </div>
-            </div>
+    <section class="relative overflow-hidden bg-gradient-to-r from-white via-[#F7F9FC] to-[#EEF2F7] border-b border-slate-200/80">
+        <!-- Aksen Studio Halus: Grid Titik Samar di Sisi Kanan & Cahaya Lantai Studio -->
+        <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-y-0 right-0 w-1/2 opacity-40"
+                 style="background-image: radial-gradient(rgba(148, 163, 184, 0.45) 1px, transparent 1px); background-size: 14px 14px;"></div>
+            <div class="absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-white via-white/90 to-transparent"></div>
         </div>
 
-        <!-- Visual SUV Hero Mobile & Tablet: Penuh & Rapi di Bawah Teks (Tanpa Kartu Tambahan) -->
-        <div class="lg:hidden relative w-full overflow-hidden">
-            <img src="{{ asset('images/cars/mobil.jpeg') }}"
-                 alt="Model Mobil Studi Kasus Rental Mobil Malang"
-                 fetchpriority="high"
-                 decoding="async"
-                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[82%_46%] block brightness-[1.11] contrast-[1.08] mix-blend-multiply">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                <!-- Kiri: Konten Hero -->
+                <div class="lg:col-span-5 xl:col-span-5 space-y-5">
+                    <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-blue-700 text-[10px] font-bold tracking-wider uppercase shadow-2xs">
+                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        PLATFORM EDUKASI &amp; STUDI KASUS OTOMOTIF TERBAIK
+                    </div>
+
+                    <h1 data-gsap="hero-item" class="text-3xl sm:text-4xl lg:text-[2.55rem] xl:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                        Studi Kasus &amp; Analisis Mendalam Berbagai Model Mobil
+                    </h1>
+
+                    <p data-gsap="hero-item" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-lg">
+                        Pelajari sejarah, tokoh pendiri, tahun berdiri pabrikan, spesifikasi teknis, transmisi matic/manual, performa, serta ulasan mendalam setiap model mobil legendaris.
+                    </p>
+
+                    <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#studi-kasus-populer" data-motion="btn"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition">
+                            Jelajahi Studi Kasus
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="{{ route('case-studies.index') }}" data-motion="btn"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300/90 shadow-2xs transition">
+                            Lihat Daftar Mobil
+                        </a>
+                    </div>
+
+                    <!-- 3 Poin Centang Berbentuk Pill Halus -->
+                    <div data-gsap="hero-item" class="flex flex-wrap items-center gap-2 pt-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                            <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Sejarah &amp; Asal-Usul
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                            <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Analisis Teknis &amp; Transmisi
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                            <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Kelebihan &amp; Tantangan
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kanan: Panggung Studio SUV Perak + 3 Callout Garis Penunjuk + Cincin Cahaya Halus -->
+                <div class="lg:col-span-7 xl:col-span-7 relative" data-gsap="hero-media">
+                    <div class="relative mx-auto w-full max-w-[660px] aspect-[16/10] flex items-center justify-center">
+                        <!-- Aksen Cincin Cahaya Lantai Studio Halus -->
+                        <div class="pointer-events-none select-none absolute inset-x-4 bottom-[10%] h-[30%] rounded-[100%] border border-sky-300/55 shadow-[0_0_24px_rgba(56,189,248,0.22)]" aria-hidden="true"></div>
+                        <div class="pointer-events-none select-none absolute inset-x-10 bottom-[13%] h-[23%] rounded-[100%] border border-blue-200/60" aria-hidden="true"></div>
+
+                        <!-- Foto SUV Perak Studio Terang -->
+                        <img src="{{ asset('images/cars/mobil.jpeg') }}"
+                             alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                             fetchpriority="high"
+                             decoding="async"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                             class="relative z-10 w-full h-full object-contain object-center scale-[1.06] translate-y-2 brightness-[1.13] contrast-[1.08] mix-blend-multiply select-none">
+
+                        <!-- Garis Penunjuk Callout SVG (Desktop & Tablet) -->
+                        <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 660 412" fill="none" aria-hidden="true">
+                            <!-- Garis untuk AWD -->
+                            <path d="M235 66 L268 66 L296 96" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="298" cy="98" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+
+                            <!-- Garis untuk Luxury SUV -->
+                            <path d="M168 148 L206 148 L234 176" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="236" cy="178" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+
+                            <!-- Garis untuk Turbo Engine -->
+                            <path d="M518 62 L486 62 L456 92" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="454" cy="94" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+                        </svg>
+
+                        <!-- Label Callout 1: AWD -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[11%] left-[27%] z-20 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                            AWD
+                        </div>
+
+                        <!-- Label Callout 2: Luxury SUV -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[31%] left-[9%] z-20 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                            Luxury SUV
+                        </div>
+
+                        <!-- Label Callout 3: Turbo Engine -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[10%] right-[5%] z-20 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                            Turbo Engine
+                        </div>
+                    </div>
+
+                    <!-- Label Callout Ringkas untuk Layar Mobile -->
+                    <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Luxury SUV</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">AWD</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Turbo Engine</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
