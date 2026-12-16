@@ -4,24 +4,44 @@
 
 @section('content')
     <!-- 1. HERO SECTION -->
-    <section class="relative overflow-hidden bg-gradient-to-r from-[#F6F8FA] via-[#F1F3F6] to-[#EAECEF] border-b border-slate-200/80">
-        <!-- Container Terkunci max-w-7xl: Proporsi Teks & Mobil 100% Stabil di Semua Level Zoom -->
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[480px] flex items-center">
-            <!-- Visual SUV Hero Desktop: Terkunci di Sisi Kanan Container max-w-7xl (~56%) -->
-            <div class="hidden lg:block absolute inset-y-0 right-0 w-[56%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
+    <section class="relative overflow-hidden bg-gradient-to-r from-[#F6F8FA] via-[#EFF2F5] to-[#EAEFF3] border-b border-slate-200/80">
+        <!-- Aksen Pola Studio Halus (Titik & Garis Geometris Samar di Area Tengah-Kanan) -->
+        <div class="pointer-events-none select-none absolute inset-0 opacity-45"
+             style="background-image: radial-gradient(rgba(148, 163, 184, 0.38) 1px, transparent 1px); background-size: 20px 20px;"
+             aria-hidden="true"></div>
+        <div class="pointer-events-none select-none absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#F6F8FA] via-[#F6F8FA]/85 to-transparent" aria-hidden="true"></div>
+
+        <!-- Container Terkunci max-w-7xl: Proporsi Teks, Mobil & Glass Badge 100% Stabil di Semua Zoom -->
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 lg:py-0 lg:h-[490px] flex items-center">
+            <!-- Visual SUV Hero Desktop: Lebih Maju ke Tengah-Kanan, Sedikit Turun, Tanpa Batas Kotak -->
+            <div class="hidden lg:block absolute inset-y-0 -right-2 w-[62%] pointer-events-none select-none overflow-hidden" data-gsap="hero-media">
                 <img src="{{ asset('images/cars/mobil.jpeg') }}"
                      alt="Model Mobil Studi Kasus Rental Mobil Malang"
                      fetchpriority="high"
                      decoding="async"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                     class="w-full h-full object-cover object-[86%_56%]">
-                <!-- Penyatu tipis hanya pada tepi lantai studio kosong (kiri & kanan), bodi mobil 100% tajam -->
-                <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#F2F4F7] via-[#F2F4F7]/65 to-transparent"></div>
-                <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#EAECEF] to-transparent"></div>
+                     class="w-full h-full object-cover object-[70%_42%]">
+                <!-- Penyatuan mulus tepi lantai studio agar tidak tampak batas kotak persegi panjang -->
+                <div class="absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#F2F4F7] via-[#EFF2F5]/80 to-transparent"></div>
+                <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAEFF3] to-transparent"></div>
+                <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#EFF2F5]/80 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#EAEFF3]/75 to-transparent"></div>
             </div>
 
-            <!-- Kiri: Konten Hero (z-10, Terkunci di 46% Lebar max-w-7xl, Bebas Tumpukan di Semua Zoom) -->
-            <div class="relative z-10 w-full lg:w-[46%] lg:pr-6 space-y-4 sm:space-y-5">
+            <!-- Floating Glass Badge di Dekat Bagian Bawah-Kanan Mobil (Desktop) -->
+            <a href="{{ route('case-studies.index', ['segmen' => 'SUV']) }}"
+               class="hidden lg:flex group absolute right-8 bottom-9 z-20 items-center gap-4 px-4 py-3 rounded-xl bg-white/75 hover:bg-white/92 backdrop-blur-md border border-white/85 ring-1 ring-slate-900/5 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="leading-tight">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">STUDI KASUS UNGGULAN</span>
+                    <span class="block text-sm font-bold text-slate-900 mt-0.5 group-hover:text-blue-600 transition">SUV &amp; Analisis Teknis</span>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <!-- Kiri: Konten Hero (z-10, Ruang Aman, 100% Bebas Tumpukan di Semua Zoom) -->
+            <div class="relative z-10 w-full lg:w-[45%] lg:pr-6 space-y-4 sm:space-y-5">
                 <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50/90 border border-blue-200/70 text-blue-700 text-[10px] font-bold tracking-wider uppercase">
                     <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     PLATFORM EDUKASI &amp; STUDI KASUS OTOMOTIF TERBAIK
@@ -65,14 +85,24 @@
             </div>
         </div>
 
-        <!-- Visual SUV Hero Mobile & Tablet: Penuh & Rapi di Bawah Teks tanpa Terpotong -->
-        <div class="lg:hidden w-full">
+        <!-- Visual SUV Hero Mobile & Tablet: Penuh & Rapi di Bawah Teks + Glass Badge Ringkas -->
+        <div class="lg:hidden relative w-full">
             <img src="{{ asset('images/cars/mobil.jpeg') }}"
                  alt="Model Mobil Studi Kasus Rental Mobil Malang"
                  fetchpriority="high"
                  decoding="async"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[76%_56%] block">
+                 class="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-[74%_48%] block">
+            <a href="{{ route('case-studies.index', ['segmen' => 'SUV']) }}"
+               class="absolute right-4 bottom-4 inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/80 backdrop-blur-md border border-white/85 ring-1 ring-slate-900/5 shadow-sm">
+                <div class="leading-tight">
+                    <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">STUDI KASUS UNGGULAN</span>
+                    <span class="block text-xs font-bold text-slate-900 mt-0.5">SUV &amp; Analisis Teknis</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
         </div>
     </section>
 
