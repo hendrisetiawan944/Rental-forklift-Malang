@@ -100,14 +100,6 @@
             pointer-events: none;
             display: block;
         }
-        .hero-car-blend {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 90%, transparent 100%),
-                                linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
-            -webkit-mask-composite: source-in;
-            mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 90%, transparent 100%),
-                        linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
-            mask-composite: intersect;
-        }
     </style>
     @if (!empty($includeCharts))
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

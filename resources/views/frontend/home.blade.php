@@ -4,11 +4,23 @@
 
 @section('content')
     <!-- 1. HERO SECTION -->
-    <section class="bg-gradient-to-b from-slate-50/60 to-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section class="relative overflow-hidden bg-gradient-to-br from-white via-[#F3F4F6] to-[#E5E7EB] border-b border-slate-200/80">
+        <!-- Visual Mobil Hero Desktop: Full-bleed Studio Terang & Tajam Penuh di Sisi Kanan -->
+        <div class="hidden lg:block absolute inset-0 pointer-events-none select-none" data-gsap="hero-media">
+            <img src="{{ asset('images/cars/mobil.jpeg') }}"
+                 alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                 fetchpriority="high"
+                 decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                 class="w-full h-full object-cover object-[80%_54%]">
+            <!-- Gradasi halus khusus sisi kiri agar teks tetap kontras & terbaca, mobil di kanan 100% tajam -->
+            <div class="absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-white/95 via-[#F3F4F6]/85 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <!-- Kiri: Konten Hero -->
-                <div class="lg:col-span-6 space-y-5">
+                <div class="lg:col-span-5 xl:col-span-5 space-y-5">
                     <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50/90 border border-blue-200/70 text-blue-700 text-[10px] font-bold tracking-wider uppercase">
                         <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                         PLATFORM EDUKASI &amp; STUDI KASUS OTOMOTIF TERBAIK
@@ -51,18 +63,19 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Visual Mobil Hero (Tanpa Bingkai Kotak, Menyatu Halus dengan Latar) -->
-                <div class="lg:col-span-6 flex items-center justify-center lg:justify-end" data-gsap="hero-media">
-                    <div class="relative w-full max-w-xl lg:max-w-none">
-                        <img src="{{ asset('images/cars/mobil.jpeg') }}"
-                             alt="Model Mobil Studi Kasus Rental Mobil Malang"
-                             fetchpriority="high"
-                             decoding="async"
-                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="hero-car-blend w-full h-[240px] sm:h-[310px] lg:h-[350px] xl:h-[380px] object-cover object-[74%_56%] select-none">
-                    </div>
-                </div>
+                <!-- Spacer kanan desktop agar proporsi showcase mobil ~55-62% tidak menabrak teks -->
+                <div class="hidden lg:block lg:col-span-7" aria-hidden="true"></div>
             </div>
+        </div>
+
+        <!-- Visual Mobil Hero Mobile & Tablet: Susun Vertikal Tanpa Bingkai, Ketajaman Penuh -->
+        <div class="lg:hidden w-full">
+            <img src="{{ asset('images/cars/mobil.jpeg') }}"
+                 alt="Model Mobil Studi Kasus Rental Mobil Malang"
+                 fetchpriority="high"
+                 decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                 class="w-full h-[230px] sm:h-[320px] object-cover object-[72%_55%] block">
         </div>
     </section>
 
