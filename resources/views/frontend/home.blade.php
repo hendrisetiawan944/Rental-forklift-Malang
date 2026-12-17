@@ -3,13 +3,14 @@
 @section('title', 'Rental Mobil Malang — Studi Kasus & Edukasi Otomotif')
 
 @section('content')
-    <!-- 1. HERO SECTION -->
-    <section class="relative overflow-hidden bg-gradient-to-r from-white via-[#F7F9FC] to-[#EEF2F7] border-b border-slate-200/80">
-        <!-- Aksen Studio Halus: Grid Titik Samar di Sisi Kanan & Cahaya Lantai Studio -->
+    <!-- 1. HERO SECTION (Full-Width Studio Biru-Putih Halus) -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-br from-[#F8FBFF] via-[#EFF5FF] to-[#E4EEFB] border-b border-slate-200/80">
+        <!-- Aksen Studio Full-Width: Cahaya Biru-Putih Halus & Grid Titik Samar Merata -->
         <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
-            <div class="absolute inset-y-0 right-0 w-[48%] opacity-30"
-                 style="background-image: radial-gradient(rgba(148, 163, 184, 0.45) 1px, transparent 1px); background-size: 14px 14px;"></div>
-            <div class="absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+            <div class="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-white/80 blur-3xl"></div>
+            <div class="absolute -bottom-28 right-0 w-[560px] h-[420px] rounded-full bg-blue-200/35 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-30"
+                 style="background-image: radial-gradient(rgba(59, 130, 246, 0.25) 1px, transparent 1px); background-size: 20px 20px;"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -65,13 +66,14 @@
                         <div class="pointer-events-none select-none absolute inset-x-4 bottom-[10%] h-[28%] rounded-[100%] border border-sky-300/55 shadow-[0_0_24px_rgba(56,189,248,0.22)]" aria-hidden="true"></div>
                         <div class="pointer-events-none select-none absolute inset-x-10 bottom-[13%] h-[22%] rounded-[100%] border border-blue-200/60" aria-hidden="true"></div>
 
-                        <!-- Foto SUV Perak Studio Terang -->
+                        <!-- Foto SUV Perak Studio Terang (Menyatu Tanpa Batas Kotak ke Latar Full-Width) -->
                         <img src="{{ asset('images/cars/mobil.jpeg') }}"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="relative z-10 w-full h-full object-contain object-center brightness-[1.13] contrast-[1.08] mix-blend-multiply select-none">
+                             class="relative z-10 w-full h-full object-contain object-center brightness-[1.19] contrast-[1.12] mix-blend-multiply select-none"
+                             style="-webkit-mask-image: radial-gradient(ellipse 84% 82% at 58% 54%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 84% 82% at 58% 54%, #000 66%, transparent 100%);">
 
                         <!-- Garis Penunjuk Callout SVG (Desktop & Tablet) -->
                         <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 600 375" fill="none" aria-hidden="true">
