@@ -3,114 +3,124 @@
 @section('title', 'Rental Mobil Malang — Studi Kasus & Edukasi Otomotif')
 
 @section('content')
-    <!-- 1. HERO SECTION (Full-Width Studio Biru-Putih Halus) -->
-    <section class="relative w-full overflow-hidden bg-gradient-to-br from-[#F8FBFF] via-[#EFF5FF] to-[#E4EEFB] border-b border-slate-200/80">
-        <!-- Aksen Studio Full-Width: Cahaya Biru-Putih Halus & Grid Titik Samar Merata -->
+    <!-- 1. HERO SECTION (Full-Width Studio Biru-Putih Bersih Seperti Referensi) -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-tr from-white via-[#F6FAFF] to-[#E6F0FA] border-b border-slate-200/75">
+        <!-- Cahaya Studio Full-Width Halus Tanpa Kotak Terpotong -->
         <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
-            <div class="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-white/80 blur-3xl"></div>
-            <div class="absolute -bottom-28 right-0 w-[560px] h-[420px] rounded-full bg-blue-200/35 blur-3xl"></div>
-            <div class="absolute inset-0 opacity-30"
-                 style="background-image: radial-gradient(rgba(59, 130, 246, 0.25) 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <div class="absolute inset-y-0 left-0 w-[52%] bg-gradient-to-r from-white via-white/95 to-transparent"></div>
+            <div class="absolute -top-20 right-[10%] w-[520px] h-[340px] rounded-full bg-sky-200/30 blur-3xl"></div>
+            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <!-- Kiri: Konten Hero (Kolom Terpisah & z-20 agar 100% Aman dari Tumpukan Gambar) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                <!-- Kiri: Konten Hero (z-20, Ruang Aman, Tipografi Tegas) -->
                 <div class="lg:col-span-6 relative z-20 space-y-5">
-                    <div data-gsap="hero-item" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-blue-700 text-[10px] font-bold tracking-wider uppercase shadow-2xs">
+                    <div data-gsap="hero-item" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/75 border border-blue-200/80 text-blue-700 text-[10.5px] font-bold tracking-wider uppercase shadow-2xs">
                         <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                         PLATFORM EDUKASI &amp; STUDI KASUS OTOMOTIF TERBAIK
                     </div>
 
-                    <h1 data-gsap="hero-item" class="text-3xl sm:text-4xl lg:text-[2.45rem] xl:text-[2.7rem] font-extrabold text-slate-900 tracking-tight leading-[1.18]">
+                    <h1 data-gsap="hero-item" class="text-[2rem] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem] font-extrabold text-[#0F172A] tracking-tight leading-[1.1]">
                         Studi Kasus &amp; Analisis Mendalam Berbagai Model Mobil
                     </h1>
 
-                    <p data-gsap="hero-item" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                    <p data-gsap="hero-item" class="text-sm sm:text-[15.5px] text-slate-600 leading-[1.65] max-w-[540px]">
                         Pelajari sejarah, tokoh pendiri, tahun berdiri pabrikan, spesifikasi teknis, transmisi matic/manual, performa, serta ulasan mendalam setiap model mobil legendaris.
                     </p>
 
-                    <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3 pt-1">
+                    <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3.5 pt-1">
                         <a href="#studi-kasus-populer" data-motion="btn"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition">
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-600/25 transition">
                             Jelajahi Studi Kasus
                             <span aria-hidden="true">&rarr;</span>
                         </a>
                         <a href="{{ route('case-studies.index') }}" data-motion="btn"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300/90 shadow-2xs transition">
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300/90 shadow-2xs transition">
                             Lihat Daftar Mobil
                         </a>
                     </div>
 
-                    <!-- 3 Poin Centang Berbentuk Pill Halus -->
+                    <!-- 3 Pill Centang Biru di Bawah Tombol -->
                     <div data-gsap="hero-item" class="flex flex-wrap items-center gap-2.5 pt-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600">
                             <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             Sejarah &amp; Asal-Usul
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600">
                             <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             Analisis Teknis &amp; Transmisi
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600">
                             <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             Kelebihan &amp; Tantangan
                         </span>
                     </div>
                 </div>
 
-                <!-- Kanan: Panggung Studio SUV Perak Terkunci Rapi (overflow-hidden, Tanpa Margin Negatif) -->
-                <div class="lg:col-span-6 relative z-10 overflow-hidden" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[600px] aspect-[16/10] flex items-center justify-center overflow-hidden">
-                        <!-- Aksen Cincin Cahaya Lantai Studio Halus -->
-                        <div class="pointer-events-none select-none absolute inset-x-4 bottom-[10%] h-[28%] rounded-[100%] border border-sky-300/55 shadow-[0_0_24px_rgba(56,189,248,0.22)]" aria-hidden="true"></div>
-                        <div class="pointer-events-none select-none absolute inset-x-10 bottom-[13%] h-[22%] rounded-[100%] border border-blue-200/60" aria-hidden="true"></div>
+                <!-- Kanan: Mobil SUV Perak + Cincin Melingkar Tipis + 3 Callout Garis Penunjuk -->
+                <div class="lg:col-span-6 relative z-10" data-gsap="hero-media">
+                    <div class="relative mx-auto w-full max-w-[640px] aspect-[16/10] flex items-center justify-center">
+                        <!-- Cincin Garis Melingkar Tipis Ganda di Bawah Mobil (SVG Presisi) -->
+                        <svg class="pointer-events-none select-none absolute inset-0 z-0 w-full h-full" viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                            <defs>
+                                <filter id="heroRingGlow" x="-15%" y="-30%" width="130%" height="160%">
+                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <ellipse cx="360" cy="306" rx="262" ry="64" stroke="#BAE6FD" stroke-width="1.6" filter="url(#heroRingGlow)" opacity="0.9"/>
+                            <ellipse cx="360" cy="306" rx="224" ry="50" stroke="#DBEAFE" stroke-width="1.2" opacity="0.95"/>
+                        </svg>
 
-                        <!-- Foto SUV Perak Studio Terang (Menyatu Tanpa Batas Kotak ke Latar Full-Width) -->
+                        <!-- Foto SUV Perak Studio Terang (Menyatu Penuh Tanpa Batas Kotak) -->
                         <img src="{{ asset('images/cars/mobil.jpeg') }}"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="relative z-10 w-full h-full object-contain object-center brightness-[1.19] contrast-[1.12] mix-blend-multiply select-none"
-                             style="-webkit-mask-image: radial-gradient(ellipse 84% 82% at 58% 54%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 84% 82% at 58% 54%, #000 66%, transparent 100%);">
+                             class="relative z-10 w-full h-full object-cover object-[86%_56%] brightness-[1.15] contrast-[1.09] mix-blend-multiply select-none"
+                             style="-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-composite: intersect;">
 
-                        <!-- Garis Penunjuk Callout SVG (Desktop & Tablet) -->
-                        <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 600 375" fill="none" aria-hidden="true">
-                            <!-- Garis untuk AWD -->
-                            <path d="M225 60 L256 60 L282 88" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="284" cy="90" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <!-- Garis Penunjuk Tipis ke Bodi Mobil (Desktop & Tablet) -->
+                        <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                            <!-- Garis untuk AWD (Atas Kiri) -->
+                            <path d="M226 52 L268 52 L308 106" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="310" cy="109" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
 
-                            <!-- Garis untuk Luxury SUV -->
-                            <path d="M160 135 L196 135 L222 162" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="224" cy="164" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <!-- Garis untuk Luxury SUV (Kiri / Depan Kap) -->
+                            <path d="M138 148 L184 148 L224 188" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="226" cy="190" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
 
-                            <!-- Garis untuk Turbo Engine -->
-                            <path d="M472 56 L442 56 L414 84" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="412" cy="86" r="3" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <!-- Garis untuk Turbo Engine (Kanan Atas) -->
+                            <path d="M498 44 L452 44 L414 90" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="412" cy="93" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
                         </svg>
 
-                        <!-- Label Callout 1: AWD -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[11%] left-[27%] z-20 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                        <!-- Badge Callout 1: AWD -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[8%] left-[25%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
                             AWD
                         </div>
 
-                        <!-- Label Callout 2: Luxury SUV -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[31%] left-[7%] z-20 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                        <!-- Badge Callout 2: Luxury SUV -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[32%] left-[4%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
                             Luxury SUV
                         </div>
 
-                        <!-- Label Callout 3: Turbo Engine -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[10%] right-[4%] z-20 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-700 select-none">
+                        <!-- Badge Callout 3: Turbo Engine -->
+                        <div class="hidden sm:inline-flex items-center absolute top-[6%] right-[2%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
                             Turbo Engine
                         </div>
                     </div>
 
-                    <!-- Label Callout Ringkas untuk Layar Mobile -->
+                    <!-- Badge Callout Ringkas untuk Layar Mobile -->
                     <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-3">
-                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Luxury SUV</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">AWD</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Turbo Engine</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700">Luxury SUV</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700">AWD</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700">Turbo Engine</span>
                     </div>
                 </div>
             </div>

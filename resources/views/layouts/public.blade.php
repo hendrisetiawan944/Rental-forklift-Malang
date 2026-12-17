@@ -14,49 +14,49 @@
 </head>
 <body data-page-type="public" class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-4">
+            <div class="flex items-center justify-between h-[72px] gap-4">
                 <!-- Logo Brand (Kiri) -->
                 <div class="lg:flex-1 flex items-center">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                        <div class="w-9 h-9 rounded-full border-2 border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
+                        <div class="w-10 h-10 rounded-full border-[1.75px] border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
                             @include('partials.brand-icon', ['class' => 'w-5 h-5'])
                         </div>
                         <div class="leading-tight">
                             <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
-                            <span class="block text-[10px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
+                            <span class="block text-[11px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </a>
                 </div>
 
                 <!-- Menu Navigasi Desktop (Terpusat) -->
-                <nav class="hidden lg:flex items-center justify-center gap-7 mx-auto" aria-label="Navigasi Utama">
+                <nav class="hidden lg:flex items-center justify-center gap-8 mx-auto" aria-label="Navigasi Utama">
                     <a href="{{ route('home') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
+                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Beranda
                     </a>
                     <a href="{{ route('case-studies.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
+                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Studi Kasus Mobil
                     </a>
                     <a href="{{ route('news.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
+                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Berita
                     </a>
                     <a href="{{ route('articles.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
+                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
                         Artikel
                     </a>
                     <a href="{{ route('home') }}#hubungi-kami" data-motion="nav-link"
-                       class="py-1.5 text-[13px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-200 transition">
+                       class="py-1.5 text-[13.5px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-200 transition">
                         Hubungi Kami
                     </a>
                 </nav>
 
                 <!-- Pencarian Studi Kasus Desktop (Kanan) + Hamburger Mobile -->
                 <div class="lg:flex-1 flex items-center justify-end gap-2">
-                    <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-52 xl:w-56">
+                    <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-56 xl:w-64">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
@@ -65,7 +65,7 @@
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
                                placeholder="Cari Studi Kasus"
                                aria-label="Cari Studi Kasus"
-                               class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50/90 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/75 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
                     </form>
 
                     <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi"
