@@ -45,6 +45,10 @@ html {
     margin-bottom: 1.15rem;
 }
 
+.editorial-content p:last-child {
+    margin-bottom: 0;
+}
+
 .editorial-content h2 {
     font-size: 1.5rem;
     font-weight: 700;

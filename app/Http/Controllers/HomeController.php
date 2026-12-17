@@ -268,7 +268,7 @@ class HomeController extends Controller
             ['exclude' => $post->id, 'cat' => $post->category_id],
             90,
             function () use ($post) {
-                $limit = 6;
+                $limit = 8;
                 $columns = ['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at', 'type', 'category_id'];
 
                 $sameCategory = collect();
