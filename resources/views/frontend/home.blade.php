@@ -3,13 +3,13 @@
 @section('title', 'Rental Mobil Malang — Studi Kasus & Edukasi Otomotif')
 
 @section('content')
-    <!-- 1. HERO SECTION (Full-Width Studio Biru-Putih Bersih Seperti Referensi) -->
-    <section class="relative w-full overflow-hidden bg-gradient-to-tr from-white via-[#F6FAFF] to-[#E6F0FA] border-b border-slate-200/75">
+    <!-- 1. HERO SECTION (Full-Width Studio Putih-Biru Sangat Lembut Persis Referensi) -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-tr from-white via-[#FAFDFE] to-[#EAF2FC] border-b border-slate-200/70">
         <!-- Cahaya Studio Full-Width Halus Tanpa Kotak Terpotong -->
         <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
-            <div class="absolute inset-y-0 left-0 w-[52%] bg-gradient-to-r from-white via-white/95 to-transparent"></div>
-            <div class="absolute -top-20 right-[10%] w-[520px] h-[340px] rounded-full bg-sky-200/30 blur-3xl"></div>
-            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 to-transparent"></div>
+            <div class="absolute inset-y-0 left-0 w-[50%] bg-gradient-to-r from-white via-white/95 to-transparent"></div>
+            <div class="absolute -top-24 right-[6%] w-[560px] h-[360px] rounded-full bg-sky-200/30 blur-3xl"></div>
+            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/95 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -60,53 +60,53 @@
 
                 <!-- Kanan: Mobil SUV Perak + Cincin Melingkar Tipis + 3 Callout Garis Penunjuk -->
                 <div class="lg:col-span-6 relative z-10" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[640px] aspect-[16/10] flex items-center justify-center">
-                        <!-- Cincin Garis Melingkar Tipis Ganda di Bawah Mobil (SVG Presisi) -->
-                        <svg class="pointer-events-none select-none absolute inset-0 z-0 w-full h-full" viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                    <div class="relative mx-auto w-full max-w-[650px] aspect-[16/10] flex items-center justify-center">
+                        <!-- Cincin Garis Melingkar Tipis Ganda di Bawah Mobil -->
+                        <svg class="pointer-events-none select-none absolute inset-0 z-0 w-full h-full" viewBox="0 0 650 406" fill="none" aria-hidden="true">
                             <defs>
                                 <filter id="heroRingGlow" x="-15%" y="-30%" width="130%" height="160%">
-                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
                                     <feMerge>
                                         <feMergeNode in="blur"/>
                                         <feMergeNode in="SourceGraphic"/>
                                     </feMerge>
                                 </filter>
                             </defs>
-                            <ellipse cx="360" cy="306" rx="262" ry="64" stroke="#BAE6FD" stroke-width="1.6" filter="url(#heroRingGlow)" opacity="0.9"/>
-                            <ellipse cx="360" cy="306" rx="224" ry="50" stroke="#DBEAFE" stroke-width="1.2" opacity="0.95"/>
+                            <ellipse cx="360" cy="312" rx="268" ry="64" stroke="#BAE6FD" stroke-width="1.6" filter="url(#heroRingGlow)" opacity="0.9"/>
+                            <ellipse cx="360" cy="312" rx="228" ry="50" stroke="#DBEAFE" stroke-width="1.2" opacity="0.95"/>
                         </svg>
 
-                        <!-- Foto SUV Perak Studio Terang (Menyatu Penuh Tanpa Batas Kotak) -->
+                        <!-- Foto SUV Perak Studio Terang (Utuh & Menyatu Tanpa Batas Kotak) -->
                         <img src="{{ asset('images/cars/mobil.jpeg') }}"
                              alt="Model Mobil Studi Kasus Rental Mobil Malang"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="relative z-10 w-full h-full object-cover object-[86%_56%] brightness-[1.15] contrast-[1.09] mix-blend-multiply select-none"
+                             class="relative z-10 w-full h-full object-cover object-[86%_56%] brightness-[1.16] contrast-[1.09] mix-blend-multiply select-none"
                              style="-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-composite: intersect;">
 
                         <!-- Garis Penunjuk Tipis ke Bodi Mobil (Desktop & Tablet) -->
-                        <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                        <svg class="hidden sm:block pointer-events-none absolute inset-0 z-20 w-full h-full" viewBox="0 0 650 406" fill="none" aria-hidden="true">
                             <!-- Garis untuk AWD (Atas Kiri) -->
-                            <path d="M226 52 L268 52 L308 106" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="310" cy="109" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
+                            <path d="M230 56 L272 56 L312 108" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="314" cy="111" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
 
                             <!-- Garis untuk Luxury SUV (Kiri / Depan Kap) -->
-                            <path d="M138 148 L184 148 L224 188" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="226" cy="190" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
+                            <path d="M138 152 L184 152 L226 192" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="228" cy="194" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
 
                             <!-- Garis untuk Turbo Engine (Kanan Atas) -->
-                            <path d="M498 44 L452 44 L414 90" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="412" cy="93" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
+                            <path d="M506 46 L460 46 L422 92" stroke="#CBD5E1" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="420" cy="95" r="3.2" fill="#64748B" stroke="#FFFFFF" stroke-width="1.6"/>
                         </svg>
 
                         <!-- Badge Callout 1: AWD -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[8%] left-[25%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
+                        <div class="hidden sm:inline-flex items-center absolute top-[9%] left-[25%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
                             AWD
                         </div>
 
                         <!-- Badge Callout 2: Luxury SUV -->
-                        <div class="hidden sm:inline-flex items-center absolute top-[32%] left-[4%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
+                        <div class="hidden sm:inline-flex items-center absolute top-[33%] left-[3%] z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 select-none">
                             Luxury SUV
                         </div>
 
@@ -128,7 +128,7 @@
     </section>
 
     <!-- 2. SECTION STUDI KASUS MOBIL POPULER & TARIF SEWA -->
-    <section id="studi-kasus-populer" class="bg-slate-50/90 border-b border-slate-200/80 py-16 lg:py-20">
+    <section id="studi-kasus-populer" class="bg-[#F8FAFC] border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Baris Header & Toggle Paket -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
@@ -216,32 +216,32 @@
                     <article data-segment="{{ $cs->segment }}"
                              data-unit='@json($unitPayload)'
                              class="case-study-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
-                        <!-- Area Foto + Baris Atas Badge BBM & Bandingkan (Terpisah Rapi, Tidak Menimpa Mobil) -->
-                        <div class="bg-gradient-to-b from-slate-50/95 via-white to-blue-50/35 border-b border-slate-100 p-3.5 pb-4">
+                        <!-- Area Foto Bersih Berlatar Putih + Baris Atas Badge BBM & Bandingkan -->
+                        <div class="bg-white border-b border-slate-100 p-4 pb-3">
                             <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 text-[10px] font-bold text-blue-700 shadow-2xs">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-100/80 text-[10px] font-bold text-blue-700">
                                     {{ $rp['fuel_badge'] }}
                                 </span>
-                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 text-[10px] font-semibold text-slate-600 hover:border-blue-300 cursor-pointer shadow-2xs select-none">
+                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 text-[10px] font-semibold text-slate-600 hover:border-blue-300 cursor-pointer shadow-2xs select-none">
                                     <input type="checkbox" class="compare-checkbox w-3 h-3 rounded border-slate-300 text-blue-600 focus:ring-blue-500" value="{{ $cs->id }}">
                                     <span>Bandingkan</span>
                                 </label>
                             </div>
 
-                            <button type="button" class="btn-open-study block w-full h-44 rounded-xl bg-white/80 overflow-hidden cursor-pointer">
+                            <button type="button" class="btn-open-study flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white overflow-hidden cursor-pointer">
                                 <img src="{{ $cs->image_url }}"
                                      alt="{{ $cs->name }}"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
-                                     class="w-full h-full object-cover hover:scale-103 transition duration-500">
+                                     class="w-full h-full object-contain hover:scale-103 transition duration-500">
                             </button>
                         </div>
 
                         <div class="p-5 flex-1 flex flex-col">
-                            <!-- Badge Kategori / Transmisi / Kapasitas (Tinggi Seragam & Rapi) -->
-                            <div class="mb-3 min-h-[28px] flex items-start">
-                                <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50/90 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wide leading-snug line-clamp-1">
+                            <!-- Badge Kategori / Transmisi / Kapasitas (Tinggi Seragam & Utuh Hingga 2 Baris) -->
+                            <div class="mb-3 min-h-[36px] flex items-start">
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50/90 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wide leading-snug line-clamp-2">
                                     {{ $cs->segment }} &bull; {{ $cs->transmission }} &bull; {{ $cs->capacity }}
                                 </span>
                             </div>
