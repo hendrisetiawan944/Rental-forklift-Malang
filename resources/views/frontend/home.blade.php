@@ -127,16 +127,16 @@
         </div>
     </section>
 
-    <!-- 2. SECTION STUDI KASUS MOBIL POPULER & TARIF SEWA -->
+    <!-- 2. SECTION PILIHAN UNIT MOBIL POPULER & TARIF SEWA -->
     <section id="studi-kasus-populer" class="bg-[#F8FAFC] border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Baris Header & Toggle Paket -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
                 <div class="max-w-2xl">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">STUDI KASUS PILIHAN &amp; TARIF SEWA</span>
-                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-1">Studi Kasus Mobil Populer</h2>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">PILIHAN ARMADA &amp; TARIF SEWA</span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-1">Pilihan Unit Mobil Populer</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-                        Analisis mendalam sejarah, spesifikasi, transmisi, dan hasil uji performa mobil pilihan &mdash; lengkap dengan paket harga sewa harian maupun mingguan.
+                        Analisis mendalam sejarah, spesifikasi, transmisi, dan hasil uji performa unit mobil pilihan &mdash; lengkap dengan paket harga sewa harian maupun mingguan.
                     </p>
                 </div>
 
@@ -228,14 +228,14 @@
                                 </label>
                             </div>
 
-                            <button type="button" class="btn-open-study flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white overflow-hidden cursor-pointer">
+                            <a href="{{ route('case-studies.show', $cs->slug) }}" class="flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white overflow-hidden">
                                 <img src="{{ $cs->image_url }}"
                                      alt="{{ $cs->name }}"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                                      class="w-full h-full object-contain hover:scale-103 transition duration-500">
-                            </button>
+                            </a>
                         </div>
 
                         <div class="p-5 flex-1 flex flex-col">
@@ -270,16 +270,13 @@
                                 </span>
                             </div>
 
-                            <!-- 2 Tombol Aksi: Studi Kasus & Sewa Unit -->
-                            <div class="grid grid-cols-2 gap-2.5 mt-3.5">
-                                <button type="button"
-                                        class="btn-open-study py-2 px-3 rounded-xl border border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/50 text-xs font-semibold text-slate-700 hover:text-blue-700 transition cursor-pointer">
-                                    Studi Kasus
-                                </button>
-                                <button type="button"
-                                        class="btn-open-booking py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white shadow-xs transition cursor-pointer">
-                                    Sewa Unit
-                                </button>
+                            <!-- 1 Tombol Aksi: Detail Unit -->
+                            <div class="mt-3.5">
+                                <a href="{{ route('case-studies.show', $cs->slug) }}"
+                                   class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white shadow-xs transition">
+                                    <span>Detail Unit</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
                             </div>
                         </div>
                     </article>
@@ -1202,204 +1199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         filterSegment(initialSegment);
     }
 
-    // 3. Modal Detail Unit & Kalkulator Sewa + Booking WhatsApp
-    const modal = document.getElementById('unit-detail-modal');
-    const closeModalBtn = document.getElementById('close-unit-modal');
-    const tabBtns = document.querySelectorAll('.modal-tab-btn');
-    const tabAnalysis = document.getElementById('modal-tab-analysis');
-    const tabCalculator = document.getElementById('modal-tab-calculator');
-    const goCalcBtn = document.getElementById('btn-go-calculator');
-
-    const calcPackage = document.getElementById('calc-package');
-    const calcDuration = document.getElementById('calc-duration');
-    const calcDurationBadge = document.getElementById('calc-duration-badge');
-    const calcStartDate = document.getElementById('calc-start-date');
-    const calcLocation = document.getElementById('calc-location');
-    const calcBabySeat = document.getElementById('calc-addon-babyseat');
-    const calcOutZone = document.getElementById('calc-addon-outzone');
-    const waBtn = document.getElementById('btn-booking-whatsapp');
-
-    function switchModalTab(tabName) {
-        const isCalc = tabName === 'calculator';
-        tabAnalysis?.classList.toggle('hidden', isCalc);
-        tabCalculator?.classList.toggle('hidden', !isCalc);
-
-        tabBtns.forEach((btn) => {
-            const active = btn.dataset.modalTab === tabName;
-            btn.classList.toggle('border-blue-600', active);
-            btn.classList.toggle('text-blue-600', active);
-            btn.classList.toggle('font-bold', active);
-            btn.classList.toggle('border-transparent', !active);
-            btn.classList.toggle('text-slate-500', !active);
-            btn.classList.toggle('font-semibold', !active);
-        });
-
-        if (isCalc) updateCalculator();
-    }
-
-    function updateCalculator() {
-        if (!activeUnit) return;
-
-        const pkgKey = calcPackage?.value || activePackage || 'self_drive';
-        const meta = packageMeta[pkgKey] || packageMeta.self_drive;
-        const days = Math.max(1, Math.min(14, parseInt(calcDuration?.value || '1', 10) || 1));
-
-        if (calcDurationBadge) {
-            calcDurationBadge.textContent = `${days} Hari`;
-        }
-
-        const unitRate = Number(activeUnit[meta.priceKey] || activeUnit.price_self_drive || 350000);
-        const baseSubtotal = unitRate * days;
-
-        const selectedLocOption = calcLocation?.options[calcLocation.selectedIndex];
-        const locationLabel = selectedLocOption?.value || 'Stasiun Kota Baru Malang';
-        const locationFee = Number(selectedLocOption?.dataset?.fee || 0);
-
-        let addonsTotal = 0;
-        const selectedAddons = [];
-        if (calcBabySeat?.checked) {
-            addonsTotal += 35000 * days;
-            selectedAddons.push(`Child / Baby Seat (${days} hari)`);
-        }
-        if (calcOutZone?.checked) {
-            addonsTotal += 100000;
-            selectedAddons.push('Antar-Jemput Luar Zona (Surabaya / Juanda)');
-        }
-
-        const grandTotal = baseSubtotal + locationFee + addonsTotal;
-
-        const baseLabelEl = document.getElementById('calc-summary-base-label');
-        const baseEl = document.getElementById('calc-summary-base');
-        const locEl = document.getElementById('calc-summary-location');
-        const addonEl = document.getElementById('calc-summary-addons');
-        const totalEl = document.getElementById('calc-summary-total');
-
-        if (baseLabelEl) baseLabelEl.textContent = `Sewa armada (${days} hari)`;
-        if (baseEl) baseEl.textContent = formatRupiah(baseSubtotal);
-        if (locEl) locEl.textContent = formatRupiah(locationFee);
-        if (addonEl) addonEl.textContent = formatRupiah(addonsTotal);
-        if (totalEl) totalEl.textContent = formatRupiah(grandTotal);
-
-        const dateVal = calcStartDate?.value || '-';
-        const addonsText = selectedAddons.length > 0 ? selectedAddons.join(', ') : 'Tidak ada';
-
-        const waLines = [
-            'Halo Admin Rental Mobil Malang, saya ingin konfirmasi ketersediaan & booking unit:',
-            '',
-            `• Model Mobil: ${activeUnit.name}`,
-            `• Paket Layanan: ${meta.waLabel}`,
-            `• Durasi Sewa: ${days} Hari`,
-            `• Tanggal Mulai: ${dateVal}`,
-            `• Lokasi Serah Terima: ${locationLabel}`,
-            `• Layanan Tambahan: ${addonsText}`,
-            `• Total Estimasi: ${formatRupiah(grandTotal)}`,
-            '',
-            'Mohon informasi ketersediaan unit tersebut. Terima kasih.',
-        ];
-
-        if (waBtn) {
-            waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`;
-        }
-    }
-
-    function openUnitModal(unit, initialTab = 'analysis') {
-        if (!unit || !modal) return;
-        activeUnit = unit;
-
-        document.getElementById('modal-unit-meta').textContent = `${(unit.segment || '').toUpperCase()} • Pabrikan: ${unit.brand || '-'} • Tahun: ${unit.founded_year || '-'}`;
-        document.getElementById('modal-unit-title').textContent = unit.name || '';
-        document.getElementById('modal-unit-rating').innerHTML = `&#9733; ${unit.rating_display || '4.8'} (${unit.rent_count_label || '120+ Sewa'})`;
-
-        const imgEl = document.getElementById('modal-unit-image');
-        if (imgEl) {
-            imgEl.src = unit.image_url || '/images/fallback-car.svg';
-            imgEl.alt = unit.name || 'Unit Mobil';
-        }
-
-        document.getElementById('modal-unit-spec-tag').textContent = `${(unit.segment || '').toUpperCase()} • ${(unit.transmission || '').toUpperCase()} • ${(unit.capacity || '').toUpperCase()}`;
-        document.getElementById('modal-unit-summary').textContent = unit.summary || '';
-        document.getElementById('modal-unit-fuel').textContent = unit.fuel_short || unit.fuel_badge || '15,8 km/L';
-        document.getElementById('modal-unit-capacity').textContent = unit.capacity || '7 Penumpang';
-        document.getElementById('modal-unit-route').textContent = unit.best_route || 'Malang & Batu';
-        document.getElementById('modal-unit-suspension').textContent = unit.suspension_note || '';
-        document.getElementById('modal-unit-start-price').textContent = formatRupiah(unit.price_self_drive);
-
-        const fullLink = document.getElementById('modal-full-study-link');
-        if (fullLink) fullLink.href = unit.detail_url || '#';
-
-        const prosList = document.getElementById('modal-unit-pros');
-        if (prosList) {
-            prosList.innerHTML = (unit.pros || []).map((p) => (
-                `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${p}</span></li>`
-            )).join('');
-        }
-
-        const consList = document.getElementById('modal-unit-cons');
-        if (consList) {
-            consList.innerHTML = (unit.cons || []).map((c) => (
-                `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${c}</span></li>`
-            )).join('');
-        }
-
-        if (calcPackage) calcPackage.value = activePackage;
-        if (calcDuration) calcDuration.value = activePackage === 'weekly' ? '7' : '1';
-        if (calcBabySeat) calcBabySeat.checked = false;
-        if (calcOutZone) calcOutZone.checked = false;
-
-        switchModalTab(initialTab);
-        updateCalculator();
-
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.classList.add('overflow-hidden');
-    }
-
-    function closeUnitModal() {
-        if (!modal) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
-    }
-
-    cards.forEach((card) => {
-        const unit = getUnitFromCard(card);
-        if (!unit) return;
-
-        card.querySelectorAll('.btn-open-study').forEach((btn) => {
-            btn.addEventListener('click', () => openUnitModal(unit, 'analysis'));
-        });
-
-        card.querySelectorAll('.btn-open-booking').forEach((btn) => {
-            btn.addEventListener('click', () => openUnitModal(unit, 'calculator'));
-        });
-    });
-
-    tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => switchModalTab(btn.dataset.modalTab));
-    });
-
-    goCalcBtn?.addEventListener('click', () => switchModalTab('calculator'));
-    closeModalBtn?.addEventListener('click', closeUnitModal);
-    modal?.addEventListener('click', (e) => {
-        if (e.target === modal) closeUnitModal();
-    });
-
-    document.querySelectorAll('.calc-day-preset').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            if (calcDuration) calcDuration.value = btn.dataset.presetDays;
-            if (btn.dataset.presetDays === '7' && calcPackage) {
-                calcPackage.value = 'weekly';
-            }
-            updateCalculator();
-        });
-    });
-
-    [calcPackage, calcDuration, calcStartDate, calcLocation, calcBabySeat, calcOutZone].forEach((el) => {
-        el?.addEventListener('input', updateCalculator);
-        el?.addEventListener('change', updateCalculator);
-    });
-
-    // 4. Fitur Bandingkan Unit (Checkbox di Kanan Atas Kartu)
+    // 3. Fitur Bandingkan Unit (Checkbox di Kanan Atas Kartu)
     const compareBar = document.getElementById('compare-floating-bar');
     const compareCountBadge = document.getElementById('compare-count-badge');
     const compareNamesText = document.getElementById('compare-names-text');
@@ -1488,7 +1288,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeUnitModal();
             closeCompareModal();
         }
     });
@@ -1563,19 +1362,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.getElementById('trip-btn-rent')?.addEventListener('click', () => {
-            const unit = findUnitPayloadById(currentTrip?.unit_id);
-            if (unit) {
-                openUnitModal(unit, 'calculator');
+            if (currentTrip?.detail_url) {
+                window.location.href = `${currentTrip.detail_url}#sewa-booking`;
             } else {
                 window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank', 'noopener');
             }
         });
 
         document.getElementById('trip-btn-study')?.addEventListener('click', () => {
-            const unit = findUnitPayloadById(currentTrip?.unit_id);
-            if (unit) {
-                openUnitModal(unit, 'analysis');
-            } else if (currentTrip?.detail_url) {
+            if (currentTrip?.detail_url) {
                 window.location.href = currentTrip.detail_url;
             }
         });

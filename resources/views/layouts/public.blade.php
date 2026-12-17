@@ -38,7 +38,7 @@
                     </a>
                     <a href="{{ route('case-studies.index') }}" data-motion="nav-link"
                        class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
-                        Studi Kasus Mobil
+                        Unit Mobil
                     </a>
                     <a href="{{ route('news.index') }}" data-motion="nav-link"
                        class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
@@ -63,8 +63,8 @@
                         <input type="search"
                                name="q"
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                               placeholder="Cari Studi Kasus"
-                               aria-label="Cari Studi Kasus"
+                               placeholder="Cari Unit Mobil"
+                               aria-label="Cari Unit Mobil"
                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/75 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
                     </form>
 
@@ -87,12 +87,12 @@
                 <input type="search"
                        name="q"
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                       placeholder="Cari Studi Kasus"
-                       aria-label="Cari Studi Kasus"
+                       placeholder="Cari Unit Mobil"
+                       aria-label="Cari Unit Mobil"
                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
             </form>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
-            <a href="{{ route('case-studies.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('case-studies.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Studi Kasus Mobil</a>
+            <a href="{{ route('case-studies.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('case-studies.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Unit Mobil</a>
             <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Berita</a>
             <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Artikel</a>
             <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Hubungi Kami</a>
@@ -149,7 +149,7 @@
                     <h4 class="text-white font-bold text-xs tracking-wide mb-4">Tautan Cepat</h4>
                     <ul class="space-y-2.5 text-xs text-slate-400">
                         <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
-                        <li><a href="{{ route('case-studies.index') }}" class="hover:text-white transition">Studi Kasus Mobil</a></li>
+                        <li><a href="{{ route('case-studies.index') }}" class="hover:text-white transition">Unit Mobil</a></li>
                         <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita</a></li>
                         <li><a href="{{ route('articles.index') }}" class="hover:text-white transition">Artikel</a></li>
                         <li><a href="{{ route('home') }}#hubungi-kami" class="hover:text-white transition">Hubungi Kami</a></li>

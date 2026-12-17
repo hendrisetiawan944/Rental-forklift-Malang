@@ -8,7 +8,7 @@
         <nav class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
             <a href="{{ route('home') }}" class="hover:text-blue-600 transition">Beranda</a>
             <span>/</span>
-            <a href="{{ route('case-studies.index') }}" class="hover:text-blue-600 transition">Studi Kasus Mobil</a>
+            <a href="{{ route('case-studies.index') }}" class="hover:text-blue-600 transition">Unit Mobil</a>
             <span>/</span>
             <span class="text-slate-900 font-semibold">Detail {{ $caseStudy->name }}</span>
         </nav>
@@ -78,49 +78,139 @@
                 </div>
             </div>
 
-            <!-- Kotak Spesifikasi Ringkas Model -->
-            <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-                    <h2 class="text-base font-bold">Spesifikasi Ringkas Model</h2>
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-600 text-white">{{ $caseStudy->brand }}</span>
+            @php
+                $rp = $caseStudy->rental_profile;
+                $bookingConfig = [
+                    'name' => $caseStudy->name,
+                    'price_self_drive' => (int) $rp['price_self_drive'],
+                    'price_driver_bbm' => (int) $rp['price_driver_bbm'],
+                    'price_weekly_day' => (int) $rp['price_weekly_day'],
+                ];
+            @endphp
+            <!-- Panel Kanan: Sewa & Booking (Kalkulator Sewa Terhubung Harga Database) -->
+            <aside id="sewa-booking"
+                   data-booking='@json($bookingConfig)'
+                   class="lg:col-span-5 scroll-mt-24 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="px-5 sm:px-6 py-4 bg-blue-600 text-white flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-extrabold tracking-tight">Sewa &amp; Booking</h2>
+                        <p class="text-[11px] text-blue-100 mt-0.5">Kalkulator Sewa &amp; Estimasi Instan</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-200/40 text-emerald-50 text-[11px] font-bold shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                        Tersedia Hari Ini
+                    </span>
                 </div>
-                <dl class="divide-y divide-slate-100 text-sm">
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Merk / Brand</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->brand }}</dd>
+
+                <div class="p-5 sm:p-6 space-y-4">
+                    <!-- Pilihan Paket Layanan Sewa -->
+                    <div>
+                        <label for="detail-calc-package" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Pilih Paket Layanan Sewa
+                        </label>
+                        <select id="detail-calc-package"
+                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                            <option value="self_drive">Lepas Kunci Harian (24 Jam) &mdash; Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}/hari</option>
+                            <option value="driver_bbm">Dengan Driver + BBM (12 Jam) &mdash; Rp {{ number_format($rp['price_driver_bbm'], 0, ',', '.') }}/hari</option>
+                            <option value="weekly">Paket Mingguan / Dinas (7 Hari) &mdash; Rp {{ number_format($rp['price_weekly_day'], 0, ',', '.') }}/hari</option>
+                        </select>
                     </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Tipe / Segmen</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->segment }}</dd>
+
+                    <!-- Durasi Sewa -->
+                    <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="detail-calc-duration" class="text-xs font-bold text-slate-700">Durasi Sewa</label>
+                            <span id="detail-calc-duration-badge" class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">1 Hari</span>
+                        </div>
+                        <input type="range" id="detail-calc-duration" min="1" max="14" value="1"
+                               class="w-full accent-blue-600 cursor-pointer">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 mt-1.5">
+                            <button type="button" data-detail-preset="1" class="detail-day-preset hover:text-blue-600 cursor-pointer">1 Hari</button>
+                            <button type="button" data-detail-preset="3" class="detail-day-preset hover:text-blue-600 cursor-pointer">3 Hari</button>
+                            <button type="button" data-detail-preset="7" class="detail-day-preset hover:text-blue-600 cursor-pointer">7 Hari (Mingguan)</button>
+                            <button type="button" data-detail-preset="14" class="detail-day-preset hover:text-blue-600 cursor-pointer">14 Hari</button>
+                        </div>
                     </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Transmisi</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->transmission }}</dd>
+
+                    <!-- Tanggal Mulai & Lokasi Serah Terima -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="detail-calc-date" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Mulai Sewa</label>
+                            <input type="date" id="detail-calc-date"
+                                   value="{{ now()->addDay()->format('Y-m-d') }}"
+                                   min="{{ now()->format('Y-m-d') }}"
+                                   class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="detail-calc-location" class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi Serah Terima</label>
+                            <select id="detail-calc-location"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                <option value="Stasiun Kota Baru Malang" data-fee="0">Stasiun Kota Baru (Gratis)</option>
+                                <option value="Hotel / Dalam Kota Malang" data-fee="0">Hotel / Dalam Kota (Gratis)</option>
+                                <option value="Bandara Abdulrachman Saleh" data-fee="50000">Bandara Abd. Saleh (+Rp 50rb)</option>
+                                <option value="Area Wisata Kota Batu" data-fee="50000">Area Kota Batu (+Rp 50rb)</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Kapasitas</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->capacity }}</dd>
+
+                    <!-- Layanan Tambahan Opsional -->
+                    <div>
+                        <span class="block text-xs font-bold text-slate-700 mb-2">Layanan Tambahan (Opsional)</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-start gap-2 rounded-xl border border-slate-200 bg-white hover:border-blue-300 p-2.5 cursor-pointer transition">
+                                <input type="checkbox" id="detail-addon-babyseat" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-slate-800">Child / Baby Seat</span>
+                                    <span class="block text-[10.5px] text-slate-500 mt-0.5">+Rp 35.000 / hari</span>
+                                </span>
+                            </label>
+                            <label class="flex items-start gap-2 rounded-xl border border-slate-200 bg-white hover:border-blue-300 p-2.5 cursor-pointer transition">
+                                <input type="checkbox" id="detail-addon-outzone" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-slate-800">Antar Luar Zona</span>
+                                    <span class="block text-[10.5px] text-slate-500 mt-0.5">+Rp 100.000 (Sby / Juanda)</span>
+                                </span>
+                            </label>
+                        </div>
                     </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Mesin</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->engine }}</dd>
+
+                    <!-- Ringkasan Estimasi Sewa -->
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/85 p-4 space-y-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-800">Ringkasan Estimasi Sewa</h3>
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between gap-2 text-slate-600">
+                                <span id="detail-summary-base-label">Sewa armada (1 hari)</span>
+                                <span id="detail-summary-base" class="font-bold text-slate-900">Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 text-slate-600">
+                                <span>Biaya antar titik lokasi</span>
+                                <span id="detail-summary-location" class="font-bold text-slate-900">Rp 0</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 text-slate-600">
+                                <span>Layanan tambahan</span>
+                                <span id="detail-summary-addons" class="font-bold text-slate-900">Rp 0</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700">Total Estimasi</span>
+                            <span id="detail-summary-total" class="text-xl font-extrabold text-blue-600">Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}</span>
+                        </div>
                     </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Bahan Bakar</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->fuel_type }}</dd>
-                    </div>
-                    <div class="px-6 py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-500 font-medium">Penggerak</dt>
-                        <dd class="text-slate-900 font-semibold text-right">{{ $caseStudy->drivetrain }}</dd>
-                    </div>
-                    <div class="px-6 py-4 flex items-center justify-between gap-4 bg-blue-50/50">
-                        <dt class="text-slate-700 font-bold">Rating Studi Kasus</dt>
-                        <dd class="flex items-center gap-1.5 font-extrabold text-blue-700 text-base">
-                            <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            {{ number_format($caseStudy->rating, 1) }} / 5.0
-                        </dd>
-                    </div>
-                </dl>
+
+                    <!-- Tombol Booking via WhatsApp -->
+                    <a id="detail-btn-whatsapp"
+                       href="https://wa.me/6283866123474"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.84 9.84 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Booking via WhatsApp</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <p class="text-[11px] text-slate-500 text-center leading-relaxed">
+                        Format pesanan otomatis terkirim ke Admin WhatsApp <strong>0838-6612-3474</strong> untuk konfirmasi ketersediaan unit.
+                    </p>
+                </div>
             </aside>
         </div>
 
@@ -299,7 +389,7 @@
                 </a>
                 <a href="{{ route('case-studies.index') }}"
                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
-                    Kembali ke Daftar Studi Kasus
+                    Kembali ke Daftar Unit Mobil
                 </a>
             </div>
         </div>
@@ -327,3 +417,112 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.getElementById('sewa-booking');
+    if (!panel) return;
+
+    let unit = {};
+    try {
+        unit = JSON.parse(panel.dataset.booking || '{}');
+    } catch (_) {
+        unit = {};
+    }
+
+    const WHATSAPP_NUMBER = '6283866123474';
+    const pkgSelect = document.getElementById('detail-calc-package');
+    const durationInput = document.getElementById('detail-calc-duration');
+    const durationBadge = document.getElementById('detail-calc-duration-badge');
+    const dateInput = document.getElementById('detail-calc-date');
+    const locSelect = document.getElementById('detail-calc-location');
+    const babySeatCb = document.getElementById('detail-addon-babyseat');
+    const outZoneCb = document.getElementById('detail-addon-outzone');
+    const waBtn = document.getElementById('detail-btn-whatsapp');
+
+    const pkgLabels = {
+        self_drive: { key: 'price_self_drive', label: 'Lepas Kunci Harian (24 Jam)' },
+        driver_bbm: { key: 'price_driver_bbm', label: 'Dengan Driver + BBM (12 Jam / Hari)' },
+        weekly: { key: 'price_weekly_day', label: 'Paket Mingguan / Dinas (7 Hari)' },
+    };
+
+    function formatRupiah(num) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
+    }
+
+    function recalculate() {
+        const pkgKey = pkgSelect?.value || 'self_drive';
+        const pkg = pkgLabels[pkgKey] || pkgLabels.self_drive;
+        const days = Math.max(1, Math.min(14, parseInt(durationInput?.value || '1', 10) || 1));
+
+        if (durationBadge) durationBadge.textContent = `${days} Hari`;
+
+        const rate = Number(unit[pkg.key] || unit.price_self_drive || 350000);
+        const baseTotal = rate * days;
+
+        const selectedLoc = locSelect?.options[locSelect.selectedIndex];
+        const locLabel = selectedLoc?.value || 'Stasiun Kota Baru Malang';
+        const locFee = Number(selectedLoc?.dataset?.fee || 0);
+
+        let addonsTotal = 0;
+        const addons = [];
+        if (babySeatCb?.checked) {
+            addonsTotal += 35000 * days;
+            addons.push(`Child / Baby Seat (${days} hari)`);
+        }
+        if (outZoneCb?.checked) {
+            addonsTotal += 100000;
+            addons.push('Antar-Jemput Luar Zona (Surabaya / Juanda)');
+        }
+
+        const grandTotal = baseTotal + locFee + addonsTotal;
+
+        const setTxt = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setTxt('detail-summary-base-label', `Sewa armada (${days} hari)`);
+        setTxt('detail-summary-base', formatRupiah(baseTotal));
+        setTxt('detail-summary-location', formatRupiah(locFee));
+        setTxt('detail-summary-addons', formatRupiah(addonsTotal));
+        setTxt('detail-summary-total', formatRupiah(grandTotal));
+
+        const lines = [
+            'Halo Admin Rental Mobil Malang, saya ingin konfirmasi ketersediaan & booking unit:',
+            '',
+            `• Model Mobil: ${unit.name || '-'}`,
+            `• Paket Layanan: ${pkg.label}`,
+            `• Durasi Sewa: ${days} Hari`,
+            `• Tanggal Mulai: ${dateInput?.value || '-'}`,
+            `• Lokasi Serah Terima: ${locLabel}`,
+            `• Layanan Tambahan: ${addons.length ? addons.join(', ') : 'Tidak ada'}`,
+            `• Total Estimasi: ${formatRupiah(grandTotal)}`,
+            '',
+            'Mohon informasi ketersediaan unit tersebut. Terima kasih.',
+        ];
+
+        if (waBtn) {
+            waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+    }
+
+    document.querySelectorAll('.detail-day-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const preset = btn.dataset.detailPreset;
+            if (durationInput) durationInput.value = preset;
+            if (preset === '7' && pkgSelect) pkgSelect.value = 'weekly';
+            recalculate();
+        });
+    });
+
+    [pkgSelect, durationInput, dateInput, locSelect, babySeatCb, outZoneCb].forEach((el) => {
+        el?.addEventListener('input', recalculate);
+        el?.addEventListener('change', recalculate);
+    });
+
+    recalculate();
+});
+</script>
+@endpush
