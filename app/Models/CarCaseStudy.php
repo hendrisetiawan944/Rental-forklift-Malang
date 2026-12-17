@@ -25,6 +25,9 @@ class CarCaseStudy extends Model
         'fuel_type',
         'drivetrain',
         'rating',
+        'price_self_drive',
+        'price_driver_bbm',
+        'price_weekly_day',
         'read_time',
         'summary',
         'founder',
@@ -53,6 +56,9 @@ class CarCaseStudy extends Model
             'cons' => 'array',
             'is_featured' => 'boolean',
             'rating' => 'float',
+            'price_self_drive' => 'integer',
+            'price_driver_bbm' => 'integer',
+            'price_weekly_day' => 'integer',
             'published_at' => 'datetime',
         ];
     }
@@ -162,8 +168,20 @@ class CarCaseStudy extends Model
         }
 
         $driverAddon = $baseSelfDrive >= 650000 ? 350000 : 275000;
-        $driverBbmPrice = $baseSelfDrive + $driverAddon;
-        $weeklyPerDay = (int) (round(($baseSelfDrive * 0.85) / 5000) * 5000);
+
+        // Gunakan harga dari database jika sudah diisi oleh Admin
+        if ((int) ($this->price_self_drive ?? 0) > 0) {
+            $baseSelfDrive = (int) $this->price_self_drive;
+            $driverAddon = $baseSelfDrive >= 650000 ? 350000 : 275000;
+        }
+
+        $driverBbmPrice = (int) ($this->price_driver_bbm ?? 0) > 0
+            ? (int) $this->price_driver_bbm
+            : ($baseSelfDrive + $driverAddon);
+
+        $weeklyPerDay = (int) ($this->price_weekly_day ?? 0) > 0
+            ? (int) $this->price_weekly_day
+            : (int) (round(($baseSelfDrive * 0.85) / 5000) * 5000);
 
         // Skor performa rute Malang & Tanjakan Batu/Bromo
         [$cityScore, $hillScore, $bestRoute] = match ($segment) {

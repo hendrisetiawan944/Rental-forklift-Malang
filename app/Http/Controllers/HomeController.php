@@ -29,6 +29,7 @@ class HomeController extends Controller
         $payload = PublicCache::remember('home_page', [], 90, function () {
             $caseStudies = CarCaseStudy::select([
                 'id', 'name', 'slug', 'brand', 'segment', 'transmission', 'capacity', 'rating',
+                'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
                 'founder', 'founded_year', 'summary', 'tech_fuel', 'tech_chassis', 'pros', 'cons',
                 'featured_image', 'is_featured', 'views_count',
             ])
@@ -81,7 +82,8 @@ class HomeController extends Controller
             function () use ($segment, $search) {
                 $query = CarCaseStudy::select([
                     'id', 'name', 'slug', 'segment', 'transmission',
-                    'capacity', 'rating', 'founder', 'founded_year', 'summary', 'featured_image',
+                    'capacity', 'rating', 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
+                    'founder', 'founded_year', 'summary', 'featured_image',
                     'views_count',
                 ])->published();
 

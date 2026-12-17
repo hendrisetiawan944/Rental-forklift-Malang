@@ -36,6 +36,12 @@ class RentalMobilMalangTest extends TestCase
             ->assertSee('Honda Brio')
             ->assertSee('Mitsubishi Pajero Sport')
             ->assertSee('Standar Baru Sewa Mobil Berbasis Data')
+            ->assertSee('Cara Pesan dalam')
+            ->assertSee('3 Langkah Simpel')
+            ->assertSee('INTERACTIVE TRIP PLANNER')
+            ->assertSee('Kota Batu & Wisata Selecta')
+            ->assertSee('FAQ Seputar')
+            ->assertSee('Sewa Mobil Malang')
             ->assertSee('Berita Otomotif')
             ->assertSee('Panduan Perjalanan')
             ->assertSee('Hubungi Kami');
@@ -458,5 +464,56 @@ class RentalMobilMalangTest extends TestCase
         $posts[1]->refresh();
         $this->assertNotSame($posts[0]->slug, $posts[1]->slug);
         $this->assertNotEmpty($posts[1]->slug);
+    }
+
+    public function test_admin_can_save_custom_rental_prices_for_case_study(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+
+        $this->actingAs($admin)->post('/backoffice/studi-kasus', [
+            'name' => 'Toyota Avanza Custom Harga',
+            'brand' => 'Toyota',
+            'segment' => 'MPV / Keluarga',
+            'transmission' => 'CVT',
+            'capacity' => '7 Penumpang',
+            'engine' => '1.5L 2NR-VE',
+            'fuel_type' => 'Bensin',
+            'drivetrain' => 'FWD',
+            'rating' => 4.9,
+            'price_self_drive' => 425000,
+            'price_driver_bbm' => 725000,
+            'price_weekly_day' => 360000,
+            'read_time' => 6,
+            'summary' => 'Ringkasan uji simpan tarif sewa custom dari panel admin.',
+            'founder' => 'Kiichiro Toyoda',
+            'founded_year' => '1937',
+            'history_founding' => 'Sejarah pendirian Toyota.',
+            'history_evolution' => 'Evolusi Avanza generasi terbaru.',
+            'tech_transmission' => 'Dual Mode CVT halus.',
+            'tech_engine' => 'Mesin 1.5L DOHC Dual VVT-i.',
+            'tech_fuel' => '15,8 km/L kombinasi.',
+            'tech_chassis' => 'Suspensi nyaman untuk jalanan Malang.',
+            'pros' => ['Kabin lega'],
+            'cons' => ['Ground clearance standar'],
+            'conclusion' => 'Cocok untuk keluarga di Malang Raya.',
+            'author_name' => 'Admin Rental Mobil Malang',
+            'status' => 'published',
+            'is_featured' => 1,
+        ])->assertRedirect(route('admin.case-studies.index'));
+
+        $cs = CarCaseStudy::where('name', 'Toyota Avanza Custom Harga')->firstOrFail();
+        $this->assertSame(425000, $cs->price_self_drive);
+        $this->assertSame(725000, $cs->price_driver_bbm);
+        $this->assertSame(360000, $cs->price_weekly_day);
+
+        $profile = $cs->rental_profile;
+        $this->assertSame(425000, $profile['price_self_drive']);
+        $this->assertSame(725000, $profile['price_driver_bbm']);
+        $this->assertSame(360000, $profile['price_weekly_day']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Toyota Avanza Custom Harga')
+            ->assertSee('Rp 425.000');
     }
 }

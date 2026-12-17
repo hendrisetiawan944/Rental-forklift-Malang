@@ -30,8 +30,8 @@ class CaseStudyController extends Controller
 
         $query = CarCaseStudy::select([
             'id', 'category_id', 'name', 'slug', 'brand', 'segment', 'transmission',
-            'capacity', 'rating', 'founder', 'founded_year', 'featured_image',
-            'is_featured', 'status', 'views_count', 'updated_at',
+            'capacity', 'rating', 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
+            'founder', 'founded_year', 'featured_image', 'is_featured', 'status', 'views_count', 'updated_at',
         ])->with('category:id,name');
 
         if ($search !== '') {
@@ -158,6 +158,9 @@ class CaseStudyController extends Controller
             'fuel_type' => ['required', 'string', 'max:100'],
             'drivetrain' => ['required', 'string', 'max:100'],
             'rating' => ['required', 'numeric', 'min:1', 'max:5'],
+            'price_self_drive' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+            'price_driver_bbm' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+            'price_weekly_day' => ['nullable', 'integer', 'min:0', 'max:100000000'],
             'read_time' => ['required', 'integer', 'min:1', 'max:60'],
             'summary' => ['required', 'string', 'max:1000'],
             'founder' => ['required', 'string', 'max:120'],
@@ -229,6 +232,9 @@ class CaseStudyController extends Controller
             'fuel_type' => $validated['fuel_type'],
             'drivetrain' => $validated['drivetrain'],
             'rating' => $validated['rating'],
+            'price_self_drive' => filled($validated['price_self_drive'] ?? null) && (int) $validated['price_self_drive'] > 0 ? (int) $validated['price_self_drive'] : null,
+            'price_driver_bbm' => filled($validated['price_driver_bbm'] ?? null) && (int) $validated['price_driver_bbm'] > 0 ? (int) $validated['price_driver_bbm'] : null,
+            'price_weekly_day' => filled($validated['price_weekly_day'] ?? null) && (int) $validated['price_weekly_day'] > 0 ? (int) $validated['price_weekly_day'] : null,
             'read_time' => $validated['read_time'],
             'summary' => $validated['summary'],
             'founder' => $validated['founder'],

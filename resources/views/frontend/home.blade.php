@@ -415,6 +415,259 @@
         </div>
     </section>
 
+    <!-- 2.6 SECTION CARA PESAN DALAM 3 LANGKAH SIMPEL -->
+    <section id="cara-pesan" class="bg-slate-50/70 border-b border-slate-200/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-11" data-gsap="reveal-section">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                    PROSES MUDAH &amp; CEPAT
+                </span>
+                <h2 class="text-2xl sm:text-[1.9rem] font-extrabold text-slate-900 tracking-tight mt-2.5">
+                    Cara Pesan dalam <span class="text-blue-600">3 Langkah Simpel</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                    Tidak perlu proses rumit. Pilih unit berbasis data studi kasus dan unit langsung kami siapkan di lokasi Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-gsap-stagger>
+                <!-- Langkah 01 -->
+                <div class="relative bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:border-blue-200/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">01</span>
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">Pilih Unit &amp; Cek Studi Kasus</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Telusuri 6 armada unggulan, bandingkan konsumsi BBM, skor tanjakan, serta baca catatan uji rute Malang-Batu sesuai kebutuhan perjalanan.
+                    </p>
+                </div>
+
+                <!-- Langkah 02 -->
+                <div class="relative bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:border-blue-200/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">02</span>
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">Hitung Estimasi &amp; Atur Jadwal</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Gunakan kalkulator sewa interaktif untuk memilih paket (Lepas Kunci, Driver + BBM, atau Mingguan), durasi hari, dan titik serah terima.
+                    </p>
+                </div>
+
+                <!-- Langkah 03 -->
+                <div class="relative bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:border-blue-200/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">03</span>
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">Konfirmasi WhatsApp &amp; Unit Diantar</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Kirim format pesanan otomatis ke Admin WhatsApp (0838-6612-3474). Unit bersih dan terawat siap diantar ke Stasiun, Bandara, atau hotel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.7 SECTION REKOMENDASI RUTE & ESTIMASI WISATA MALANG (INTERACTIVE TRIP PLANNER) -->
+    @php
+        $firstCs = $caseStudies->first();
+        $mpvCs = $caseStudies->first(fn ($c) => str_contains(strtolower((string) $c->segment), 'mpv') || str_contains(strtolower((string) $c->name), 'avanza')) ?? $firstCs;
+        $suvCs = $caseStudies->first(fn ($c) => str_contains(strtolower((string) $c->segment), 'suv') || str_contains(strtolower((string) $c->name), 'pajero') || str_contains(strtolower((string) $c->name), 'fortuner')) ?? $firstCs;
+        $cityCs = $caseStudies->first(fn ($c) => str_contains(strtolower((string) $c->segment), 'city') || str_contains(strtolower((string) $c->name), 'brio') || str_contains(strtolower((string) $c->name), 'agya')) ?? $firstCs;
+
+        $tripRoutes = [
+            [
+                'key' => 'batu',
+                'tab' => 'Kota Batu / Selecta',
+                'terrain_badge' => 'MEDAN RINGAN • 88/100',
+                'route_badge' => 'RUTE KELUARGA POPULER',
+                'title' => 'Kota Batu & Wisata Selecta',
+                'description' => 'Kombinasi transmisi Dual Mode CVT yang halus dan kabin lega membuat perjalanan menuju Jatim Park, Museum Angkut, dan Selecta terasa sangat nyaman.',
+                'spots' => ['Jatim Park 2 & 3', 'Museum Angkut', 'Taman Selecta', 'Alun-Alun Batu'],
+                'distance' => '± 55 km PP',
+                'fuel' => '± 3,5 Liter',
+                'unit_id' => $mpvCs?->id,
+                'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
+                'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
+                'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
+            ],
+            [
+                'key' => 'bromo',
+                'tab' => 'Bromo via Tumpang',
+                'terrain_badge' => 'MEDAN TANJAKAN • 94/100',
+                'route_badge' => 'RUTE PEGUNUNGAN & TANJAKAN',
+                'title' => 'Wisata Gunung Bromo via Tumpang',
+                'description' => 'Jalur menanjak Gubugklakah hingga rest area Tumpang membutuhkan torsi bawah yang kuat, suspensi stabil, dan ground clearance tinggi agar tetap nyaman bermuatan penuh.',
+                'spots' => ['Rest Area Tumpang', 'Coban Pelangi', 'Jemplang Bromo', 'Bukit Teletubbies'],
+                'distance' => '± 115 km PP',
+                'fuel' => '± 9,5 Liter',
+                'unit_id' => $suvCs?->id,
+                'unit_name' => $suvCs?->name ?? 'Mitsubishi Pajero Sport',
+                'price_day' => $suvCs ? $suvCs->rental_profile['price_self_drive'] : 750000,
+                'detail_url' => $suvCs ? route('case-studies.show', $suvCs->slug) : route('case-studies.index'),
+            ],
+            [
+                'key' => 'pantai',
+                'tab' => 'Pantai Malang Selatan',
+                'terrain_badge' => 'MEDAN BERKELOK • 90/100',
+                'route_badge' => 'RUTE PESISIR & JALUR LINTAS SELATAN',
+                'title' => 'Pantai Malang Selatan (JLS)',
+                'description' => 'Perjalanan panjang menuju pesisir selatan melalui jalur berkelok dan naik-turun memerlukan AC kabin merata, kursi ergonomis, serta konsumsi bahan bakar yang efisien.',
+                'spots' => ['Pantai Balekambang', 'Pantai Tiga Warna', 'Pantai Teluk Asmara', 'Jalur Lintas Selatan'],
+                'distance' => '± 140 km PP',
+                'fuel' => '± 9,0 Liter',
+                'unit_id' => $mpvCs?->id,
+                'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
+                'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
+                'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
+            ],
+            [
+                'key' => 'kota',
+                'tab' => 'Malang Kota & Kampus',
+                'terrain_badge' => 'MEDAN PERKOTAAN • 95/100',
+                'route_badge' => 'RUTE DINAS & KULINER KOTA',
+                'title' => 'Malang Kota, Kuliner & Area Kampus',
+                'description' => 'Dimensi bodi kompak dengan radius putar ringkas memudahkan manuver di jalanan padat, area parkir kafe, hingga kunjungan bisnis sekitar Kota Malang.',
+                'spots' => ['Kayutangan Heritage', 'Stasiun Kota Baru', 'Area UB & Suhat', 'Ijen Boulevard'],
+                'distance' => '± 35 km PP',
+                'fuel' => '± 2,2 Liter',
+                'unit_id' => $cityCs?->id,
+                'unit_name' => $cityCs?->name ?? 'Honda Brio',
+                'price_day' => $cityCs ? $cityCs->rental_profile['price_self_drive'] : 275000,
+                'detail_url' => $cityCs ? route('case-studies.show', $cityCs->slug) : route('case-studies.index'),
+            ],
+        ];
+        $activeTrip = $tripRoutes[0];
+    @endphp
+    <section id="trip-planner" class="bg-white border-b border-slate-200/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-gsap="reveal-section">
+                <div class="max-w-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                        INTERACTIVE TRIP PLANNER
+                    </span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-2.5 leading-snug">
+                        Rekomendasi Rute &amp; <span class="text-blue-600">Estimasi Wisata Malang</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                        Pilih destinasi wisata populer Anda untuk melihat rekomendasi armada terbaik, estimasi jarak PP, konsumsi BBM, dan biaya sewa 1 hari.
+                    </p>
+                </div>
+
+                <!-- Tombol Pill Rute Interaktif -->
+                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs" id="trip-route-tabs">
+                    @foreach($tripRoutes as $idx => $routeItem)
+                        <button type="button"
+                                data-trip-key="{{ $routeItem['key'] }}"
+                                class="trip-route-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap {{ $idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-blue-600 hover:bg-white' }}">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>{{ $routeItem['tab'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Kartu Detail Rute -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+                 id="trip-planner-card"
+                 data-routes='@json($tripRoutes)'>
+                <!-- Kolom Kiri: Ilustrasi Mobil & Rekomendasi Armada -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-[#F0F7FF] via-[#F7FBFF] to-[#E6F1FF] p-6 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/70">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="trip-terrain-badge" class="px-2.5 py-1 rounded-lg bg-white/90 border border-blue-100 text-[10px] font-bold text-blue-700 uppercase tracking-wide shadow-2xs">
+                            {{ $activeTrip['terrain_badge'] }}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            Tersedia Hari Ini
+                        </span>
+                    </div>
+
+                    <!-- Ilustrasi Mobil Biru/Abu Bersih -->
+                    <div class="my-8 flex items-center justify-center">
+                        <svg class="w-56 sm:w-64 h-auto drop-shadow-sm" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <ellipse cx="160" cy="112" rx="112" ry="10" fill="#CBD5E1" fill-opacity="0.55"/>
+                            <path d="M46 86 C46 72 56 64 78 60 L114 34 C122 28 134 25 148 25 L228 25 C242 25 253 31 261 42 L276 62 C284 65 289 72 289 81 L289 92 C289 97 285 101 280 101 L54 101 C49 101 46 97 46 92 Z" fill="#475569"/>
+                            <path d="M52 84 C52 74 60 67 80 63 L116 37 C124 31 134 29 147 29 L226 29 C238 29 248 34 256 44 L270 63 L52 63 Z" fill="#64748B" fill-opacity="0.35"/>
+                            <path d="M120 39 L172 39 L172 60 L94 60 Z" fill="#E2E8F0"/>
+                            <path d="M182 39 L232 39 C239 39 245 43 249 49 L257 60 L182 60 Z" fill="#E2E8F0"/>
+                            <rect x="48" y="71" width="14" height="7" rx="3" fill="#93C5FD"/>
+                            <rect x="275" y="70" width="12" height="7" rx="3" fill="#FCA5A5"/>
+                            <circle cx="98" cy="100" r="19" fill="#0F172A"/>
+                            <circle cx="98" cy="100" r="10" fill="#CBD5E1"/>
+                            <circle cx="98" cy="100" r="4" fill="#475569"/>
+                            <circle cx="238" cy="100" r="19" fill="#0F172A"/>
+                            <circle cx="238" cy="100" r="10" fill="#CBD5E1"/>
+                            <circle cx="238" cy="100" r="4" fill="#475569"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">REKOMENDASI ARMADA TERBAIK</span>
+                        <p id="trip-unit-name" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+                            {{ $activeTrip['unit_name'] }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Detail Rute, Destinasi, 3 Kotak Estimasi & Tombol Aksi -->
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="trip-route-badge" class="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-1.5">
+                            {{ $activeTrip['route_badge'] }}
+                        </span>
+                        <h3 id="trip-route-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                            {{ $activeTrip['title'] }}
+                        </h3>
+                        <p id="trip-route-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                            {{ $activeTrip['description'] }}
+                        </p>
+
+                        <!-- Pill Destinasi -->
+                        <div id="trip-route-spots" class="flex flex-wrap items-center gap-2 mt-4">
+                            @foreach($activeTrip['spots'] as $spot)
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50/75 border border-blue-100 text-[11px] font-semibold text-blue-700">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                    {{ $spot }}
+                                </span>
+                            @endforeach
+                        </div>
+
+                        <!-- 3 Kotak Estimasi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+                            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI JARAK PP</span>
+                                <span id="trip-est-distance" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1">{{ $activeTrip['distance'] }}</span>
+                            </div>
+                            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI BBM</span>
+                                <span id="trip-est-fuel" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1">{{ $activeTrip['fuel'] }}</span>
+                            </div>
+                            <div class="rounded-xl bg-blue-50/60 border border-blue-100 p-3.5">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-600/80">ESTIMASI SEWA 1 HARI</span>
+                                <span id="trip-est-price" class="block text-sm sm:text-base font-extrabold text-blue-600 mt-1">Rp {{ number_format($activeTrip['price_day'], 0, ',', '.') }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+                        <button type="button" id="trip-btn-rent"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Sewa Sekarang</span>
+                        </button>
+                        <button type="button" id="trip-btn-study"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 hover:text-blue-600 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            <span>Lihat Studi Kasus</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 3. SECTION BERITA OTOMOTIF & WISATA MALANG (LAYOUT ASIMETRIS 2 KOLOM) -->
     <section class="bg-slate-50/90 border-b border-slate-200/80 py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -675,6 +928,67 @@
                         <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Artikel panduan berkendara dan tips perawatan mobil akan tampil di sini setelah diterbitkan.</p>
                     </div>
                 @endforelse
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5 SECTION FAQ SEPUTAR SEWA MOBIL MALANG -->
+    @php
+        $faqItems = [
+            [
+                'q' => 'Apa saja syarat sewa mobil lepas kunci di Rental Mobil Malang?',
+                'a' => 'Penyewa wajib memiliki e-KTP dan SIM A aktif yang masih berlaku. Untuk kemudahan verifikasi, kirimkan foto dokumen minimal 12 jam sebelum jadwal serah terima unit.',
+            ],
+            [
+                'q' => 'Bagaimana ketentuan overtime jika pengembalian melebihi durasi sewa?',
+                'a' => 'Biaya overtime dikenakan sebesar 10% dari tarif sewa harian per jam keterlambatan. Apabila keterlambatan melebihi 5 jam, maka akan dihitung sebagai perpanjangan 1 hari penuh.',
+            ],
+            [
+                'q' => 'Bagaimana kebijakan BBM untuk paket Lepas Kunci vs Dengan Driver?',
+                'a' => 'Untuk paket Lepas Kunci, unit diserahkan dan dikembalikan dengan posisi indikator BBM yang sama (system bar-to-bar). Untuk paket Dengan Driver + BBM, bahan bakar rute wisata Malang Raya & Batu sudah termasuk.',
+            ],
+            [
+                'q' => 'Apakah melayani antar-jemput Bandara Abdulrachman Saleh, Stasiun Malang Kota Baru, atau Juanda?',
+                'a' => 'Ya. Pengantaran ke Stasiun Malang Kota Baru dan hotel area dalam kota Malang GRATIS. Untuk Bandara Abdulrachman Saleh dikenakan biaya antar Rp 50.000, dan untuk Bandara Juanda Surabaya Rp 100.000.',
+            ],
+            [
+                'q' => 'Bagaimana aturan pembatalan atau perubahan jadwal (reschedule)?',
+                'a' => 'Perubahan jadwal (reschedule) dapat dilakukan gratis maksimal H-1 sebelum waktu serah terima selama unit pengganti tersedia. Silakan hubungi Admin melalui WhatsApp di 0838-6612-3474.',
+            ],
+        ];
+    @endphp
+    <section id="faq-sewa-mobil" class="bg-slate-50/80 border-b border-slate-200/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10" data-gsap="reveal-section">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                    PERTANYAAN UMUM
+                </span>
+                <h2 class="text-2xl sm:text-[1.95rem] font-extrabold text-slate-900 tracking-tight mt-2.5">
+                    FAQ Seputar <span class="text-blue-600">Sewa Mobil Malang</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                    Jawaban ringkas untuk pertanyaan yang paling sering diajukan sebelum melakukan reservasi.
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3.5" id="faq-accordion">
+                @foreach($faqItems as $faq)
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/85 shadow-2xs overflow-hidden transition hover:border-blue-200/80">
+                        <button type="button"
+                                aria-expanded="true"
+                                class="faq-toggle w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                            <span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                                {{ $faq['q'] }}
+                            </span>
+                            <svg class="faq-chevron w-4 h-4 text-blue-600 shrink-0 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-5 pt-3 border-t border-slate-100 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                            {{ $faq['a'] }}
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -1181,6 +1495,103 @@ document.addEventListener('DOMContentLoaded', () => {
             closeUnitModal();
             closeCompareModal();
         }
+    });
+
+    // 5. Interactive Trip Planner (Rekomendasi Rute & Estimasi Wisata Malang)
+    const tripCard = document.getElementById('trip-planner-card');
+    const tripButtons = document.querySelectorAll('.trip-route-btn');
+    if (tripCard && tripButtons.length > 0) {
+        let tripRoutes = [];
+        try {
+            tripRoutes = JSON.parse(tripCard.dataset.routes || '[]');
+        } catch (_) {
+            tripRoutes = [];
+        }
+
+        let currentTrip = tripRoutes[0] || null;
+
+        function findUnitPayloadById(unitId) {
+            if (!unitId) return cards[0] ? getUnitFromCard(cards[0]) : null;
+            const matchCard = cards.find((c) => {
+                const u = getUnitFromCard(c);
+                return u && String(u.id) === String(unitId);
+            });
+            return matchCard ? getUnitFromCard(matchCard) : (cards[0] ? getUnitFromCard(cards[0]) : null);
+        }
+
+        function renderTripRoute(routeKey) {
+            const route = tripRoutes.find((r) => r.key === routeKey);
+            if (!route) return;
+            currentTrip = route;
+
+            tripButtons.forEach((btn) => {
+                const active = btn.dataset.tripKey === routeKey;
+                btn.classList.toggle('bg-blue-600', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('shadow-xs', active);
+                btn.classList.toggle('text-slate-600', !active);
+                btn.classList.toggle('hover:text-blue-600', !active);
+                btn.classList.toggle('hover:bg-white', !active);
+            });
+
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setTxt('trip-terrain-badge', route.terrain_badge);
+            setTxt('trip-unit-name', route.unit_name);
+            setTxt('trip-route-badge', route.route_badge);
+            setTxt('trip-route-title', route.title);
+            setTxt('trip-route-desc', route.description);
+            setTxt('trip-est-distance', route.distance);
+            setTxt('trip-est-fuel', route.fuel);
+            setTxt('trip-est-price', formatRupiah(route.price_day));
+
+            const spotsEl = document.getElementById('trip-route-spots');
+            if (spotsEl && Array.isArray(route.spots)) {
+                spotsEl.innerHTML = route.spots
+                    .map((spot) => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50/75 border border-blue-100 text-[11px] font-semibold text-blue-700"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>${spot}</span>`)
+                    .join('');
+            }
+        }
+
+        tripButtons.forEach((btn) => {
+            btn.addEventListener('click', () => renderTripRoute(btn.dataset.tripKey));
+        });
+
+        document.getElementById('trip-btn-rent')?.addEventListener('click', () => {
+            const unit = findUnitPayloadById(currentTrip?.unit_id);
+            if (unit) {
+                openUnitModal(unit, 'calculator');
+            } else {
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank', 'noopener');
+            }
+        });
+
+        document.getElementById('trip-btn-study')?.addEventListener('click', () => {
+            const unit = findUnitPayloadById(currentTrip?.unit_id);
+            if (unit) {
+                openUnitModal(unit, 'analysis');
+            } else if (currentTrip?.detail_url) {
+                window.location.href = currentTrip.detail_url;
+            }
+        });
+    }
+
+    // 6. FAQ Accordion Toggle
+    document.querySelectorAll('#faq-accordion .faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const answer = item?.querySelector('.faq-answer');
+            const chevron = btn.querySelector('.faq-chevron');
+            if (!answer) return;
+
+            const isOpen = !answer.classList.contains('hidden');
+            answer.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            chevron?.classList.toggle('rotate-180', !isOpen);
+        });
     });
 });
 </script>

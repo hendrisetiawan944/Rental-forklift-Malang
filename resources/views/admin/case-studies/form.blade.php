@@ -194,6 +194,50 @@
                             </div>
                         </div>
 
+                        <div class="md:col-span-2 rounded-xl bg-blue-50/50 border border-blue-100 p-4 mt-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Tarif Sewa &amp; Paket Layanan (Rp)</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Nilai harga langsung tampil pada kartu mobil, toggle paket, kalkulator sewa, dan booking WhatsApp.</p>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white border border-blue-200/80 text-[10px] font-semibold text-blue-700">
+                                    Terhubung ke Beranda
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div>
+                                    <label for="cs-price-self" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                        Lepas Kunci / 24 Jam (Rp)
+                                    </label>
+                                    <input type="number" min="0" step="5000" id="cs-price-self" name="price_self_drive"
+                                           value="{{ old('price_self_drive', $caseStudy->price_self_drive) }}"
+                                           placeholder="Contoh: 350000"
+                                           class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label for="cs-price-driver" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                        + Driver &amp; BBM / 12 Jam (Rp)
+                                    </label>
+                                    <input type="number" min="0" step="5000" id="cs-price-driver" name="price_driver_bbm"
+                                           value="{{ old('price_driver_bbm', $caseStudy->price_driver_bbm) }}"
+                                           placeholder="Contoh: 625000"
+                                           class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label for="cs-price-weekly" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                        Paket Mingguan / 7 Hari (Rp / hari)
+                                    </label>
+                                    <input type="number" min="0" step="5000" id="cs-price-weekly" name="price_weekly_day"
+                                           value="{{ old('price_weekly_day', $caseStudy->price_weekly_day) }}"
+                                           placeholder="Contoh: 300000"
+                                           class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="md:col-span-2">
                             <label for="cs-summary" class="block text-[11px] font-semibold text-slate-500 mb-1">Ringkasan Analisis (Tampil di Kartu Beranda &amp; Ringkasan Eksekutif)</label>
                             <textarea id="cs-summary" name="summary" rows="2" required
