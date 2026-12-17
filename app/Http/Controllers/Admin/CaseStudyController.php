@@ -31,7 +31,8 @@ class CaseStudyController extends Controller
         $query = CarCaseStudy::select([
             'id', 'category_id', 'name', 'slug', 'brand', 'segment', 'transmission',
             'capacity', 'rating', 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
-            'founder', 'founded_year', 'featured_image', 'is_featured', 'status', 'views_count', 'updated_at',
+            'founder', 'founded_year', CarCaseStudy::lightweightImageSelect(),
+            'is_featured', 'status', 'views_count', 'updated_at',
         ])->with('category:id,name');
 
         if ($search !== '') {

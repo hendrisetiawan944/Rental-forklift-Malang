@@ -31,7 +31,8 @@ class HomeController extends Controller
                 'id', 'name', 'slug', 'brand', 'segment', 'transmission', 'capacity', 'rating',
                 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
                 'founder', 'founded_year', 'summary', 'tech_fuel', 'tech_chassis', 'pros', 'cons',
-                'featured_image', 'is_featured', 'views_count',
+                CarCaseStudy::lightweightImageSelect(),
+                'is_featured', 'views_count', 'updated_at',
             ])
                 ->published()
                 ->orderByDesc('is_featured')
@@ -40,8 +41,9 @@ class HomeController extends Controller
                 ->get();
 
             $postListColumns = [
-                'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
-                'author_name', 'read_time', 'show_on_home', 'published_at', 'created_at',
+                'id', 'category_id', 'type', 'title', 'slug', 'excerpt',
+                Post::lightweightImageSelect(),
+                'author_name', 'read_time', 'show_on_home', 'published_at', 'created_at', 'updated_at',
             ];
 
             $recentPosts = Post::select($postListColumns)
@@ -49,7 +51,7 @@ class HomeController extends Controller
                 ->published()
                 ->orderByDesc('show_on_home')
                 ->orderByDesc('published_at')
-                ->take(24)
+                ->take(16)
                 ->get();
 
             return [
@@ -83,8 +85,9 @@ class HomeController extends Controller
                 $query = CarCaseStudy::select([
                     'id', 'name', 'slug', 'segment', 'transmission',
                     'capacity', 'rating', 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
-                    'founder', 'founded_year', 'summary', 'featured_image',
-                    'views_count',
+                    'founder', 'founded_year', 'summary',
+                    CarCaseStudy::lightweightImageSelect(),
+                    'views_count', 'updated_at',
                 ])->published();
 
                 if ($segment !== 'Semua' && $segment !== '') {
@@ -155,7 +158,10 @@ class HomeController extends Controller
         }
 
         $related = PublicCache::remember('case_study_related', ['exclude' => $caseStudy->id], 90, function () use ($caseStudy) {
-            return CarCaseStudy::select(['id', 'name', 'slug', 'segment', 'transmission', 'capacity', 'featured_image'])
+            return CarCaseStudy::select([
+                'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
+                CarCaseStudy::lightweightImageSelect(), 'updated_at',
+            ])
                 ->published()
                 ->where('id', '!=', $caseStudy->id)
                 ->orderByDesc('views_count')
@@ -192,8 +198,9 @@ class HomeController extends Controller
             $ttl,
             function () use ($type, $search, $categorySlug) {
                 $query = Post::select([
-                    'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
-                    'read_time', 'published_at', 'created_at',
+                    'id', 'category_id', 'type', 'title', 'slug', 'excerpt',
+                    Post::lightweightImageSelect(),
+                    'read_time', 'published_at', 'created_at', 'updated_at',
                 ])->with('category:id,name,slug')->published()->where('type', $type);
 
                 if ($search !== '') {
@@ -271,7 +278,11 @@ class HomeController extends Controller
             90,
             function () use ($post) {
                 $limit = 8;
-                $columns = ['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at', 'type', 'category_id'];
+                $columns = [
+                    'id', 'title', 'slug', 'excerpt',
+                    Post::lightweightImageSelect(),
+                    'published_at', 'created_at', 'updated_at', 'type', 'category_id',
+                ];
 
                 $sameCategory = collect();
                 if ($post->category_id) {

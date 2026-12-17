@@ -25,7 +25,8 @@ class PostController extends Controller
         $categoryId = $request->query('category_id', '');
 
         $query = Post::select([
-            'id', 'category_id', 'type', 'title', 'slug', 'excerpt', 'featured_image',
+            'id', 'category_id', 'type', 'title', 'slug', 'excerpt',
+            Post::lightweightImageSelect(),
             'status', 'show_on_home', 'views_count', 'published_at', 'created_at', 'updated_at',
         ])->with('category:id,name');
 

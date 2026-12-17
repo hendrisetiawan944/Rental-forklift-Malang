@@ -2,16 +2,25 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Post extends Model
 {
     use HasFactory;
+
+    public const DB_MEDIA_MARKER = '__db_media__';
+
+    public static function lightweightImageSelect(): Expression
+    {
+        return DB::raw("CASE WHEN featured_image LIKE 'data:image/%' THEN '__db_media__' ELSE featured_image END as featured_image");
+    }
 
     protected $fillable = [
         'category_id',
@@ -124,11 +133,17 @@ class Post extends Model
 
         $raw = str_replace('\\', '/', trim($this->featured_image));
 
-        if (
-            str_starts_with($raw, 'data:image/')
-            || str_starts_with($raw, 'http://')
-            || str_starts_with($raw, 'https://')
-        ) {
+        if ($raw === self::DB_MEDIA_MARKER || str_starts_with($raw, 'data:image/')) {
+            if ($this->id) {
+                $v = $this->updated_at?->timestamp ?? 1;
+
+                return '/media/post/' . $this->id . '?v=' . $v;
+            }
+
+            return $raw === self::DB_MEDIA_MARKER ? $fallback : $raw;
+        }
+
+        if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
             return $raw;
         }
 

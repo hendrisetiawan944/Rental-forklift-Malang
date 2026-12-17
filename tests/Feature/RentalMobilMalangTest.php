@@ -316,7 +316,14 @@ class RentalMobilMalangTest extends TestCase
 
             $cs = CarCaseStudy::where('name', 'Suzuki Ertiga Hybrid')->firstOrFail();
             $this->assertStringStartsWith('data:image/', $cs->featured_image);
-            $this->assertSame($cs->featured_image, $cs->image_url);
+            $this->assertStringStartsWith('/media/case-study/' . $cs->id, $cs->image_url);
+
+            $mediaRes = $this->get($cs->image_url);
+            $mediaRes->assertOk();
+            $this->assertStringStartsWith('image/', (string) $mediaRes->headers->get('Content-Type'));
+
+            // Beranda tidak boleh menyisipkan Base64 raksasa ke respons HTML (anti FUNCTION_RESPONSE_PAYLOAD_TOO_LARGE)
+            $this->get('/')->assertOk()->assertDontSee('data:image/', false);
 
             // Hapus kembali — tidak boleh error filesystem
             $this->delete('/backoffice/studi-kasus/' . $cs->id)->assertRedirect(route('admin.case-studies.index'));
@@ -341,7 +348,11 @@ class RentalMobilMalangTest extends TestCase
 
             $post = Post::where('title', 'Uji Upload Gambar Vercel')->firstOrFail();
             $this->assertStringStartsWith('data:image/', $post->featured_image);
-            $this->assertSame($post->featured_image, $post->image_url);
+            $this->assertStringStartsWith('/media/post/' . $post->id, $post->image_url);
+
+            $postMediaRes = $this->get($post->image_url);
+            $postMediaRes->assertOk();
+            $this->assertStringStartsWith('image/', (string) $postMediaRes->headers->get('Content-Type'));
 
             $this->delete('/backoffice/konten/' . $post->id)->assertRedirect(route('admin.posts.index'));
         } finally {

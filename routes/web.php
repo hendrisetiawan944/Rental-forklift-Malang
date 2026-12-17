@@ -8,11 +8,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\TaxonomyController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PublicAuthController;
 use Illuminate\Support\Facades\Route;
 
 // ================= FRONTEND PUBLIK =================
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/media/case-study/{id}', [MediaController::class, 'caseStudy'])->whereNumber('id')->name('media.case-study');
+Route::get('/media/post/{id}', [MediaController::class, 'post'])->whereNumber('id')->name('media.post');
 Route::get('/studi-kasus', [HomeController::class, 'caseStudies'])->name('case-studies.index');
 Route::get('/studi-kasus/{slug}', [HomeController::class, 'showCaseStudy'])->name('case-studies.show');
 Route::get('/berita', [HomeController::class, 'news'])->name('news.index');
