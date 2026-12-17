@@ -17,16 +17,44 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-[76px] gap-4">
-                <!-- Logo Brand Emblem Biru/Putih (Kiri) -->
+                <!-- Logo Brand Emblem Biru Berbingkai Terang + Siluet Mobil (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shadow-sm shadow-blue-600/20 ring-1 ring-blue-100 group-hover:scale-103 transition">
-                            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                <path d="M16 3L27 7.2V15.4C27 22.1 22.3 27.6 16 29.5C9.7 27.6 5 22.1 5 15.4V7.2L16 3Z" fill="white" fill-opacity="0.14" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
-                                <path d="M9.5 18.2L11.2 13.7C11.6 12.7 12.6 12 13.7 12H18.3C19.4 12 20.4 12.7 20.8 13.7L22.5 18.2" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                <rect x="8.5" y="17.5" width="15" height="4.4" rx="1.8" fill="white"/>
-                                <circle cx="11.5" cy="19.7" r="1.1" fill="#1D4ED8"/>
-                                <circle cx="20.5" cy="19.7" r="1.1" fill="#1D4ED8"/>
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
+                        <div class="w-11 h-11 flex items-center justify-center shrink-0 group-hover:scale-103 transition">
+                            <svg class="w-11 h-11 drop-shadow-xs" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="rmmShieldGrad" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#1D4ED8"/>
+                                        <stop offset="55%" stop-color="#1E3A8A"/>
+                                        <stop offset="100%" stop-color="#0F172A"/>
+                                    </linearGradient>
+                                    <linearGradient id="rmmRimGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#93C5FD"/>
+                                        <stop offset="50%" stop-color="#E2E8F0"/>
+                                        <stop offset="100%" stop-color="#60A5FA"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Perisai Luar Berbingkai Terang -->
+                                <path d="M24 3.5L40.5 9.2V22.4C40.5 32.8 33.4 40.8 24 44.5C14.6 40.8 7.5 32.8 7.5 22.4V9.2L24 3.5Z"
+                                      fill="url(#rmmShieldGrad)" stroke="url(#rmmRimGrad)" stroke-width="2" stroke-linejoin="round"/>
+                                <!-- Garis Bingkai Dalam Halus -->
+                                <path d="M24 6.6L37.5 11.2V22.2C37.5 30.8 31.6 37.6 24 40.8C16.4 37.6 10.5 30.8 10.5 22.2V11.2L24 6.6Z"
+                                      stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round"/>
+                                <!-- Siluet Mobil Modern Bersih (3/4 Depan) -->
+                                <path d="M9.5 26.8C9.5 25.1 10.7 23.7 12.6 23.3L16.8 18.6C18.1 17.2 19.9 16.5 22 16.5H30.8C32.7 16.5 34.4 17.3 35.6 18.7L38.8 22.6C40.1 23.1 41 24.3 41 25.8V28.4C41 29.4 40.2 30.1 39.2 30.1H11.2C10.2 30.1 9.5 29.4 9.5 28.4V26.8Z"
+                                      fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.2" stroke-linejoin="round"/>
+                                <!-- Kaca Mobil -->
+                                <path d="M18.2 19.2C19 18.4 20.1 18 21.3 18H29.8C31 18 32.1 18.5 32.9 19.3L35.1 22H15.6L18.2 19.2Z"
+                                      fill="#1E3A8A"/>
+                                <!-- Grille & Lampu Depan -->
+                                <rect x="12.2" y="24.8" width="5.2" height="2" rx="1" fill="#3B82F6"/>
+                                <rect x="19.2" y="25.2" width="9.6" height="2.6" rx="1.2" fill="#0F172A"/>
+                                <rect x="30.6" y="24.8" width="5.2" height="2" rx="1" fill="#3B82F6"/>
+                                <!-- Roda -->
+                                <circle cx="15.8" cy="30.2" r="3.4" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.2"/>
+                                <circle cx="15.8" cy="30.2" r="1.2" fill="#93C5FD"/>
+                                <circle cx="33.4" cy="30.2" r="3.4" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.2"/>
+                                <circle cx="33.4" cy="30.2" r="1.2" fill="#93C5FD"/>
                             </svg>
                         </div>
                         <div class="leading-tight">
