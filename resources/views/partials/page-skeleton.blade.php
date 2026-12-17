@@ -1,7 +1,7 @@
 <!-- Skeleton Loading Transisi Halaman Publik (Tampil di Bawah Navbar Saat Memuat Konten Baru) -->
 <div id="page-transition-skeleton"
      aria-hidden="true"
-     class="fixed inset-x-0 top-[72px] bottom-0 z-30 hidden opacity-0 bg-[#F8FAFC] overflow-hidden pointer-events-none transition-opacity duration-150 ease-out">
+     class="fixed inset-x-0 top-[76px] bottom-0 z-30 hidden opacity-0 bg-[#F8FAFC] overflow-hidden pointer-events-none transition-opacity duration-150 ease-out">
 
     <!-- Mode 1: Skeleton Grid Kartu (Studi Kasus, Berita, Artikel, Beranda) -->
     <div data-skeleton-panel="grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">

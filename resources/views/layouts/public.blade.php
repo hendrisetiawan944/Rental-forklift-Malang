@@ -16,57 +16,69 @@
     <!-- Navbar Atas -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-[72px] gap-4">
-                <!-- Logo Brand (Kiri) -->
-                <div class="lg:flex-1 flex items-center">
+            <div class="flex items-center justify-between h-[76px] gap-4">
+                <!-- Logo Brand Emblem Biru/Putih (Kiri) -->
+                <div class="flex items-center shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
-                        <div class="w-10 h-10 rounded-full border-[1.75px] border-blue-600 text-blue-600 flex items-center justify-center group-hover:bg-blue-50 transition">
-                            @include('partials.brand-icon', ['class' => 'w-5 h-5'])
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shadow-sm shadow-blue-600/20 ring-1 ring-blue-100 group-hover:scale-103 transition">
+                            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="M16 3L27 7.2V15.4C27 22.1 22.3 27.6 16 29.5C9.7 27.6 5 22.1 5 15.4V7.2L16 3Z" fill="white" fill-opacity="0.14" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M9.5 18.2L11.2 13.7C11.6 12.7 12.6 12 13.7 12H18.3C19.4 12 20.4 12.7 20.8 13.7L22.5 18.2" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="8.5" y="17.5" width="15" height="4.4" rx="1.8" fill="white"/>
+                                <circle cx="11.5" cy="19.7" r="1.1" fill="#1D4ED8"/>
+                                <circle cx="20.5" cy="19.7" r="1.1" fill="#1D4ED8"/>
+                            </svg>
                         </div>
                         <div class="leading-tight">
-                            <span class="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Rental Mobil Malang</span>
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Menu Navigasi Desktop (Terpusat) -->
-                <nav class="hidden lg:flex items-center justify-center gap-8 mx-auto" aria-label="Navigasi Utama">
-                    <a href="{{ route('home') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('home') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
-                        Beranda
-                    </a>
-                    <a href="{{ route('case-studies.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('case-studies.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
-                        Unit Mobil
-                    </a>
-                    <a href="{{ route('news.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('news.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
-                        Berita
-                    </a>
-                    <a href="{{ route('articles.index') }}" data-motion="nav-link"
-                       class="py-1.5 text-[13.5px] font-semibold transition border-b-2 {{ request()->routeIs('articles.*') ? 'text-blue-600 border-blue-600' : 'text-slate-600 border-transparent hover:text-blue-600 hover:border-blue-200' }}">
-                        Artikel
-                    </a>
-                    <a href="{{ route('home') }}#hubungi-kami" data-motion="nav-link"
-                       class="py-1.5 text-[13.5px] font-semibold text-slate-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-200 transition">
-                        Hubungi Kami
-                    </a>
+                <!-- Menu Navigasi Desktop (Terpusat dengan Indikator Titik Biru Aktif) -->
+                <nav class="hidden lg:flex items-center justify-center gap-7 xl:gap-8 mx-auto h-full" aria-label="Navigasi Utama">
+                    @php
+                        $navItems = [
+                            ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
+                            ['label' => 'Unit Mobil', 'href' => route('case-studies.index'), 'active' => request()->routeIs('case-studies.*')],
+                            ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
+                            ['label' => 'Artikel', 'href' => route('articles.index'), 'active' => request()->routeIs('articles.*')],
+                            ['label' => 'Hubungi Kami', 'href' => route('home') . '#hubungi-kami', 'active' => false],
+                        ];
+                    @endphp
+                    @foreach($navItems as $item)
+                        <a href="{{ $item['href'] }}" data-motion="nav-link"
+                           class="relative h-full inline-flex flex-col items-center justify-center px-1 text-[13.5px] font-semibold transition {{ $item['active'] ? 'text-[#1D4ED8]' : 'text-slate-600 hover:text-blue-600' }}">
+                            <span>{{ $item['label'] }}</span>
+                            @if($item['active'])
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] mt-1"></span>
+                                <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+                            @endif
+                        </a>
+                    @endforeach
                 </nav>
 
-                <!-- Pencarian Studi Kasus Desktop (Kanan) + Hamburger Mobile -->
-                <div class="lg:flex-1 flex items-center justify-end gap-2">
-                    <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-56 xl:w-64">
+                <!-- Pencarian Unit Mobil + Tombol Sewa Sekarang (Kanan) + Hamburger Mobile -->
+                <div class="flex items-center justify-end gap-2.5 shrink-0">
+                    <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-48 xl:w-56">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                         <input type="search"
                                name="q"
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                               placeholder="Cari Unit Mobil"
+                               placeholder="Cari Unit Mobil..."
                                aria-label="Cari Unit Mobil"
-                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/75 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50/85 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
                     </form>
+
+                    <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
+                       data-motion="btn"
+                       class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition whitespace-nowrap">
+                        <span>Sewa Sekarang</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
 
                     <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi"
                             class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
@@ -87,7 +99,7 @@
                 <input type="search"
                        name="q"
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                       placeholder="Cari Unit Mobil"
+                       placeholder="Cari Unit Mobil..."
                        aria-label="Cari Unit Mobil"
                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
             </form>
@@ -96,6 +108,10 @@
             <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Berita</a>
             <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Artikel</a>
             <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Hubungi Kami</a>
+            <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
+               class="mt-2 block w-full text-center px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+                Sewa Sekarang &rarr;
+            </a>
         </div>
     </header>
 
