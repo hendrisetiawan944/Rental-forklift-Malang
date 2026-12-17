@@ -490,6 +490,7 @@
                 'fuel' => '± 3,5 Liter',
                 'unit_id' => $mpvCs?->id,
                 'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
+                'image_url' => $mpvCs?->image_url ?? '/images/cars/innova-zenix.jpg',
                 'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
                 'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
             ],
@@ -505,6 +506,7 @@
                 'fuel' => '± 9,5 Liter',
                 'unit_id' => $suvCs?->id,
                 'unit_name' => $suvCs?->name ?? 'Mitsubishi Pajero Sport',
+                'image_url' => $suvCs?->image_url ?? '/images/cars/pajero-sport.jpg',
                 'price_day' => $suvCs ? $suvCs->rental_profile['price_self_drive'] : 750000,
                 'detail_url' => $suvCs ? route('case-studies.show', $suvCs->slug) : route('case-studies.index'),
             ],
@@ -520,6 +522,7 @@
                 'fuel' => '± 9,0 Liter',
                 'unit_id' => $mpvCs?->id,
                 'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
+                'image_url' => $mpvCs?->image_url ?? '/images/cars/innova-zenix.jpg',
                 'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
                 'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
             ],
@@ -535,6 +538,7 @@
                 'fuel' => '± 2,2 Liter',
                 'unit_id' => $cityCs?->id,
                 'unit_name' => $cityCs?->name ?? 'Honda Brio',
+                'image_url' => $cityCs?->image_url ?? '/images/cars/honda-brio.jpg',
                 'price_day' => $cityCs ? $cityCs->rental_profile['price_self_drive'] : 275000,
                 'detail_url' => $cityCs ? route('case-studies.show', $cityCs->slug) : route('case-studies.index'),
             ],
@@ -585,23 +589,15 @@
                         </span>
                     </div>
 
-                    <!-- Ilustrasi Mobil Biru/Abu Bersih -->
-                    <div class="my-8 flex items-center justify-center">
-                        <svg class="w-56 sm:w-64 h-auto drop-shadow-sm" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <ellipse cx="160" cy="112" rx="112" ry="10" fill="#CBD5E1" fill-opacity="0.55"/>
-                            <path d="M46 86 C46 72 56 64 78 60 L114 34 C122 28 134 25 148 25 L228 25 C242 25 253 31 261 42 L276 62 C284 65 289 72 289 81 L289 92 C289 97 285 101 280 101 L54 101 C49 101 46 97 46 92 Z" fill="#475569"/>
-                            <path d="M52 84 C52 74 60 67 80 63 L116 37 C124 31 134 29 147 29 L226 29 C238 29 248 34 256 44 L270 63 L52 63 Z" fill="#64748B" fill-opacity="0.35"/>
-                            <path d="M120 39 L172 39 L172 60 L94 60 Z" fill="#E2E8F0"/>
-                            <path d="M182 39 L232 39 C239 39 245 43 249 49 L257 60 L182 60 Z" fill="#E2E8F0"/>
-                            <rect x="48" y="71" width="14" height="7" rx="3" fill="#93C5FD"/>
-                            <rect x="275" y="70" width="12" height="7" rx="3" fill="#FCA5A5"/>
-                            <circle cx="98" cy="100" r="19" fill="#0F172A"/>
-                            <circle cx="98" cy="100" r="10" fill="#CBD5E1"/>
-                            <circle cx="98" cy="100" r="4" fill="#475569"/>
-                            <circle cx="238" cy="100" r="19" fill="#0F172A"/>
-                            <circle cx="238" cy="100" r="10" fill="#CBD5E1"/>
-                            <circle cx="238" cy="100" r="4" fill="#475569"/>
-                        </svg>
+                    <!-- Foto Asli Unit Armada Rekomendasi (Dinamis per Rute) -->
+                    <div class="my-5 flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white/85 border border-white/90 p-3 shadow-2xs overflow-hidden">
+                        <img id="trip-unit-image"
+                             src="{{ $activeTrip['image_url'] }}"
+                             alt="{{ $activeTrip['unit_name'] }}"
+                             loading="lazy"
+                             decoding="async"
+                             onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
+                             class="w-full h-full object-contain transition duration-300">
                     </div>
 
                     <div>
@@ -1547,6 +1543,12 @@ document.addEventListener('DOMContentLoaded', () => {
             setTxt('trip-est-distance', route.distance);
             setTxt('trip-est-fuel', route.fuel);
             setTxt('trip-est-price', formatRupiah(route.price_day));
+
+            const imgEl = document.getElementById('trip-unit-image');
+            if (imgEl && route.image_url) {
+                imgEl.src = route.image_url;
+                imgEl.alt = route.unit_name || 'Rekomendasi Armada';
+            }
 
             const spotsEl = document.getElementById('trip-route-spots');
             if (spotsEl && Array.isArray(route.spots)) {
