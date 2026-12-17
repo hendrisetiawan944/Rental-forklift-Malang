@@ -69,14 +69,14 @@
                 <!-- Kanan: Platform Melingkar Utuh + Cahaya Biru Depan-Bawah + Dua Toyota Innova Zenix + 4 Callout -->
                 <div class="lg:col-span-6 relative z-10" data-gsap="hero-media">
                     <div class="relative mx-auto w-full max-w-[640px] aspect-[4/3]">
-                        <!-- Foto Studio Dua Unit di Atas Platform Melingkar Utuh (Menyatu Halus Tanpa Memotong Alas) -->
+                        <!-- Foto Studio Dua Unit di Atas Platform Melingkar Utuh (Menyatu Penuh Tanpa Kotak Abu) -->
                         <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=2"
                              alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="absolute inset-0 w-full h-full object-contain object-bottom mix-blend-multiply select-none"
-                             style="-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 3%, #000 94%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 3%, #000 94%, transparent 100%); mask-composite: intersect;">
+                             class="absolute inset-0 w-full h-full object-contain object-bottom brightness-[1.06] contrast-[1.06] mix-blend-multiply select-none"
+                             style="-webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 56%, #000 66%, transparent 99%); mask-image: radial-gradient(ellipse 92% 88% at 50% 56%, #000 66%, transparent 99%);">
 
                         <!-- 4 Callout Pill (2 di Atas Mobil Kiri, 2 di Atas Mobil Kanan) -->
                         <div class="hidden sm:block absolute top-[10%] left-[12%] z-20 space-y-2.5">
@@ -166,8 +166,8 @@
                     @endforeach
                 </div>
 
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/75 border border-blue-100 text-xs text-slate-600 leading-snug">
-                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="inline-flex items-center gap-1.5 text-xs text-slate-500 leading-snug">
+                    <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span id="active-rate-info">Menampilkan tarif <strong class="text-slate-800">Lepas Kunci / 24 Jam</strong> area Malang Raya.</span>
                 </div>
             </div>
@@ -206,17 +206,17 @@
                     @endphp
                     <article data-segment="{{ $cs->segment }}"
                              data-unit='@json($unitPayload)'
-                             class="case-study-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/90 transition-all duration-200 flex flex-col">
-                        <!-- Area Foto Bersih Berlatar Putih + Baris Atas Badge BBM & Bandingkan -->
-                        <div class="bg-white border-b border-slate-100 p-4 pb-3">
+                             class="case-study-card bg-white rounded-2xl border border-slate-200/75 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-200/80 transition-all duration-200 flex flex-col">
+                        <!-- Area Foto Bersih Berlatar Putih + Badge 24 Jam / BBM & Rekomendasi -->
+                        <div class="bg-white px-4 pt-4 pb-2">
                             <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-100/80 text-[10px] font-bold text-blue-700">
-                                    {{ $rp['fuel_badge'] }}
+                                <span class="px-2.5 py-1 rounded-full bg-blue-50/80 text-[10.5px] font-bold text-blue-700">
+                                    24 Jam / BBM
                                 </span>
-                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 text-[10px] font-semibold text-slate-600 hover:border-blue-300 cursor-pointer shadow-2xs select-none">
-                                    <input type="checkbox" class="compare-checkbox w-3 h-3 rounded border-slate-300 text-blue-600 focus:ring-blue-500" value="{{ $cs->id }}">
-                                    <span>Bandingkan</span>
-                                </label>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 text-[10.5px] font-semibold text-slate-600 select-none">
+                                    <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                                    <span>Rekomendasi</span>
+                                </span>
                             </div>
 
                             <a href="{{ route('case-studies.show', $cs->slug) }}" class="flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white overflow-hidden">
@@ -229,7 +229,7 @@
                             </a>
                         </div>
 
-                        <div class="p-5 flex-1 flex flex-col">
+                        <div class="px-5 pb-5 pt-2 flex-1 flex flex-col">
                             <!-- Nama Model & Pabrikan -->
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
                                 <a href="{{ route('case-studies.show', $cs->slug) }}" class="hover:text-blue-600 transition">
@@ -245,8 +245,8 @@
                                 {{ $cs->summary }}
                             </p>
 
-                            <!-- Kotak Harga Sewa + Kapasitas -->
-                            <div class="mt-4 rounded-xl bg-slate-50/80 border border-slate-200/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                            <!-- Harga Sewa + Kapasitas (Bersih Tanpa Kotak Bersarang) -->
+                            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
                                 <div class="min-w-0">
                                     <span class="card-price-label block text-[10px] font-semibold text-slate-500">Lepas Kunci / 24 Jam</span>
                                     <div class="flex items-baseline gap-1 mt-0.5">
@@ -256,7 +256,7 @@
                                         <span class="text-[11px] text-slate-500">/hari</span>
                                     </div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold shrink-0">
+                                <span class="px-2.5 py-1 rounded-full bg-blue-50/80 text-blue-700 text-[10px] font-bold shrink-0">
                                     {{ $cs->capacity }}
                                 </span>
                             </div>
