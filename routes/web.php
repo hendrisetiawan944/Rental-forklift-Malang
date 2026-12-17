@@ -16,8 +16,21 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/media/case-study/{id}', [MediaController::class, 'caseStudy'])->whereNumber('id')->name('media.case-study');
 Route::get('/media/post/{id}', [MediaController::class, 'post'])->whereNumber('id')->name('media.post');
-Route::get('/studi-kasus', [HomeController::class, 'caseStudies'])->name('case-studies.index');
-Route::get('/studi-kasus/{slug}', [HomeController::class, 'showCaseStudy'])->name('case-studies.show');
+Route::get('/unit-mobil', [HomeController::class, 'caseStudies'])->name('case-studies.index');
+Route::get('/unit-mobil/{slug}', [HomeController::class, 'showCaseStudy'])->name('case-studies.show');
+
+// Redirect permanen (301) dari URL lama /studi-kasus ke /unit-mobil agar link lama tetap aman
+Route::get('/studi-kasus', function (\Illuminate\Http\Request $request) {
+    $qs = $request->getQueryString();
+
+    return redirect('/unit-mobil' . ($qs ? '?' . $qs : ''), 301);
+});
+Route::get('/studi-kasus/{slug}', function (string $slug, \Illuminate\Http\Request $request) {
+    $qs = $request->getQueryString();
+
+    return redirect('/unit-mobil/' . $slug . ($qs ? '?' . $qs : ''), 301);
+});
+
 Route::get('/berita', [HomeController::class, 'news'])->name('news.index');
 Route::get('/berita/{slug}', [HomeController::class, 'showPost'])->name('news.show');
 Route::get('/artikel', [HomeController::class, 'articles'])->name('articles.index');

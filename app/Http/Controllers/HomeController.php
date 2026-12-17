@@ -147,7 +147,7 @@ class HomeController extends Controller
                 PageView::create([
                     'viewable_type' => CarCaseStudy::class,
                     'viewable_id' => $csId,
-                    'path' => '/studi-kasus/' . $csSlug,
+                    'path' => '/unit-mobil/' . $csSlug,
                     'category_id' => $csCatId,
                     'read_seconds' => $readSec,
                     'ip_address' => $ip,

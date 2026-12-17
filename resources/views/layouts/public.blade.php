@@ -139,7 +139,7 @@
 
     <!-- Footer Gelap -->
     <footer class="bg-[#0B1324] text-slate-300 border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <!-- Kolom 1: Rental Mobil Malang -->
                 <div class="md:col-span-5 space-y-3">
@@ -149,12 +149,12 @@
                         </div>
                         <div>
                             <span class="block text-white font-extrabold text-base tracking-tight leading-tight">Rental Mobil Malang</span>
-                            <span class="block text-[11px] text-blue-400 font-medium">Studi Kasus &amp; Edukasi Otomotif</span>
+                            <span class="block text-[11px] text-blue-400 font-medium">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </div>
 
                     <p class="text-xs text-slate-400 leading-relaxed max-w-md">
-                        Platform studi kasus, analisis teknis, dan edukasi otomotif terstruktur untuk mengenal sejarah pabrikan, sistem transmisi, serta keunggulan dan tantangan berbagai model mobil di Indonesia.
+                        Platform layanan sewa mobil, profil armada, analisis teknis, dan edukasi otomotif terstruktur untuk perjalanan nyaman di Malang Raya, Batu, Bromo, dan sekitarnya.
                     </p>
                 </div>
 
@@ -170,9 +170,9 @@
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Kategori Studi -->
+                <!-- Kolom 3: Kategori Armada -->
                 <div class="md:col-span-4">
-                    <h4 class="text-white font-bold text-xs tracking-wide mb-4">Kategori Studi</h4>
+                    <h4 class="text-white font-bold text-xs tracking-wide mb-4">Kategori Armada</h4>
                     <ul class="space-y-2.5 text-xs text-slate-400">
                         <li><a href="{{ route('case-studies.index', ['segmen' => 'MPV / Keluarga']) }}" class="hover:text-white transition">Sejarah &amp; Asal-Usul</a></li>
                         <li><a href="{{ route('case-studies.index', ['segmen' => 'City Car']) }}" class="hover:text-white transition">Analisis Teknis &amp; Transmisi</a></li>
@@ -184,7 +184,7 @@
 
             <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
                 <p>&copy; 2026 Rental Mobil Malang. Hak Cipta Dilindungi.</p>
-                <p>Studi Kasus &amp; Edukasi Otomotif</p>
+                <p>Sewa Mobil &amp; Edukasi Otomotif</p>
             </div>
         </div>
     </footer>

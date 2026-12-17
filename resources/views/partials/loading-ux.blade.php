@@ -18,7 +18,7 @@
     function resolveSkeletonMode(targetPath) {
         if (!targetPath) return 'grid';
         const clean = targetPath.replace(/\/+$/, '');
-        if (/^\/(?:studi-kasus|berita|artikel)\/[^/]+$/.test(clean)) {
+        if (/^\/(?:unit-mobil|studi-kasus|berita|artikel)\/[^/]+$/.test(clean)) {
             return 'detail';
         }
         return 'grid';

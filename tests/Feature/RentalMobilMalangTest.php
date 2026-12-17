@@ -65,17 +65,23 @@ class RentalMobilMalangTest extends TestCase
         $initialViews = $cs->views_count;
         $initialLogCount = PageView::count();
 
-        $response = $this->get('/studi-kasus/toyota-innova-zenix');
+        $response = $this->get('/unit-mobil/toyota-innova-zenix');
 
         $response->assertOk()
-            ->assertSee('Toyota Innova Zenix')
+            ->assertSee('Profil & Spesifikasi Unit: Toyota Innova Zenix')
             ->assertSee('Sewa & Booking')
             ->assertSee('Booking via WhatsApp')
             ->assertSee('0838-6612-3474')
             ->assertSee('Pendirian')
             ->assertSee('Evolusi Model')
             ->assertSee('Sistem Transmisi')
-            ->assertSee('Kesimpulan Studi Kasus');
+            ->assertSee('Evaluasi & Catatan Performa Unit')
+            ->assertSee('Ringkasan Evaluasi Unit')
+            ->assertDontSee('Studi Kasus')
+            ->assertDontSee('Tersedia Hari Ini');
+
+        // URL lama /studi-kasus/{slug} redirect permanen 301 ke /unit-mobil/{slug}
+        $this->get('/studi-kasus/toyota-innova-zenix')->assertStatus(301)->assertRedirect('/unit-mobil/toyota-innova-zenix');
 
         $this->assertEquals($initialViews + 1, $cs->fresh()->views_count);
         $this->assertEquals($initialLogCount + 1, PageView::count());
@@ -83,7 +89,8 @@ class RentalMobilMalangTest extends TestCase
 
     public function test_public_listing_and_detail_pages_work(): void
     {
-        $this->get('/studi-kasus')->assertOk()->assertSee('Toyota Innova Zenix');
+        $this->get('/unit-mobil')->assertOk()->assertSee('Toyota Innova Zenix')->assertDontSee('Studi Kasus');
+        $this->get('/studi-kasus?q=avanza')->assertStatus(301)->assertRedirect('/unit-mobil?q=avanza');
         $this->get('/berita')->assertOk()->assertSee('Berita Otomotif Terbaru');
         $this->get('/artikel')->assertOk()->assertSee('Artikel');
         $this->get('/masuk')->assertOk();

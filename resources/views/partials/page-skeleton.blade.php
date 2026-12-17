@@ -3,7 +3,7 @@
      aria-hidden="true"
      class="fixed inset-x-0 top-[76px] bottom-0 z-30 hidden opacity-0 bg-[#F8FAFC] overflow-hidden pointer-events-none transition-opacity duration-150 ease-out">
 
-    <!-- Mode 1: Skeleton Grid Kartu (Studi Kasus, Berita, Artikel, Beranda) -->
+    <!-- Mode 1: Skeleton Grid Kartu (Unit Mobil, Berita, Artikel, Beranda) -->
     <div data-skeleton-panel="grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <!-- Header & Filter Placeholder -->
         <div class="space-y-3">
@@ -39,7 +39,7 @@
         </div>
     </div>
 
-    <!-- Mode 2: Skeleton Halaman Detail (2 Kolom Editorial: Berita / Artikel / Studi Kasus) -->
+    <!-- Mode 2: Skeleton Halaman Detail (2 Kolom Editorial: Berita / Artikel / Unit Mobil) -->
     <div data-skeleton-panel="detail" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <!-- Kolom Kiri Utama -->
