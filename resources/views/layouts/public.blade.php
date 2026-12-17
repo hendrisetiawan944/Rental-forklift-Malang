@@ -17,61 +17,20 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-[76px] gap-4">
-                <!-- Logo Brand Emblem Perisai Biru + Siluet Mobil Putih (Kiri) -->
+                <!-- Logo Brand Resmi (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                        <div class="w-11 h-11 flex items-center justify-center shrink-0 group-hover:scale-103 transition">
-                            <svg class="w-11 h-11 drop-shadow-xs" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="rmmShieldOuter" x1="8" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#1E3A8A"/>
-                                        <stop offset="50%" stop-color="#94A3B8"/>
-                                        <stop offset="100%" stop-color="#1D4ED8"/>
-                                    </linearGradient>
-                                    <linearGradient id="rmmShieldFill" x1="28" y1="6" x2="28" y2="50" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#2563EB"/>
-                                        <stop offset="48%" stop-color="#1E3A8A"/>
-                                        <stop offset="100%" stop-color="#0B1936"/>
-                                    </linearGradient>
-                                    <linearGradient id="rmmCarBody" x1="8" y1="22" x2="48" y2="38" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FFFFFF"/>
-                                        <stop offset="65%" stop-color="#F1F5F9"/>
-                                        <stop offset="100%" stop-color="#CBD5E1"/>
-                                    </linearGradient>
-                                </defs>
-                                <!-- Perisai Biru Tua Berbingkai Metalik Terang -->
-                                <path d="M28 4L47 10.6V25.5C47 37.4 39 46.7 28 51C17 46.7 9 37.4 9 25.5V10.6L28 4Z"
-                                      fill="url(#rmmShieldFill)" stroke="url(#rmmShieldOuter)" stroke-width="2.2" stroke-linejoin="round"/>
-                                <!-- Bingkai Putih/Perak Dalam -->
-                                <path d="M28 7.5L43.8 13V25.2C43.8 35.1 37.1 43 28 46.8C18.9 43 12.2 35.1 12.2 25.2V13L28 7.5Z"
-                                      stroke="#E2E8F0" stroke-opacity="0.85" stroke-width="1.35" stroke-linejoin="round"/>
-                                <!-- Garis Aksen Diagonal Halus di Dalam Perisai -->
-                                <path d="M13 21.5L43 13.5" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.2"/>
-                                <!-- Siluet Mobil Putih Modern 3/4 Menghadap Kanan Depan -->
-                                <path d="M5.5 34.8C5.6 31.8 7.4 29.2 10.6 28.2L16.2 24.4C19.2 22.3 23.1 21.5 27.6 21.8C32.4 22.1 36.2 23.8 39.2 26.6L46.4 28.4C48.8 29.1 50.2 30.8 50.2 33.1V36.4C50.2 37.6 49.2 38.5 47.9 38.5H8.2C6.7 38.5 5.5 37.3 5.5 35.8V34.8Z"
-                                      fill="url(#rmmCarBody)" stroke="#0F172A" stroke-width="1.35" stroke-linejoin="round"/>
-                                <!-- Kaca Depan & Samping Gelap -->
-                                <path d="M17.2 25.6C19.8 23.9 23.2 23.3 26.8 23.5C30.4 23.7 33.4 25 35.9 27.1L27.5 28.2L13.5 28.1L17.2 25.6Z"
-                                      fill="#1E3A8A"/>
-                                <path d="M27.8 23.7L30.2 27.8" stroke="#E2E8F0" stroke-width="1.1"/>
-                                <!-- Garis Bodi Dinamis -->
-                                <path d="M12.5 31.2C20.5 31.2 29.5 30.8 39.5 29.8" stroke="#64748B" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>
-                                <!-- Lampu Depan & Grille Sport -->
-                                <path d="M40.5 30.5L47.5 31.2L46.2 33L40 32.3Z" fill="#3B82F6"/>
-                                <path d="M43 34.4H48.6C48.4 35.9 47.4 36.8 45.8 36.8H42.2L43 34.4Z" fill="#0F172A"/>
-                                <!-- Roda Depan & Belakang -->
-                                <circle cx="14.5" cy="37.4" r="4.2" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.3"/>
-                                <circle cx="14.5" cy="37.4" r="1.7" fill="#93C5FD"/>
-                                <circle cx="36.2" cy="37.4" r="4.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.3"/>
-                                <circle cx="36.2" cy="37.4" r="1.8" fill="#93C5FD"/>
-                                <!-- Garis Bayangan Bawah -->
-                                <path d="M6 40.6H49.5" stroke="#1E3A8A" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="leading-tight">
+                    <a href="{{ route('home') }}" class="flex items-center shrink-0 group" aria-label="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif">
+                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}"
+                             alt="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif"
+                             width="334"
+                             height="62"
+                             decoding="async"
+                             onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                             class="h-10 sm:h-11 w-auto object-contain select-none">
+                        <span class="hidden leading-tight">
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
-                        </div>
+                        </span>
                     </a>
                 </div>
 
