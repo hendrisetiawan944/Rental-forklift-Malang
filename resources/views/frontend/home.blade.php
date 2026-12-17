@@ -111,6 +111,99 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Bar Pencarian Armada Interaktif -->
+            <form id="fleet-search-form"
+                  class="mt-10 lg:mt-12 bg-white rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center gap-2.5"
+                  role="search"
+                  aria-label="Pencarian dan Filter Armada">
+                <!-- 1. Input Pencarian Mobil -->
+                <div class="relative flex-1 min-w-[200px]">
+                    <svg class="w-4 h-4 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="search"
+                           id="fleet-search-input"
+                           placeholder="Cari mobil (Avanza, XL7, Calya)..."
+                           aria-label="Cari mobil"
+                           class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                </div>
+
+                <!-- 2. Dropdown Paket -->
+                <div class="relative lg:w-[235px] shrink-0">
+                    <svg class="w-4 h-4 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <select id="fleet-package-select"
+                            aria-label="Pilih paket sewa"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-blue-200/90 bg-blue-50/55 text-xs sm:text-[13px] font-bold text-blue-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none cursor-pointer transition">
+                        <option value="self_drive">Paket: Lepas Kunci / 24 Jam</option>
+                        <option value="driver_bbm">Paket: + Driver &amp; BBM</option>
+                        <option value="weekly">Paket: Mingguan (7 Hari)</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-blue-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 3. Dropdown Kategori Armada -->
+                <div class="relative lg:w-[175px] shrink-0">
+                    <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <select id="fleet-segment-select"
+                            aria-label="Pilih kategori armada"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200/90 bg-white text-xs sm:text-[13px] font-semibold text-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none cursor-pointer transition">
+                        <option value="Semua">Semua Armada</option>
+                        @foreach($segments as $seg)
+                            @if($seg !== 'Semua')
+                                <option value="{{ $seg }}">{{ $seg }}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 4. Dropdown Transmisi -->
+                <div class="relative lg:w-[192px] shrink-0">
+                    <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l3-3m-9.364 5.364a9 9 0 1112.728 0M12 5v2"/>
+                    </svg>
+                    <select id="fleet-transmission-select"
+                            aria-label="Pilih transmisi"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200/90 bg-white text-xs sm:text-[13px] font-semibold text-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none cursor-pointer transition">
+                        <option value="all">Semua Transmisi</option>
+                        <option value="auto">Matic / CVT / AT</option>
+                        <option value="manual">Manual (M/T)</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 5. Tombol Cari Armada & 6. Tombol Reset -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="submit"
+                            class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] hover:from-blue-700 hover:to-sky-600 text-white text-xs sm:text-[13px] font-bold shadow-md shadow-blue-600/20 transition cursor-pointer whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span>Cari Armada</span>
+                    </button>
+
+                    <button type="button"
+                            id="fleet-reset-btn"
+                            title="Reset filter pencarian"
+                            aria-label="Reset filter pencarian"
+                            class="w-10 h-10 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-blue-300 text-slate-500 hover:text-blue-600 flex items-center justify-center shrink-0 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
         </div>
     </section>
 
@@ -1122,6 +1215,11 @@ document.addEventListener('DOMContentLoaded', () => {
             activeRateInfo.innerHTML = meta.infoHtml;
         }
 
+        const fleetPkgSelect = document.getElementById('fleet-package-select');
+        if (fleetPkgSelect && fleetPkgSelect.value !== activePackage) {
+            fleetPkgSelect.value = activePackage;
+        }
+
         cards.forEach((card) => {
             const unit = getUnitFromCard(card);
             if (!unit) return;
@@ -1151,22 +1249,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Filter Kategori / Segmen
-    function filterSegment(segment) {
+    // 2. Filter Kategori / Segmen + Pencarian Armada & Transmisi
+    const fleetForm = document.getElementById('fleet-search-form');
+    const fleetSearchInput = document.getElementById('fleet-search-input');
+    const fleetPkgSelect = document.getElementById('fleet-package-select');
+    const fleetSegSelect = document.getElementById('fleet-segment-select');
+    const fleetTransSelect = document.getElementById('fleet-transmission-select');
+    const fleetResetBtn = document.getElementById('fleet-reset-btn');
+
+    let currentSegment = 'Semua';
+
+    function applyFleetFilters() {
+        const keyword = (fleetSearchInput?.value || '').trim().toLowerCase();
+        const transMode = fleetTransSelect?.value || 'all';
         let visibleCount = 0;
+
         cards.forEach((card) => {
-            const cardSeg = card.dataset.segment || '';
-            const match = segment === 'Semua'
-                || cardSeg === segment
-                || (segment === 'SUV / Hybrid' && (cardSeg === 'EV / Hybrid' || cardSeg === 'SUV / Hybrid'));
+            const unit = getUnitFromCard(card) || {};
+            const cardSeg = card.dataset.segment || unit.segment || '';
+            const matchSeg = currentSegment === 'Semua'
+                || cardSeg === currentSegment
+                || (currentSegment === 'SUV / Hybrid' && (cardSeg === 'EV / Hybrid' || cardSeg === 'SUV / Hybrid'));
+
+            const haystack = `${unit.name || ''} ${unit.brand || ''} ${cardSeg} ${unit.summary || ''} ${unit.transmission || ''}`.toLowerCase();
+            const matchKeyword = keyword === '' || haystack.includes(keyword);
+
+            const transText = (unit.transmission || '').toLowerCase();
+            let matchTrans = true;
+            if (transMode === 'auto') {
+                matchTrans = /cvt|at|a\/t|auto|matic|otomatis|e-cvt|ev|single/.test(transText);
+            } else if (transMode === 'manual') {
+                matchTrans = /manual|m\/t/.test(transText);
+            }
+
+            const match = matchSeg && matchKeyword && matchTrans;
             card.classList.toggle('hidden', !match);
             if (match) visibleCount++;
         });
+
         if (emptyMsg) {
             emptyMsg.classList.toggle('hidden', visibleCount > 0);
         }
+
+        if (fleetSegSelect && fleetSegSelect.value !== currentSegment) {
+            fleetSegSelect.value = currentSegment;
+        }
+
         buttons.forEach((btn) => {
-            const isActive = btn.dataset.segment === segment;
+            const isActive = btn.dataset.segment === currentSegment;
             btn.classList.toggle('bg-blue-600', isActive);
             btn.classList.toggle('text-white', isActive);
             btn.classList.toggle('border-blue-600', isActive);
@@ -1177,8 +1307,41 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function filterSegment(segment) {
+        currentSegment = segment || 'Semua';
+        applyFleetFilters();
+    }
+
     buttons.forEach((btn) => {
         btn.addEventListener('click', () => filterSegment(btn.dataset.segment));
+    });
+
+    fleetPkgSelect?.addEventListener('change', () => setActivePackage(fleetPkgSelect.value));
+    fleetSegSelect?.addEventListener('change', () => filterSegment(fleetSegSelect.value));
+    fleetTransSelect?.addEventListener('change', applyFleetFilters);
+    fleetSearchInput?.addEventListener('input', applyFleetFilters);
+
+    fleetForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (fleetPkgSelect) setActivePackage(fleetPkgSelect.value);
+        if (fleetSegSelect) currentSegment = fleetSegSelect.value;
+        applyFleetFilters();
+
+        const target = document.getElementById('studi-kasus-populer');
+        if (target) {
+            if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+                window.__lenis.scrollTo(target, { offset: -76 });
+            } else {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    fleetResetBtn?.addEventListener('click', () => {
+        if (fleetSearchInput) fleetSearchInput.value = '';
+        if (fleetTransSelect) fleetTransSelect.value = 'all';
+        setActivePackage('self_drive');
+        filterSegment('Semua');
     });
 
     const initialSegment = @json($activeSegment);
