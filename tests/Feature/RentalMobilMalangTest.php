@@ -34,7 +34,7 @@ class RentalMobilMalangTest extends TestCase
             ->assertSee('PLATFORM SEWA MOBIL & EDUKASI OTOMOTIF TERBAIK DI MALANG')
             ->assertSee('Sewa Mobil Malang Terbaik & Edukasi Otomotif Terpercaya')
             ->assertSee('Jelajahi Unit Mobil')
-            ->assertSee('Toyota Innova Zenix (Hybrid)')
+            ->assertSee('hero-armada-malang.jpg')
             ->assertSee('Toyota Innova Zenix')
             ->assertSee('Honda Brio')
             ->assertSee('Mitsubishi Pajero Sport')
