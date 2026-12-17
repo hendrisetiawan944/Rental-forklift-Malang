@@ -239,13 +239,6 @@
                         </div>
 
                         <div class="p-5 flex-1 flex flex-col">
-                            <!-- Badge Kategori / Transmisi / Kapasitas (Tinggi Seragam & Utuh Hingga 2 Baris) -->
-                            <div class="mb-3 min-h-[36px] flex items-start">
-                                <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50/90 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wide leading-snug line-clamp-2">
-                                    {{ $cs->segment }} &bull; {{ $cs->transmission }} &bull; {{ $cs->capacity }}
-                                </span>
-                            </div>
-
                             <!-- Nama Model & Pabrikan -->
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
                                 <a href="{{ route('case-studies.show', $cs->slug) }}" class="hover:text-blue-600 transition">
@@ -260,26 +253,6 @@
                             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 flex-1">
                                 {{ $cs->summary }}
                             </p>
-
-                            <!-- Indikator Persentase Rute Kota Malang & Tanjakan Batu/Bromo -->
-                            <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-slate-100">
-                                <div>
-                                    <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600 mb-1">
-                                        <span>Rute Kota Malang ({{ $rp['city_score'] }}%)</span>
-                                    </div>
-                                    <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                                        <div class="h-full rounded-full bg-sky-500" style="width: {{ $rp['city_score'] }}%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600 mb-1">
-                                        <span>Tanjakan Batu/Bromo ({{ $rp['hill_score'] }}%)</span>
-                                    </div>
-                                    <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                                        <div class="h-full rounded-full bg-blue-600" style="width: {{ $rp['hill_score'] }}%"></div>
-                                    </div>
-                                </div>
-                            </div>
 
                             <!-- Kotak Harga Sewa + Kapasitas -->
                             <div class="mt-4 rounded-xl bg-slate-50/80 border border-slate-200/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
