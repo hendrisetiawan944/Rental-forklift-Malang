@@ -64,14 +64,14 @@
 
                 <!-- Kanan: Platform Melingkar Utuh + Dua Toyota Innova Zenix (Putih & Gelap) + 4 Callout Persis Referensi -->
                 <div class="lg:col-span-6 relative" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[680px] aspect-[16/9] flex items-center justify-center">
-                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=4"
+                    <div class="relative mx-auto w-full max-w-[720px] aspect-[16/9] flex items-center justify-center">
+                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=5"
                              alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar — Luxury MPV Premium, Kabin Luas 7-Seater, Performa dan Efisiensi Tinggi"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="w-full h-full object-contain scale-[1.06] select-none"
-                             style="-webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 52%, #000 66%, transparent 98%); mask-image: radial-gradient(ellipse 90% 88% at 50% 52%, #000 66%, transparent 98%);">
+                             class="w-full h-full object-contain scale-[1.10] lg:scale-[1.15] brightness-[1.03] contrast-[1.03] mix-blend-multiply select-none"
+                             style="-webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);">
                         <ul class="sr-only">
                             <li>Toyota Innova Zenix (Hybrid)</li>
                             <li>Luxury MPV Premium</li>
