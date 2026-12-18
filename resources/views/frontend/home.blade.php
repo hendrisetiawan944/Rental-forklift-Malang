@@ -593,63 +593,17 @@
         $activeTrip = $tripRoutes[0];
     @endphp
     <section id="trip-planner" class="relative overflow-hidden bg-white border-b border-slate-200/80 py-16 lg:py-20">
-        <!-- Latar Peta Rute Malang - Batu - Selecta (Vektor Ringan Menyatu Lembut ke Putih) -->
-        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[560px] lg:w-[680px] h-[380px] opacity-85" aria-hidden="true">
-            <svg class="w-full h-full" viewBox="0 0 680 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Area Hijau Pegunungan Samar -->
-                <path d="M120 0 C180 60 220 140 160 210 C110 265 40 240 0 180 L0 0 Z" fill="#ECFDF5" fill-opacity="0.7"/>
-                <path d="M510 190 C570 170 640 200 680 260 L680 380 L530 380 C490 320 470 230 510 190 Z" fill="#ECFDF5" fill-opacity="0.65"/>
-                <path d="M230 15 C300 40 340 105 280 155 C230 190 165 160 155 95 C148 52 185 0 230 15 Z" fill="#F0FDF4" fill-opacity="0.8"/>
-
-                <!-- Jaringan Jalan Samar -->
-                <path d="M120 90 Q240 110 340 70 T540 90 T680 60" stroke="#E2E8F0" stroke-width="1.5"/>
-                <path d="M180 210 Q320 190 420 240 T660 230" stroke="#E2E8F0" stroke-width="1.5"/>
-                <path d="M480 0 Q460 120 495 210 T460 360" stroke="#CBD5E1" stroke-width="1.8"/>
-                <path d="M350 0 Q380 95 430 165 T540 350" stroke="#E2E8F0" stroke-width="1.4"/>
-                <path d="M565 0 Q555 95 520 175 T580 370" stroke="#E2E8F0" stroke-width="1.4"/>
-
-                <!-- Jalur Rute Utama Biru: Kota Malang -> Selecta -> Batu -->
-                <path d="M475 196 C460 178 446 168 446 150 C446 132 426 118 408 110 C390 102 372 95 366 82 C360 70 382 62 396 52"
-                      stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
-                <path d="M475 196 C460 178 446 168 446 150 C446 132 426 118 408 110 C390 102 372 95 366 82 C360 70 382 62 396 52"
-                      stroke="#93C5FD" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <!-- Pin Batu -->
-                <circle cx="396" cy="48" r="7" fill="#2563EB"/>
-                <circle cx="396" cy="48" r="2.8" fill="#FFFFFF"/>
-                <text x="396" y="34" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Batu</text>
-
-                <!-- Titik Selecta & Jatim Park -->
-                <circle cx="372" cy="108" r="3.5" fill="#64748B"/>
-                <text x="362" y="112" text-anchor="end" fill="#64748B" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Selecta</text>
-
-                <circle cx="486" cy="68" r="3.5" fill="#64748B"/>
-                <text x="495" y="72" fill="#64748B" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Jatim Park</text>
-
-                <!-- Pin Kota Malang -->
-                <circle cx="475" cy="196" r="7" fill="#2563EB"/>
-                <circle cx="475" cy="196" r="2.8" fill="#FFFFFF"/>
-                <text x="488" y="188" fill="#1E293B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Kota Malang</text>
-
-                <!-- Label Route: Malang - Batu -->
-                <rect x="488" y="128" width="114" height="22" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <text x="545" y="143" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Route: Malang – Batu</text>
-
-                <!-- Gunung Bromo (Kanan Bawah) -->
-                <path d="M622 252 L630 240 L638 252 Z" fill="#16A34A" fill-opacity="0.7"/>
-                <text x="630" y="266" text-anchor="middle" fill="#475569" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Gunung Bromo</text>
-
-                <!-- Kompas Minimalis Kanan Atas -->
-                <g transform="translate(625, 42)">
-                    <circle cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1" stroke-width="1"/>
-                    <path d="M0 -11 L3.5 0 L0 11 L-3.5 0 Z" fill="#64748B"/>
-                    <path d="M-11 0 L0 -3.5 L11 0 L0 3.5 Z" fill="#94A3B8"/>
-                    <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
-                </g>
-            </svg>
-            <!-- Gradasi Putih Menyatu Halus ke Kiri & Bawah -->
-            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/35 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+        <!-- Latar Peta Rute Malang - Batu - Selecta (Menyatu Lembut ke Latar Putih) -->
+        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[440px] lg:w-[560px] h-[390px] lg:h-[450px] overflow-hidden opacity-90" aria-hidden="true">
+            <img src="{{ asset('images/map-malang-batu.jpg') }}"
+                 alt=""
+                 loading="lazy"
+                 decoding="async"
+                 class="w-full h-full object-cover object-right-top select-none"
+                 style="-webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%); mask-composite: intersect;">
+            <!-- Gradasi Putih Menyatu Halus ke Tepi Kiri & Bawah -->
+            <div class="absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-white via-white/70 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/75 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
