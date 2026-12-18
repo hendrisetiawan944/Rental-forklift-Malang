@@ -3,13 +3,13 @@
 @section('title', 'Rental Mobil Malang — Studi Kasus & Edukasi Otomotif')
 
 @section('content')
-    <!-- 1. HERO SECTION (Studio Putih Terang Bersih + Platform Melingkar Dua Toyota Innova Zenix Hybrid) -->
-    <section class="relative w-full overflow-hidden bg-white border-b border-slate-200/60">
-        <!-- Cahaya Studio Halus di Sisi Kanan Atas (Tanpa Mengganggu Blending Putih) -->
-        <div class="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_92%_18%,rgba(224,242,254,0.48),transparent_70%)]" aria-hidden="true"></div>
+    <!-- 1. HERO SECTION (Studio Terang Putih-Biru Lembut + Platform Melingkar Dua Toyota Innova Zenix Hybrid) -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-r from-white via-[#FAFDFE] to-[#EAF2FA] border-b border-slate-200/60">
+        <!-- Pencahayaan Studio Halus Full-Width -->
+        <div class="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_80%_48%,rgba(224,242,254,0.35),transparent_72%)]" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
                 <!-- Kiri: Konten Hero -->
                 <div class="lg:col-span-6 relative z-20 space-y-5">
                     <!-- Badge Atas -->
@@ -62,52 +62,22 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Platform Melingkar Utuh + Cahaya Biru Depan-Bawah + Dua Toyota Innova Zenix + 4 Callout -->
+                <!-- Kanan: Platform Melingkar Utuh + Dua Toyota Innova Zenix (Putih & Gelap) + 4 Callout Persis Referensi -->
                 <div class="lg:col-span-6 relative" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[660px] aspect-[16/11] flex items-end justify-center">
-                        <!-- Foto Studio Dua Unit di Atas Platform Melingkar (Diperbesar Proporsional & Menyatu Penuh Tanpa Kotak) -->
-                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=3"
-                             alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar"
+                    <div class="relative mx-auto w-full max-w-[680px] aspect-[16/9] flex items-center justify-center">
+                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=4"
+                             alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar — Luxury MPV Premium, Kabin Luas 7-Seater, Performa dan Efisiensi Tinggi"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="w-full h-full object-contain object-bottom scale-[1.16] origin-bottom brightness-[1.06] contrast-[1.05] mix-blend-multiply select-none"
-                             style="-webkit-mask-image: radial-gradient(ellipse 86% 82% at 50% 60%, #000 58%, transparent 97%); mask-image: radial-gradient(ellipse 86% 82% at 50% 60%, #000 58%, transparent 97%);">
-
-                        <!-- 4 Callout Pill (2 di Atas Mobil Kiri, 2 di Atas Mobil Kanan) -->
-                        <div class="hidden sm:block absolute top-[4%] left-[7%] z-20 space-y-2.5">
-                            <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/60 shadow-lg shadow-slate-900/6 text-xs font-semibold text-slate-800 select-none">
-                                <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-                                <span>Toyota Innova Zenix (Hybrid)</span>
-                            </div>
-                            <div class="flex">
-                                <div class="ml-8 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/60 shadow-lg shadow-slate-900/6 text-xs font-semibold text-slate-800 select-none">
-                                    <svg class="w-3.5 h-3.5 text-sky-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 9l10 13L22 9 12 2zm0 3.2L17.8 9 12 16.9 6.2 9 12 5.2z"/></svg>
-                                    <span>Luxury MPV Premium</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="hidden sm:block absolute top-[4%] right-[5%] z-20 space-y-2.5">
-                            <div class="flex justify-start">
-                                <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/60 shadow-lg shadow-slate-900/6 text-xs font-semibold text-slate-800 select-none">
-                                    <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M5 13h14v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H8v1a1 1 0 01-1 1H6a1 1 0 01-1-1v-4z"/></svg>
-                                    <span>Kabin Luas 7-Seater</span>
-                                </div>
-                            </div>
-                            <div class="ml-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200/60 shadow-lg shadow-slate-900/6 text-xs font-semibold text-slate-800 select-none">
-                                <svg class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <span>Performa &amp; Efisiensi Tinggi</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Callout Ringkas Mobile -->
-                    <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-3">
-                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Toyota Innova Zenix (Hybrid)</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Luxury MPV Premium</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Kabin Luas 7-Seater</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-semibold text-slate-700">Performa &amp; Efisiensi Tinggi</span>
+                             class="w-full h-full object-contain scale-[1.06] select-none"
+                             style="-webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 52%, #000 66%, transparent 98%); mask-image: radial-gradient(ellipse 90% 88% at 50% 52%, #000 66%, transparent 98%);">
+                        <ul class="sr-only">
+                            <li>Toyota Innova Zenix (Hybrid)</li>
+                            <li>Luxury MPV Premium</li>
+                            <li>Kabin Luas 7-Seater</li>
+                            <li>Performa &amp; Efisiensi Tinggi</li>
+                        </ul>
                     </div>
                 </div>
             </div>
