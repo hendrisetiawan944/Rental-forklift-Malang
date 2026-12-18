@@ -592,27 +592,87 @@
         ];
         $activeTrip = $tripRoutes[0];
     @endphp
-    <section id="trip-planner" class="bg-white border-b border-slate-200/80 py-16 lg:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="trip-planner" class="relative overflow-hidden bg-white border-b border-slate-200/80 py-16 lg:py-20">
+        <!-- Latar Peta Rute Malang - Batu - Selecta (Vektor Ringan Menyatu Lembut ke Putih) -->
+        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[560px] lg:w-[680px] h-[380px] opacity-85" aria-hidden="true">
+            <svg class="w-full h-full" viewBox="0 0 680 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Area Hijau Pegunungan Samar -->
+                <path d="M120 0 C180 60 220 140 160 210 C110 265 40 240 0 180 L0 0 Z" fill="#ECFDF5" fill-opacity="0.7"/>
+                <path d="M510 190 C570 170 640 200 680 260 L680 380 L530 380 C490 320 470 230 510 190 Z" fill="#ECFDF5" fill-opacity="0.65"/>
+                <path d="M230 15 C300 40 340 105 280 155 C230 190 165 160 155 95 C148 52 185 0 230 15 Z" fill="#F0FDF4" fill-opacity="0.8"/>
+
+                <!-- Jaringan Jalan Samar -->
+                <path d="M120 90 Q240 110 340 70 T540 90 T680 60" stroke="#E2E8F0" stroke-width="1.5"/>
+                <path d="M180 210 Q320 190 420 240 T660 230" stroke="#E2E8F0" stroke-width="1.5"/>
+                <path d="M480 0 Q460 120 495 210 T460 360" stroke="#CBD5E1" stroke-width="1.8"/>
+                <path d="M350 0 Q380 95 430 165 T540 350" stroke="#E2E8F0" stroke-width="1.4"/>
+                <path d="M565 0 Q555 95 520 175 T580 370" stroke="#E2E8F0" stroke-width="1.4"/>
+
+                <!-- Jalur Rute Utama Biru: Kota Malang -> Selecta -> Batu -->
+                <path d="M475 196 C460 178 446 168 446 150 C446 132 426 118 408 110 C390 102 372 95 366 82 C360 70 382 62 396 52"
+                      stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+                <path d="M475 196 C460 178 446 168 446 150 C446 132 426 118 408 110 C390 102 372 95 366 82 C360 70 382 62 396 52"
+                      stroke="#93C5FD" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Pin Batu -->
+                <circle cx="396" cy="48" r="7" fill="#2563EB"/>
+                <circle cx="396" cy="48" r="2.8" fill="#FFFFFF"/>
+                <text x="396" y="34" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Batu</text>
+
+                <!-- Titik Selecta & Jatim Park -->
+                <circle cx="372" cy="108" r="3.5" fill="#64748B"/>
+                <text x="362" y="112" text-anchor="end" fill="#64748B" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Selecta</text>
+
+                <circle cx="486" cy="68" r="3.5" fill="#64748B"/>
+                <text x="495" y="72" fill="#64748B" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Jatim Park</text>
+
+                <!-- Pin Kota Malang -->
+                <circle cx="475" cy="196" r="7" fill="#2563EB"/>
+                <circle cx="475" cy="196" r="2.8" fill="#FFFFFF"/>
+                <text x="488" y="188" fill="#1E293B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Kota Malang</text>
+
+                <!-- Label Route: Malang - Batu -->
+                <rect x="488" y="128" width="114" height="22" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <text x="545" y="143" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Route: Malang – Batu</text>
+
+                <!-- Gunung Bromo (Kanan Bawah) -->
+                <path d="M622 252 L630 240 L638 252 Z" fill="#16A34A" fill-opacity="0.7"/>
+                <text x="630" y="266" text-anchor="middle" fill="#475569" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Gunung Bromo</text>
+
+                <!-- Kompas Minimalis Kanan Atas -->
+                <g transform="translate(625, 42)">
+                    <circle cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1" stroke-width="1"/>
+                    <path d="M0 -11 L3.5 0 L0 11 L-3.5 0 Z" fill="#64748B"/>
+                    <path d="M-11 0 L0 -3.5 L11 0 L0 3.5 Z" fill="#94A3B8"/>
+                    <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
+                </g>
+            </svg>
+            <!-- Gradasi Putih Menyatu Halus ke Kiri & Bawah -->
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/35 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-gsap="reveal-section">
-                <div class="max-w-xl">
-                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                <div class="max-w-lg">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
+                        <svg class="w-3 h-3 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                         INTERACTIVE TRIP PLANNER
                     </span>
-                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-slate-900 tracking-tight mt-2.5 leading-snug">
+                    <h2 class="text-2xl sm:text-[1.95rem] font-extrabold text-slate-900 tracking-tight mt-2.5 leading-tight">
                         Rekomendasi Rute &amp; <span class="text-blue-600">Estimasi Wisata Malang</span>
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed">
                         Pilih destinasi wisata populer Anda untuk melihat rekomendasi armada terbaik, estimasi jarak PP, konsumsi BBM, dan biaya sewa 1 hari.
                     </p>
                 </div>
 
                 <!-- Tombol Pill Rute Interaktif -->
-                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs" id="trip-route-tabs">
+                <div class="inline-flex flex-wrap items-center gap-1.5 p-2 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/85 shadow-sm max-w-xl" id="trip-route-tabs">
                     @foreach($tripRoutes as $idx => $routeItem)
                         <button type="button"
                                 data-trip-key="{{ $routeItem['key'] }}"
-                                class="trip-route-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap {{ $idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-blue-600 hover:bg-white' }}">
+                                class="trip-route-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap {{ $idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50' }}">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             <span>{{ $routeItem['tab'] }}</span>
                         </button>
@@ -621,34 +681,28 @@
             </div>
 
             <!-- Kartu Detail Rute -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
                  id="trip-planner-card"
                  data-routes='@json($tripRoutes)'>
-                <!-- Kolom Kiri: Ilustrasi Mobil & Rekomendasi Armada -->
-                <div class="lg:col-span-5 bg-gradient-to-br from-[#F0F7FF] via-[#F7FBFF] to-[#E6F1FF] p-6 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/70">
-                    <div class="flex items-center justify-between gap-2">
-                        <span id="trip-terrain-badge" class="px-2.5 py-1 rounded-lg bg-white/90 border border-blue-100 text-[10px] font-bold text-blue-700 uppercase tracking-wide shadow-2xs">
-                            {{ $activeTrip['terrain_badge'] }}
+                <!-- Kolom Kiri: Foto Asli Unit Armada dari Database + Badge Medan + Nama Unit -->
+                <div class="lg:col-span-5 bg-white flex flex-col border-b lg:border-b-0 lg:border-r border-slate-100">
+                    <div class="relative w-full h-60 sm:h-64 lg:flex-1 lg:min-h-[260px] bg-gradient-to-br from-slate-50/90 via-white to-blue-50/40 flex items-center justify-center overflow-hidden p-4">
+                        <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10.5px] font-bold text-slate-700 uppercase tracking-wide">
+                            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 3-4 5 7H3z"/></svg>
+                            <span id="trip-terrain-badge">{{ $activeTrip['terrain_badge'] }}</span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            Tersedia Hari Ini
-                        </span>
-                    </div>
 
-                    <!-- Foto Asli Unit Armada Rekomendasi (Dinamis per Rute) -->
-                    <div class="my-5 flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white/85 border border-white/90 p-3 shadow-2xs overflow-hidden">
                         <img id="trip-unit-image"
                              src="{{ $activeTrip['image_url'] }}"
                              alt="{{ $activeTrip['unit_name'] }}"
                              loading="lazy"
                              decoding="async"
                              onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
-                             class="w-full h-full object-contain transition duration-300">
+                             class="w-full h-full object-contain object-center transition duration-300">
                     </div>
 
-                    <div>
-                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">REKOMENDASI ARMADA TERBAIK</span>
+                    <div class="px-6 py-5 bg-white border-t border-slate-100">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">REKOMENDASI ARMADA TERBAIK</span>
                         <p id="trip-unit-name" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-0.5">
                             {{ $activeTrip['unit_name'] }}
                         </p>
@@ -658,8 +712,9 @@
                 <!-- Kolom Kanan: Detail Rute, Destinasi, 3 Kotak Estimasi & Tombol Aksi -->
                 <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                     <div>
-                        <span id="trip-route-badge" class="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-1.5">
-                            {{ $activeTrip['route_badge'] }}
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10.5px] font-bold uppercase tracking-wider text-blue-700 mb-3">
+                            <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span id="trip-route-badge">{{ $activeTrip['route_badge'] }}</span>
                         </span>
                         <h3 id="trip-route-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                             {{ $activeTrip['title'] }}
@@ -678,32 +733,41 @@
                             @endforeach
                         </div>
 
-                        <!-- 3 Kotak Estimasi -->
+                        <!-- 3 Kotak Estimasi dengan Ikon -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
-                            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
-                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI JARAK PP</span>
-                                <span id="trip-est-distance" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1">{{ $activeTrip['distance'] }}</span>
+                            <div class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI JARAK PP</span>
+                                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                                </div>
+                                <span id="trip-est-distance" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1.5">{{ $activeTrip['distance'] }}</span>
                             </div>
-                            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
-                                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI BBM</span>
-                                <span id="trip-est-fuel" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1">{{ $activeTrip['fuel'] }}</span>
+                            <div class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ESTIMASI BBM</span>
+                                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <span id="trip-est-fuel" class="block text-sm sm:text-base font-extrabold text-slate-900 mt-1.5">{{ $activeTrip['fuel'] }}</span>
                             </div>
-                            <div class="rounded-xl bg-blue-50/60 border border-blue-100 p-3.5">
-                                <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-600/80">ESTIMASI SEWA 1 HARI</span>
-                                <span id="trip-est-price" class="block text-sm sm:text-base font-extrabold text-blue-600 mt-1">Rp {{ number_format($activeTrip['price_day'], 0, ',', '.') }}</span>
+                            <div class="rounded-xl bg-blue-50/55 border border-blue-100 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600/80">ESTIMASI SEWA 1 HARI</span>
+                                    <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                </div>
+                                <span id="trip-est-price" class="block text-sm sm:text-base font-extrabold text-blue-600 mt-1.5">Rp {{ number_format($activeTrip['price_day'], 0, ',', '.') }}</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
                         <button type="button" id="trip-btn-rent"
-                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/20 transition cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span>Sewa Sekarang</span>
                         </button>
                         <button type="button" id="trip-btn-study"
                                 class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 hover:text-blue-600 text-xs sm:text-sm font-bold transition cursor-pointer">
-                            <span>Lihat Studi Kasus</span>
+                            <span>Lihat Detail Unit</span>
                         </button>
                     </div>
                 </div>
