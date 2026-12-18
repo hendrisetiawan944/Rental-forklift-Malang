@@ -33,11 +33,25 @@
             "dest": "/public/storage/$1"
         },
         {
+            "src": "/favicon-32x32.png",
+            "headers": {
+                "cache-control": "public, max-age=86400"
+            },
+            "dest": "/public/favicon-32x32.png"
+        },
+        {
             "src": "/favicon.png",
             "headers": {
                 "cache-control": "public, max-age=86400"
             },
             "dest": "/public/favicon.png"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "headers": {
+                "cache-control": "public, max-age=86400"
+            },
+            "dest": "/public/apple-touch-icon.png"
         },
         {
             "src": "/favicon.ico",
