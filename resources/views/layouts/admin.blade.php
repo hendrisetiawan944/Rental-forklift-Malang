@@ -22,12 +22,10 @@
                class="fixed top-0 left-0 z-50 w-64 h-screen bg-[#0F172A] text-slate-300 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:transition-none border-r border-slate-800/80 select-none">
             <!-- Brand Header -->
             <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80 shrink-0">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-full border-2 border-blue-500 bg-blue-600/15 text-blue-400 flex items-center justify-center shrink-0">
-                        @include('partials.brand-icon', ['class' => 'w-5 h-5'])
-                    </div>
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
+                    @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                     <div class="leading-tight min-w-0">
-                        <span class="block text-sm font-extrabold text-white tracking-tight truncate">RENTAL MOBIL</span>
+                        <span class="block text-[13px] font-extrabold text-white tracking-tight truncate uppercase">RENTAL MOBIL MALANG</span>
                         <span class="block text-[10px] text-slate-400 font-medium truncate">Admin Panel &bull; Konten &amp; Publikasi</span>
                     </div>
                 </a>

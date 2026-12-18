@@ -17,17 +17,16 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/70">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div class="flex items-center justify-between h-[76px] gap-4">
-                <!-- Logo Brand Resmi (Kiri) -->
+                <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center shrink-0 group" aria-label="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif">
-                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}"
-                             alt="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif"
-                             width="334"
-                             height="62"
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif">
+                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
+                             alt="Logo RENTAL MOBIL MALANG"
+                             width="256"
+                             height="284"
                              decoding="async"
-                             onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
-                             class="h-10 sm:h-11 w-auto object-contain select-none">
-                        <span class="hidden leading-tight">
+                             class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
+                        <span class="leading-tight">
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </span>
@@ -143,12 +142,10 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <!-- Kolom 1: Rental Mobil Malang -->
                 <div class="md:col-span-5 space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full border-2 border-blue-500 text-blue-400 flex items-center justify-center shrink-0">
-                            @include('partials.brand-icon', ['class' => 'w-4 h-4'])
-                        </div>
+                    <div class="flex items-center gap-3">
+                        @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                         <div>
-                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">Rental Mobil Malang</span>
+                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] text-blue-400 font-medium">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </div>

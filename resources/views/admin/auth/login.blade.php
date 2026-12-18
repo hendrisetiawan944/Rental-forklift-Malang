@@ -21,11 +21,9 @@
             <div class="h-1 w-full bg-blue-600"></div>
             <div class="p-7 text-center space-y-5">
                 <div class="inline-flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-full border-2 border-blue-600 bg-blue-50/70 text-blue-600 flex items-center justify-center shadow-xs shrink-0">
-                        @include('partials.brand-icon', ['class' => 'w-6 h-6'])
-                    </div>
+                    @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0'])
                     <div class="text-left leading-tight">
-                        <span class="block text-base font-extrabold text-slate-900 tracking-tight">Rental Mobil Malang</span>
+                        <span class="block text-base font-extrabold text-slate-900 tracking-tight uppercase">RENTAL MOBIL MALANG</span>
                         <span class="block text-xs font-semibold text-blue-600">Panel Administrator</span>
                     </div>
                 </div>
@@ -50,14 +48,12 @@
         <div class="h-1 w-full bg-blue-600"></div>
 
         <div class="p-6 sm:p-8">
-            <!-- Badge Logo Setir & Identitas -->
+            <!-- Badge Logo Emblem & Identitas -->
             <div class="pb-5 mb-6 border-b border-slate-100">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-full border-2 border-blue-600 bg-blue-50/40 text-blue-600 group-hover:bg-blue-50 flex items-center justify-center transition shrink-0">
-                        @include('partials.brand-icon', ['class' => 'w-5 h-5'])
-                    </div>
+                    @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0 group-hover:scale-103 transition'])
                     <div class="leading-tight">
-                        <span class="block text-[15px] font-extrabold text-slate-900 tracking-tight">Rental Mobil Malang</span>
+                        <span class="block text-[15px] font-extrabold text-slate-900 tracking-tight uppercase">RENTAL MOBIL MALANG</span>
                         <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-600 mt-0.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
                             Panel Administrator
