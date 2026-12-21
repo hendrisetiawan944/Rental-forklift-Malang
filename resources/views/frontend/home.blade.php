@@ -1040,82 +1040,158 @@
     </section>
 
     <!-- 5. SECTION HUBUNGI KAMI -->
-    <section id="hubungi-kami" class="bg-white py-16 lg:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl mx-auto" data-gsap="reveal-section">
-                <div class="mb-7 text-center">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600">Diskusi &amp; Konsultasi</span>
-                    <h2 class="text-2xl sm:text-[1.75rem] font-extrabold text-slate-900 tracking-tight mt-1">Hubungi Kami</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                        Punya pertanyaan seputar studi kasus mobil atau edukasi otomotif? Kirimkan pesan Anda di bawah ini.
+    <section id="hubungi-kami" class="bg-gradient-to-b from-slate-50/60 via-white to-slate-50/70 py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-gsap="reveal-section">
+                <!-- Kolom Kiri: Info & 3 Kartu Fitur -->
+                <div class="lg:col-span-6 lg:pt-2">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/85 border border-blue-200/70 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        KONSULTASI SEWA MOBIL
+                    </span>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-4 leading-tight">
+                        Hubungi Kami
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed max-w-lg">
+                        Punya pertanyaan seputar sewa mobil atau layanan rental kami? Kirimkan pesan Anda di bawah ini.
                     </p>
+
+                    <div class="mt-8 space-y-3.5">
+                        <!-- Kartu 1: Konsultasi Sewa Mobil -->
+                        <div class="flex items-center gap-4 rounded-2xl bg-white border border-slate-200/85 px-5 py-4 shadow-2xs transition hover:border-blue-200/80 hover:shadow-xs">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0a2 2 0 00-2 2v4a1 1 0 001 1h1a1 1 0 001-1v-1h10v1a1 1 0 001 1h1a1 1 0 001-1v-4a2 2 0 00-2-2"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Konsultasi Sewa Mobil</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Pilihan unit kendaraan dan paket sewa sesuai kebutuhan Anda.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Respon Cepat & Tanggap -->
+                        <div class="flex items-center gap-4 rounded-2xl bg-white border border-slate-200/85 px-5 py-4 shadow-2xs transition hover:border-blue-200/80 hover:shadow-xs">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Respon Cepat &amp; Tanggap</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Tim kami siap melayani dan menjawab pertanyaan Anda dengan cepat.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 3: WhatsApp Resmi -->
+                        <a href="https://wa.me/6283866123474" target="_blank" rel="noopener"
+                           class="flex items-center gap-4 rounded-2xl bg-white border border-slate-200/85 px-5 py-4 shadow-2xs transition hover:border-emerald-200 hover:shadow-xs group">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition">WhatsApp Resmi</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Tanya jawab langsung yang mudah, praktis, dan interaktif.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Formulir Pertanyaan -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
-                    <div class="pb-4 mb-5 border-b border-slate-100 flex items-center justify-between">
-                        <div>
-                            <h3 class="text-base font-extrabold text-slate-900">Formulir Pertanyaan</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Isi data berikut agar tim edukasi kami dapat menghubungi Anda.</p>
+                <!-- Kolom Kanan: Kartu Formulir Pertanyaan -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl border border-slate-200/85 shadow-xl shadow-slate-900/5 p-6 sm:p-8">
+                        <div class="mb-6">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Formulir Pertanyaan</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Isi data berikut agar tim kami dapat menghubungi Anda.</p>
                         </div>
-                        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold">
-                            Respon Cepat
-                        </span>
-                    </div>
 
-                    @if(session('contact_success'))
-                        <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800 font-medium flex items-start gap-2.5">
-                            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span>{{ session('contact_success') }}</span>
-                        </div>
-                    @endif
-
-                    @if($errors->any())
-                        <div class="mb-5 rounded-xl bg-red-50 border border-red-200 p-4 text-xs text-red-700">
-                            <ul class="list-disc pl-4 space-y-0.5">
-                                @foreach($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
-                        @csrf
-                        @if(request('topik'))
-                            <input type="hidden" name="subject" value="{{ request('topik') }}">
+                        @if(session('contact_success'))
+                            <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800 font-medium flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>{{ session('contact_success') }}</span>
+                            </div>
                         @endif
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        @if($errors->any())
+                            <div class="mb-5 rounded-xl bg-red-50 border border-red-200 p-4 text-xs text-red-700">
+                                <ul class="list-disc pl-4 space-y-0.5">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('contact.store') }}" class="space-y-5">
+                            @csrf
+                            @if(request('topik'))
+                                <input type="hidden" name="subject" value="{{ request('topik') }}">
+                            @endif
+
+                            <!-- Field: Nama Lengkap * -->
                             <div>
-                                <label for="full_name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
-                                <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
-                                       placeholder="Contoh: Budi Santoso"
-                                       class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">
+                                <label for="full_name" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-800 mb-2">
+                                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    <span>Nama Lengkap</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    </span>
+                                    <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
+                                           placeholder="Contoh: Budi Santoso"
+                                           class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">
+                                </div>
                             </div>
 
+                            <!-- Field: Nomor WhatsApp * dengan prefix +62 -->
                             <div>
-                                <label for="whatsapp" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
-                                <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
-                                       placeholder="Contoh: 0812-3456-7890"
-                                       class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">
+                                <label for="whatsapp" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-800 mb-2">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    <span>Nomor WhatsApp</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <div class="flex items-stretch rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all duration-150">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 bg-slate-50/80 border-r border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 select-none shrink-0">
+                                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                        +62
+                                    </span>
+                                    <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
+                                           placeholder="Contoh: 0812-3456-7890"
+                                           class="w-full px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 bg-transparent outline-none">
+                                </div>
                             </div>
-                        </div>
 
-                        <div>
-                            <label for="message" class="block text-xs font-bold text-slate-700 mb-1.5">Pesan Anda</label>
-                            <textarea id="message" name="message" rows="4" required
-                                      placeholder="Tuliskan pertanyaan Anda seputar studi kasus mobil, spesifikasi teknis, atau saran topik..."
-                                      class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Mobil Malang, saya ingin berdiskusi mengenai ' . request('topik') . '.' : '') }}</textarea>
-                        </div>
+                            <!-- Field: Pesan Anda * -->
+                            <div>
+                                <label for="message" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-800 mb-2">
+                                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    <span>Pesan Anda</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <textarea id="message" name="message" rows="4" required
+                                          placeholder="Tuliskan pertanyaan Anda seputar sewa mobil, jenis unit, tarif, atau kebutuhan perjalanan Anda..."
+                                          class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Mobil Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
+                            </div>
 
-                        <div class="pt-1">
-                            <button type="submit" data-loading-text="Mengirim pesan..."
-                                    class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
-                                Kirim Pesan <span aria-hidden="true">&rarr;</span>
-                            </button>
-                        </div>
-                    </form>
+                            <div class="pt-1">
+                                <button type="submit" data-loading-text="Mengirim pesan..."
+                                        class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer">
+                                    <span>Kirim Pesan</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                                <p class="mt-3.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-slate-400 font-medium text-center">
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                    <span>Data Anda aman &amp; terjaga &bull; Kami akan segera merespons</span>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
