@@ -593,20 +593,6 @@
         $activeTrip = $tripRoutes[0];
     @endphp
     <section id="trip-planner" class="relative overflow-hidden bg-white border-b border-slate-200/80 py-16 lg:py-20">
-        <!-- Latar Peta Rute Malang - Batu - Selecta (Layer Belakang z-0, Terikat di Pojok Kanan Atas Section) -->
-        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-0 w-[460px] lg:w-[560px] xl:w-[640px] h-[430px] lg:h-[490px] overflow-hidden opacity-90" aria-hidden="true">
-            <img src="{{ asset('images/map-malang-batu.jpg') }}"
-                 alt=""
-                 loading="lazy"
-                 decoding="async"
-                 class="w-full h-full object-contain object-right-top select-none"
-                 style="-webkit-mask-image: radial-gradient(ellipse 80% 82% at 72% 40%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 66%, rgba(0,0,0,0) 100%); mask-image: radial-gradient(ellipse 80% 82% at 72% 40%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 66%, rgba(0,0,0,0) 100%);">
-            <!-- Gradasi Putih Halus di Sisi Kiri, Atas & Bawah -->
-            <div class="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
-            <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white/90 via-white/30 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/85 to-transparent"></div>
-        </div>
-
         <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-gsap="reveal-section">
                 <div class="relative z-20 max-w-lg">
@@ -717,14 +703,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <button type="button" id="trip-btn-rent"
-                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/20 transition cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <span>Sewa Sekarang</span>
-                        </button>
                         <a href="{{ $activeTrip['detail_url'] }}" id="trip-btn-study"
-                           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 hover:text-blue-600 text-xs sm:text-sm font-bold transition cursor-pointer">
+                           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/20 transition cursor-pointer">
                             <span>Lihat Detail Unit</span>
+                            <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 </div>
@@ -1504,14 +1486,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tripButtons.forEach((btn) => {
             btn.addEventListener('click', () => renderTripRoute(btn.dataset.tripKey));
-        });
-
-        document.getElementById('trip-btn-rent')?.addEventListener('click', () => {
-            const unitName = currentTrip?.unit_name || 'Armada Rekomendasi';
-            const routeTitle = currentTrip?.title || 'Wisata Malang';
-            const estPrice = formatRupiah(currentTrip?.price_day || 350000);
-            const msg = `Halo Admin Rental Mobil Malang, saya ingin booking unit *${unitName}* untuk rute *${routeTitle}* (estimasi sewa 1 hari ${estPrice}). Mohon info ketersediaannya.`;
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         });
     }
 
