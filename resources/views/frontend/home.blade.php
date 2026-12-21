@@ -538,7 +538,7 @@
                 'unit_id' => $mpvCs?->id,
                 'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
                 'image_url' => $mpvCs?->image_url ?? '/images/cars/innova-zenix.jpg',
-                'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
+                'price_day' => 350000,
                 'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
             ],
             [
@@ -570,7 +570,7 @@
                 'unit_id' => $mpvCs?->id,
                 'unit_name' => $mpvCs?->name ?? 'Toyota Avanza 2026',
                 'image_url' => $mpvCs?->image_url ?? '/images/cars/innova-zenix.jpg',
-                'price_day' => $mpvCs ? $mpvCs->rental_profile['price_self_drive'] : 350000,
+                'price_day' => 350000,
                 'detail_url' => $mpvCs ? route('case-studies.show', $mpvCs->slug) : route('case-studies.index'),
             ],
             [
@@ -593,23 +593,24 @@
         $activeTrip = $tripRoutes[0];
     @endphp
     <section id="trip-planner" class="relative overflow-hidden bg-white border-b border-slate-200/80 py-16 lg:py-20">
-        <!-- Latar Peta Rute Malang - Batu - Selecta (Menyatu Mulus ke Latar Putih di Pojok Kanan Atas) -->
-        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[500px] lg:w-[590px] xl:w-[640px] h-[450px] lg:h-[520px] overflow-hidden opacity-95" aria-hidden="true">
+        <!-- Latar Peta Rute Malang - Batu - Selecta (Proporsional & Menyatu Halus ke Latar Putih) -->
+        <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 xl:right-[max(0px,calc(50%-45rem))] w-[480px] lg:w-[600px] xl:w-[680px] h-[430px] lg:h-[490px] overflow-hidden opacity-95" aria-hidden="true">
             <img src="{{ asset('images/map-malang-batu.jpg') }}"
                  alt=""
                  loading="lazy"
                  decoding="async"
                  class="w-full h-full object-contain object-right-top select-none"
-                 style="-webkit-mask-image: radial-gradient(ellipse 84% 84% at 72% 40%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.8) 68%, rgba(0,0,0,0) 100%); mask-image: radial-gradient(ellipse 84% 84% at 72% 40%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.8) 68%, rgba(0,0,0,0) 100%);">
-            <!-- Gradasi Putih Halus di Sisi Kiri, Atas & Bawah -->
+                 style="-webkit-mask-image: radial-gradient(ellipse 78% 80% at 68% 42%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.78) 66%, rgba(0,0,0,0) 100%); mask-image: radial-gradient(ellipse 78% 80% at 68% 42%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.78) 66%, rgba(0,0,0,0) 100%);">
+            <!-- Gradasi Putih Halus di Sisi Kiri, Kanan, Atas & Bawah -->
             <div class="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-white via-white/75 to-transparent"></div>
-            <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white/90 via-white/30 to-transparent"></div>
+            <div class="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white/75 to-transparent"></div>
+            <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white/85 via-white/25 to-transparent"></div>
             <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-5 mb-8" data-gsap="reveal-section">
-                <div class="max-w-md">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-gsap="reveal-section">
+                <div class="max-w-lg">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700">
                         <svg class="w-3 h-3 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                         INTERACTIVE TRIP PLANNER
@@ -622,12 +623,12 @@
                     </p>
                 </div>
 
-                <!-- Tombol Pill Rute Interaktif (Tanpa Border Kotak Pembungkus, Sejajar 1 Baris di Desktop) -->
-                <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5" id="trip-route-tabs">
+                <!-- Tombol Pill Rute Interaktif (Rapi 2 Baris dengan Jarak Lega Seperti Referensi) -->
+                <div class="inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/92 backdrop-blur-sm border border-slate-200/70 shadow-xs max-w-[560px]" id="trip-route-tabs">
                     @foreach($tripRoutes as $idx => $routeItem)
                         <button type="button"
                                 data-trip-key="{{ $routeItem['key'] }}"
-                                class="trip-route-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap {{ $idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'bg-white/80 backdrop-blur-xs text-slate-600 hover:text-blue-600 hover:bg-white' }}">
+                                class="trip-route-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap {{ $idx === 0 ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50/90' }}">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             <span>{{ $routeItem['tab'] }}</span>
                         </button>
@@ -639,11 +640,11 @@
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
                  id="trip-planner-card"
                  data-routes='@json($tripRoutes)'>
-                <!-- Kolom Kiri: Foto Asli Unit Armada dari Database + Badge Medan + Nama Unit -->
+                <!-- Kolom Kiri: Foto Asli Unit Armada dari Database + Badge Medan Kontras Tegas + Nama Unit -->
                 <div class="lg:col-span-5 bg-white flex flex-col border-b lg:border-b-0 lg:border-r border-slate-100">
-                    <div class="relative w-full h-60 sm:h-64 lg:flex-1 lg:min-h-[260px] bg-gradient-to-br from-slate-50/90 via-white to-blue-50/40 flex items-center justify-center overflow-hidden p-4">
-                        <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10.5px] font-bold text-slate-700 uppercase tracking-wide">
-                            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 3-4 5 7H3z"/></svg>
+                    <div class="relative w-full h-64 sm:h-68 lg:flex-1 lg:min-h-[270px] bg-gradient-to-br from-slate-100/90 via-slate-50/80 to-blue-50/45 flex items-center justify-center overflow-hidden pt-12 pb-4 px-5">
+                        <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/85 backdrop-blur-sm border border-slate-700/60 shadow-sm text-[10.5px] font-bold text-white uppercase tracking-wide">
+                            <svg class="w-3.5 h-3.5 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 3-4 5 7H3z"/></svg>
                             <span id="trip-terrain-badge">{{ $activeTrip['terrain_badge'] }}</span>
                         </span>
 
@@ -1463,11 +1464,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.classList.toggle('bg-blue-600', active);
                 btn.classList.toggle('text-white', active);
                 btn.classList.toggle('shadow-xs', active);
-                btn.classList.toggle('bg-white/80', !active);
-                btn.classList.toggle('backdrop-blur-xs', !active);
                 btn.classList.toggle('text-slate-600', !active);
                 btn.classList.toggle('hover:text-blue-600', !active);
-                btn.classList.toggle('hover:bg-white', !active);
+                btn.classList.toggle('hover:bg-slate-50/90', !active);
             });
 
             const setTxt = (id, val) => {
