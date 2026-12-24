@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Support\PublicCache;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -15,10 +17,6 @@ class TaxonomyController extends Controller
 {
     public function index(): View
     {
-<<<<<<< HEAD
-        $categories = Category::withCount(['caseStudies', 'posts'])->orderBy('name')->get();
-        $tags = Tag::withCount(['caseStudies', 'posts'])->orderBy('name')->get();
-=======
         $categories = collect();
         $tags = collect();
 
@@ -31,22 +29,10 @@ class TaxonomyController extends Controller
                     $catQuery->orderBy('id');
                 }
 
-                $counts = [];
-                if (
-                    Schema::hasTable('forklift_case_studies')
-                    && Schema::hasColumn('forklift_case_studies', 'category_id')
-                ) {
-                    $counts[] = 'caseStudies';
+                if (Schema::hasTable('posts') && Schema::hasColumn('posts', 'category_id')) {
+                    $catQuery->withCount('posts');
                 }
-                if (
-                    Schema::hasTable('posts')
-                    && Schema::hasColumn('posts', 'category_id')
-                ) {
-                    $counts[] = 'posts';
-                }
-                if ($counts !== []) {
-                    $catQuery->withCount($counts);
-                }
+
                 $categories = $catQuery->get();
             }
         } catch (QueryException|\Throwable) {
@@ -62,38 +48,31 @@ class TaxonomyController extends Controller
                     $tagQuery->orderBy('id');
                 }
 
-                $counts = [];
-                if (
-                    Schema::hasTable('forklift_case_study_tag')
-                    && Schema::hasTable('forklift_case_studies')
-                    && Schema::hasColumn('forklift_case_study_tag', 'tag_id')
-                    && Schema::hasColumn('forklift_case_study_tag', 'forklift_case_study_id')
-                ) {
-                    $counts[] = 'caseStudies';
-                }
                 if (
                     Schema::hasTable('post_tag')
                     && Schema::hasTable('posts')
                     && Schema::hasColumn('post_tag', 'tag_id')
                     && Schema::hasColumn('post_tag', 'post_id')
                 ) {
-                    $counts[] = 'posts';
+                    $tagQuery->withCount('posts');
                 }
-                if ($counts !== []) {
-                    $tagQuery->withCount($counts);
-                }
+
                 $tags = $tagQuery->get();
             }
         } catch (QueryException|\Throwable) {
             $tags = collect();
         }
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
         return view('admin.taxonomy.index', compact('categories', 'tags'));
     }
 
     public function storeCategory(Request $request): RedirectResponse
     {
+        if (! Schema::hasTable('categories')) {
+            return redirect()->route('admin.taxonomy.index')
+                ->with('error', 'Tabel categories belum tersedia pada database ini. Gunakan Tag untuk pengelompokan konten.');
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'type' => ['required', 'in:case_study,post,all'],
@@ -118,8 +97,14 @@ class TaxonomyController extends Controller
             ->with('success', 'Kategori "' . $validated['name'] . '" berhasil ditambahkan.');
     }
 
-    public function updateCategory(Request $request, Category $category): RedirectResponse
+    public function updateCategory(Request $request, int $category): RedirectResponse
     {
+        if (! Schema::hasTable('categories')) {
+            return redirect()->route('admin.taxonomy.index')
+                ->with('error', 'Tabel categories belum tersedia pada database ini.');
+        }
+
+        $record = Category::findOrFail($category);
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'type' => ['required', 'in:case_study,post,all'],
@@ -127,9 +112,9 @@ class TaxonomyController extends Controller
             'color' => ['nullable', 'string', 'max:30'],
         ]);
 
-        $category->update([
+        $record->update([
             'name' => $validated['name'],
-            'slug' => $this->uniqueCategorySlug($validated['name'], $category->id),
+            'slug' => $this->uniqueCategorySlug($validated['name'], $record->id),
             'type' => $validated['type'],
             'description' => $validated['description'] ?? null,
             'color' => $validated['color'] ?? 'blue',
@@ -137,13 +122,19 @@ class TaxonomyController extends Controller
         PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
-            ->with('success', 'Kategori "' . $category->name . '" berhasil diperbarui.');
+            ->with('success', 'Kategori "' . $record->name . '" berhasil diperbarui.');
     }
 
-    public function destroyCategory(Category $category): RedirectResponse
+    public function destroyCategory(int $category): RedirectResponse
     {
-        $name = $category->name;
-        $category->delete();
+        if (! Schema::hasTable('categories')) {
+            return redirect()->route('admin.taxonomy.index')
+                ->with('error', 'Tabel categories belum tersedia pada database ini.');
+        }
+
+        $record = Category::findOrFail($category);
+        $name = $record->name;
+        $record->delete();
         PublicCache::flushTaxonomy();
 
         return redirect()->route('admin.taxonomy.index')
@@ -152,6 +143,11 @@ class TaxonomyController extends Controller
 
     public function storeTag(Request $request): RedirectResponse
     {
+        if (! Schema::hasTable('tags')) {
+            return redirect()->route('admin.taxonomy.index')
+                ->with('error', 'Tabel tags belum tersedia pada database ini.');
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:80'],
         ], [

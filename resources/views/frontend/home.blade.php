@@ -790,13 +790,8 @@
                             </div>
 
                             <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-<<<<<<< HEAD
                                 <div class="text-xs text-slate-400">
-                                    <span class="font-bold text-[#F1F5F9]">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Mobil Malang' }}</span>
-=======
-                                <div class="text-xs text-slate-500">
-                                    <span class="font-bold text-slate-800">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Forklift Malang' }}</span>
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
+                                    <span class="font-bold text-[#F1F5F9]">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Forklift Malang' }}</span>
                                     <span class="mx-1.5 text-slate-300">&bull;</span>
                                     <span>{{ $featuredNews->read_time ?: 4 }} menit baca</span>
                                 </div>
@@ -1181,11 +1176,7 @@
                                 </label>
                                 <textarea id="message" name="message" rows="4" required
                                           placeholder="Tuliskan pertanyaan Anda seputar sewa mobil, jenis unit, tarif, atau kebutuhan perjalanan Anda..."
-<<<<<<< HEAD
-                                          class="w-full rounded-xl border border-slate-700 bg-[#1E293B] px-3.5 py-3 text-sm text-white placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Mobil Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
-=======
-                                          class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Forklift Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
+                                          class="w-full rounded-xl border border-slate-700 bg-[#1E293B] px-3.5 py-3 text-sm text-white placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Forklift Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
                             </div>
 
                             <div class="pt-1">

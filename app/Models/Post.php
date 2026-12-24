@@ -125,8 +125,6 @@ class Post extends Model
         return $this->type === 'news' ? 'Berita' : 'Artikel';
     }
 
-<<<<<<< HEAD
-=======
     public function getCategoryLabelAttribute(): string
     {
         if ($this->relationLoaded('category') && $this->getRelation('category')) {
@@ -190,8 +188,6 @@ class Post extends Model
 
         return is_string($val) && trim($val) !== '' ? trim($val) : null;
     }
-
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
     public function getImageUrlAttribute(): string
     {
         $fallback = '/images/posts/malang-road.jpg';
