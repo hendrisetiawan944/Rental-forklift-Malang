@@ -119,8 +119,8 @@
                                 <p class="text-slate-400">{{ number_format($post->views_count, 0, ',', '.') }} pembaca</p>
                             </td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $post->status === 'published' ? 'bg-emerald-600 text-emerald-700 border border-emerald-500/70' : 'bg-amber-50 text-amber-700 border border-amber-200/70' }}">
-                                    <span class="w-1.5 h-1.5 rounded-full {{ $post->status === 'published' ? 'bg-emerald-6000' : 'bg-amber-500' }}"></span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $post->status === 'published' ? 'bg-amber-500 text-[#090E1A] border border-amber-400/80' : 'bg-slate-700 text-slate-200 border border-slate-600' }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $post->status === 'published' ? 'bg-[#090E1A]' : 'bg-amber-400' }}"></span>
                                     {{ $post->status === 'published' ? 'Terbit' : 'Draft' }}
                                 </span>
                                 @if($post->show_on_home)

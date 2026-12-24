@@ -218,7 +218,7 @@
                                     {{ optional($post->published_at ?? $post->updated_at)->translatedFormat('d M Y') }}
                                 </td>
                                 <td class="py-3 pl-3 text-right whitespace-nowrap">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $post->status === 'published' ? 'bg-emerald-100 text-white' : 'bg-amber-100 text-amber-800' }}">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $post->status === 'published' ? 'bg-amber-500 text-[#090E1A]' : 'bg-slate-700 text-slate-200' }}">
                                         {{ $post->status === 'published' ? 'Terbit' : 'Draft' }}
                                     </span>
                                 </td>
