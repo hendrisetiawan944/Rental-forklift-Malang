@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SchemaInspectable;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,12 +15,19 @@ use Illuminate\Support\Str;
 class Post extends Model
 {
     use HasFactory;
+    use SchemaInspectable;
 
     public const DB_MEDIA_MARKER = '__db_media__';
 
     public static function lightweightImageSelect(): Expression
     {
-        return DB::raw("CASE WHEN featured_image LIKE 'data:image/%' THEN '__db_media__' ELSE featured_image END as featured_image");
+        $col = static::firstExistingColumn(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']);
+
+        if ($col === null) {
+            return DB::raw('NULL as featured_image');
+        }
+
+        return DB::raw("CASE WHEN {$col} LIKE 'data:image/%' THEN '__db_media__' ELSE {$col} END as featured_image");
     }
 
     protected $fillable = [
