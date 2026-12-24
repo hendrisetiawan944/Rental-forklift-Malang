@@ -2,21 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CarCaseStudy;
+use App\Models\ForkliftCaseStudy;
+use App\Models\ForkliftUnit;
 use App\Models\Post;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Schema;
 
 class MediaController extends Controller
 {
     public function caseStudy(Request $request, int $id): Response|RedirectResponse
     {
-        $record = CarCaseStudy::select(['id', 'featured_image', 'updated_at'])->find($id);
+        $record = null;
+        try {
+            if (Schema::hasTable('forklift_case_studies')) {
+                $record = ForkliftCaseStudy::query()->find($id);
+            } elseif (Schema::hasTable('forklift_units')) {
+                $record = ForkliftUnit::query()->with('images')->find($id);
+            }
+        } catch (\Throwable) {
+            $record = null;
+        }
 
         return $this->serveImage(
             $request,
-            $record?->featured_image,
+            $record?->raw_image,
             '/images/fallback-car.svg',
             'cs:' . $id . ':' . ($record?->updated_at?->timestamp ?? 0)
         );
@@ -24,11 +35,18 @@ class MediaController extends Controller
 
     public function post(Request $request, int $id): Response|RedirectResponse
     {
-        $record = Post::select(['id', 'featured_image', 'updated_at'])->find($id);
+        $record = null;
+        try {
+            if (Schema::hasTable('posts')) {
+                $record = Post::query()->find($id);
+            }
+        } catch (\Throwable) {
+            $record = null;
+        }
 
         return $this->serveImage(
             $request,
-            $record?->featured_image,
+            $record?->raw_image,
             '/images/posts/malang-road.jpg',
             'post:' . $id . ':' . ($record?->updated_at?->timestamp ?? 0)
         );

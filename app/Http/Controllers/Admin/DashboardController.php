@@ -4,44 +4,39 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Contact;
 use App\Models\ContactMessage;
-<<<<<<< HEAD
-=======
 use App\Models\ForkliftCaseStudy;
 use App\Models\ForkliftUnit;
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 use App\Models\PageView;
 use App\Models\Post;
 use App\Models\Tag;
 use Carbon\Carbon;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function index(Request $request): View
     {
-        $range = $request->query('range', '30d');
+        $range = (string) $request->query('range', '30d');
         $analytics = $this->buildTrafficAnalytics($range);
 
-        // Agregasi tunggal per tabel untuk meminimalkan round-trip ke TiDB Cloud / MySQL
-<<<<<<< HEAD
-        $csAgg = CarCaseStudy::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as published,
-            COALESCE(SUM(views_count), 0) as total_views
-        ")->first();
-=======
+        // Agregasi tunggal per tabel dengan guard Schema::hasTable & Schema::hasColumn
         $csAgg = (object) ['total' => 0, 'published' => 0, 'total_views' => 0];
         try {
             if (Schema::hasTable('forklift_case_studies')) {
-                $csAgg = ForkliftCaseStudy::selectRaw("
-                    COUNT(*) as total,
-                    SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as published,
-                    COALESCE(SUM(views_count), 0) as total_views
-                ")->first() ?? $csAgg;
+                $hasStatus = Schema::hasColumn('forklift_case_studies', 'status');
+                $hasViews = Schema::hasColumn('forklift_case_studies', 'views_count');
+                $csAgg = ForkliftCaseStudy::selectRaw(sprintf(
+                    'COUNT(*) as total, %s as published, %s as total_views',
+                    $hasStatus ? "SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END)" : 'COUNT(*)',
+                    $hasViews ? 'COALESCE(SUM(views_count), 0)' : '0'
+                ))->first() ?? $csAgg;
             } elseif (Schema::hasTable('forklift_units')) {
                 $totalUnits = ForkliftUnit::count();
                 $publishedUnits = ForkliftUnit::published()->count();
@@ -57,34 +52,81 @@ class DashboardController extends Controller
         } catch (QueryException|\Throwable) {
             // Fallback default saat tabel belum tersedia
         }
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
-        $postAgg = Post::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN type = 'news' THEN 1 ELSE 0 END) as news_count,
-            SUM(CASE WHEN type = 'article' THEN 1 ELSE 0 END) as article_count,
-            COALESCE(SUM(views_count), 0) as total_views
-        ")->first();
+        $postAgg = (object) ['total' => 0, 'news_count' => 0, 'article_count' => 0, 'total_views' => 0];
+        try {
+            if (Schema::hasTable('posts')) {
+                $hasType = Post::tableHasColumn('type');
+                $hasViews = Post::tableHasColumn('views_count');
+                $postAgg = Post::selectRaw(sprintf(
+                    'COUNT(*) as total, %s as news_count, %s as article_count, %s as total_views',
+                    $hasType ? "SUM(CASE WHEN type = 'news' THEN 1 ELSE 0 END)" : '0',
+                    $hasType ? "SUM(CASE WHEN type = 'article' THEN 1 ELSE 0 END)" : 'COUNT(*)',
+                    $hasViews ? 'COALESCE(SUM(views_count), 0)' : '0'
+                ))->first() ?? $postAgg;
+            }
+        } catch (QueryException|\Throwable) {
+            // Fallback default
+        }
 
-        $categoriesCount = Category::count();
-        $tagsCount = Tag::count();
-        $todayVisits = PageView::where('viewed_at', '>=', Carbon::today())->count();
-        $unreadMessages = ContactMessage::where('is_read', false)->count();
+        $categoriesCount = 0;
+        try {
+            if (Schema::hasTable('categories')) {
+                $categoriesCount = Category::count();
+            }
+        } catch (QueryException|\Throwable) {
+            $categoriesCount = 0;
+        }
 
-        // Pilih kolom ringkas saja (hindari LONGTEXT & featured_image)
-<<<<<<< HEAD
-        $topCaseStudies = CarCaseStudy::select(['id', 'category_id', 'name', 'slug', 'segment', 'rating', 'views_count'])
-            ->orderByDesc('views_count')
-            ->take(5)
-            ->get();
-=======
+        $tagsCount = 0;
+        try {
+            if (Schema::hasTable('tags')) {
+                $tagsCount = Tag::count();
+            }
+        } catch (QueryException|\Throwable) {
+            $tagsCount = 0;
+        }
+
+        $todayVisits = 0;
+        try {
+            if (Schema::hasTable('page_views') && Schema::hasColumn('page_views', 'viewed_at')) {
+                $todayVisits = PageView::where('viewed_at', '>=', Carbon::today())->count();
+            }
+        } catch (QueryException|\Throwable) {
+            $todayVisits = 0;
+        }
+
+        $unreadMessages = 0;
+        try {
+            if (Schema::hasTable('contacts')) {
+                $unreadMessages = Contact::tableHasColumn('is_read')
+                    ? Contact::where('is_read', false)->count()
+                    : Contact::count();
+            } elseif (Schema::hasTable('contact_messages')) {
+                $unreadMessages = ContactMessage::where('is_read', false)->count();
+            }
+        } catch (QueryException|\Throwable) {
+            $unreadMessages = 0;
+        }
+
+        // Top studi kasus / unit forklift (hindari LONGTEXT & kolom yang belum ada)
         $topCaseStudies = collect();
         try {
             if (Schema::hasTable('forklift_case_studies')) {
-                $topCaseStudies = ForkliftCaseStudy::select(['id', 'category_id', 'name', 'slug', 'segment', 'rating', 'views_count'])
-                    ->orderByDesc('views_count')
-                    ->take(5)
-                    ->get();
+                $selectCols = array_values(array_intersect(
+                    ['id', 'category_id', 'name', 'slug', 'segment', 'rating', 'views_count'],
+                    ForkliftCaseStudy::tableColumns()
+                ));
+                $query = ForkliftCaseStudy::query();
+                if ($selectCols !== []) {
+                    $query->select($selectCols);
+                }
+                if (Schema::hasColumn('forklift_case_studies', 'views_count')) {
+                    $query->orderByDesc('views_count');
+                } else {
+                    $query->orderByDesc('id');
+                }
+                $topCaseStudies = $query->take(5)->get();
             } elseif (Schema::hasTable('forklift_units')) {
                 $topCaseStudies = ForkliftUnit::query()
                     ->orderedForCatalog()
@@ -94,21 +136,26 @@ class DashboardController extends Controller
         } catch (QueryException|\Throwable) {
             $topCaseStudies = collect();
         }
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
-        $recentPosts = Post::select(['id', 'category_id', 'type', 'title', 'slug', 'status', 'views_count', 'published_at', 'updated_at'])
-            ->with('category:id,name')
-            ->orderByDesc('updated_at')
-            ->take(6)
-            ->get();
+        $recentPosts = collect();
+        try {
+            if (Schema::hasTable('posts')) {
+                $postQuery = Post::query();
+                if (Schema::hasTable('categories') && Post::tableHasColumn('category_id')) {
+                    $postQuery->with('category:id,name');
+                }
+                if (Post::tableHasColumn('updated_at')) {
+                    $postQuery->orderByDesc('updated_at');
+                } else {
+                    $postQuery->orderByDesc('id');
+                }
+                $recentPosts = $postQuery->take(6)->get();
+            }
+        } catch (QueryException|\Throwable) {
+            $recentPosts = collect();
+        }
 
         // Agregasi views per kategori tanpa N+1 query
-<<<<<<< HEAD
-        $csViewsByCat = CarCaseStudy::select('category_id', DB::raw('COALESCE(SUM(views_count), 0) as views'))
-            ->whereNotNull('category_id')
-            ->groupBy('category_id')
-            ->pluck('views', 'category_id');
-=======
         $topCategories = collect();
         try {
             if (Schema::hasTable('categories')) {
@@ -120,51 +167,44 @@ class DashboardController extends Controller
                         ->groupBy('category_id')
                         ->pluck('views', 'category_id')
                     : collect();
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
-        $postViewsByCat = Post::select('category_id', DB::raw('COALESCE(SUM(views_count), 0) as views'))
-            ->whereNotNull('category_id')
-            ->groupBy('category_id')
-            ->pluck('views', 'category_id');
+                $postViewsByCat = Schema::hasTable('posts')
+                    && Post::tableHasColumn('category_id')
+                    && Post::tableHasColumn('views_count')
+                    ? Post::select('category_id', DB::raw('COALESCE(SUM(views_count), 0) as views'))
+                        ->whereNotNull('category_id')
+                        ->groupBy('category_id')
+                        ->pluck('views', 'category_id')
+                    : collect();
 
-        $topCategories = Category::select(['id', 'name', 'slug'])
-            ->get()
-            ->map(function (Category $cat) use ($csViewsByCat, $postViewsByCat) {
-                $cat->total_views = (int) ($csViewsByCat[$cat->id] ?? 0) + (int) ($postViewsByCat[$cat->id] ?? 0);
-                return $cat;
-            })
-            ->sortByDesc('total_views')
-            ->take(6)
-            ->values();
+                $topCategories = Category::select(['id', 'name', 'slug'])
+                    ->get()
+                    ->map(function (Category $cat) use ($csViewsByCat, $postViewsByCat) {
+                        $cat->total_views = (int) ($csViewsByCat[$cat->id] ?? 0) + (int) ($postViewsByCat[$cat->id] ?? 0);
 
-        // Tag paling banyak dibaca dengan withSum & withCount (tanpa load model relasi penuh)
-<<<<<<< HEAD
-        $topTags = Tag::select(['id', 'name', 'slug'])
-            ->withCount(['caseStudies', 'posts'])
-            ->withSum('caseStudies', 'views_count')
-            ->withSum('posts', 'views_count')
-            ->get()
-            ->map(function (Tag $tag) {
-                $tag->total_views = (int) ($tag->case_studies_sum_views_count ?? 0) + (int) ($tag->posts_sum_views_count ?? 0);
-                $tag->items_count = (int) $tag->case_studies_count + (int) $tag->posts_count;
-                return $tag;
-            })
-            ->sortByDesc('total_views')
-            ->take(8)
-            ->values();
+                        return $cat;
+                    })
+                    ->sortByDesc('total_views')
+                    ->take(6)
+                    ->values();
+            }
+        } catch (QueryException|\Throwable) {
+            $topCategories = collect();
+        }
 
-        // Distribusi Segmen Studi Kasus
-        $segmentDistribution = CarCaseStudy::select('segment', DB::raw('COUNT(*) as total'), DB::raw('COALESCE(SUM(views_count), 0) as total_views'))
-            ->groupBy('segment')
-            ->orderByDesc('total_views')
-            ->get();
-=======
+        // Tag paling banyak dibaca
         $topTags = collect();
         try {
             if (Schema::hasTable('tags')) {
                 $tagQuery = Tag::select(['id', 'name', 'slug']);
-                $hasCsTag = Schema::hasTable('forklift_case_study_tag') && Schema::hasTable('forklift_case_studies');
-                $hasPostTag = Schema::hasTable('post_tag') && Schema::hasTable('posts');
+                $hasCsTag = Schema::hasTable('forklift_case_study_tag')
+                    && Schema::hasTable('forklift_case_studies')
+                    && Schema::hasColumn('forklift_case_study_tag', 'tag_id')
+                    && Schema::hasColumn('forklift_case_study_tag', 'forklift_case_study_id');
+                $hasPostTag = Schema::hasTable('post_tag')
+                    && Schema::hasTable('posts')
+                    && Schema::hasColumn('post_tag', 'tag_id')
+                    && Schema::hasColumn('post_tag', 'post_id');
 
                 if ($hasCsTag) {
                     $tagQuery->withCount('caseStudies');
@@ -183,6 +223,7 @@ class DashboardController extends Controller
                     ->map(function (Tag $tag) {
                         $tag->total_views = (int) ($tag->case_studies_sum_views_count ?? 0) + (int) ($tag->posts_sum_views_count ?? 0);
                         $tag->items_count = (int) ($tag->case_studies_count ?? 0) + (int) ($tag->posts_count ?? 0);
+
                         return $tag;
                     })
                     ->sortByDesc('total_views')
@@ -193,11 +234,18 @@ class DashboardController extends Controller
             $topTags = collect();
         }
 
-        // Distribusi Segmen Unit
+        // Distribusi Segmen Unit / Studi Kasus
         $segmentDistribution = collect();
         try {
-            if (Schema::hasTable('forklift_case_studies')) {
-                $segmentDistribution = ForkliftCaseStudy::select('segment', DB::raw('COUNT(*) as total'), DB::raw('COALESCE(SUM(views_count), 0) as total_views'))
+            if (Schema::hasTable('forklift_case_studies') && Schema::hasColumn('forklift_case_studies', 'segment')) {
+                $viewsExpr = Schema::hasColumn('forklift_case_studies', 'views_count')
+                    ? 'COALESCE(SUM(views_count), 0)'
+                    : '0';
+                $segmentDistribution = ForkliftCaseStudy::select(
+                    'segment',
+                    DB::raw('COUNT(*) as total'),
+                    DB::raw("{$viewsExpr} as total_views")
+                )
                     ->groupBy('segment')
                     ->orderByDesc('total_views')
                     ->get();
@@ -218,7 +266,6 @@ class DashboardController extends Controller
         } catch (QueryException|\Throwable) {
             $segmentDistribution = collect();
         }
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
         return view('admin.dashboard', [
             'stats' => [
@@ -247,63 +294,83 @@ class DashboardController extends Controller
 
     public function chartData(Request $request): JsonResponse
     {
-        $range = $request->query('range', '30d');
+        $range = (string) $request->query('range', '30d');
+
         return response()->json($this->buildTrafficAnalytics($range));
     }
 
     public function search(Request $request): View
     {
         $q = trim((string) $request->query('q', ''));
+        $caseStudies = collect();
+        $posts = collect();
+        $categories = collect();
+        $tags = collect();
 
-<<<<<<< HEAD
-        $caseStudies = $q !== ''
-            ? CarCaseStudy::select(['id', 'name', 'brand', 'segment', 'slug'])
-                ->where(function ($query) use ($q) {
-                    $query->where('name', 'like', "%{$q}%")
-                        ->orWhere('brand', 'like', "%{$q}%")
-                        ->orWhere('segment', 'like', "%{$q}%");
-                })
-                ->latest()->take(10)->get()
-            : collect();
-=======
         if ($q !== '') {
             try {
-                if (Schema::hasTable('forklift_units')) {
+                if (Schema::hasTable('forklift_case_studies')) {
+                    $caseStudies = ForkliftCaseStudy::select(['id', 'name', 'brand', 'segment', 'slug'])
+                        ->where(function ($query) use ($q): void {
+                            $query->where('name', 'like', "%{$q}%")
+                                ->orWhere('brand', 'like', "%{$q}%")
+                                ->orWhere('segment', 'like', "%{$q}%");
+                        })
+                        ->orderByDesc('id')
+                        ->take(10)
+                        ->get();
+                } elseif (Schema::hasTable('forklift_units')) {
                     $caseStudies = ForkliftUnit::query()
                         ->searchKeyword($q)
                         ->orderByDesc('id')
                         ->take(10)
                         ->get();
-                } elseif (Schema::hasTable('forklift_case_studies')) {
-                    $caseStudies = ForkliftCaseStudy::select(['id', 'name', 'brand', 'segment', 'slug'])
-                        ->where(function ($query) use ($q) {
-                            $query->where('name', 'like', "%{$q}%")
-                                ->orWhere('brand', 'like', "%{$q}%")
-                                ->orWhere('segment', 'like', "%{$q}%");
-                        })
-                        ->latest()->take(10)->get();
                 }
             } catch (QueryException|\Throwable) {
                 $caseStudies = collect();
             }
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
-        $posts = $q !== ''
-            ? Post::select(['id', 'title', 'type', 'status', 'slug'])
-                ->where(function ($query) use ($q) {
-                    $query->where('title', 'like', "%{$q}%")
-                        ->orWhere('excerpt', 'like', "%{$q}%");
-                })
-                ->latest()->take(10)->get()
-            : collect();
+            try {
+                if (Schema::hasTable('posts')) {
+                    $posts = Post::query()
+                        ->where(function ($query) use ($q): void {
+                            if (Post::tableHasColumn('title')) {
+                                $query->where('title', 'like', "%{$q}%");
+                            }
+                            if (Post::tableHasColumn('excerpt')) {
+                                $query->orWhere('excerpt', 'like', "%{$q}%");
+                            }
+                        })
+                        ->orderByDesc('id')
+                        ->take(10)
+                        ->get();
+                }
+            } catch (QueryException|\Throwable) {
+                $posts = collect();
+            }
 
-        $categories = $q !== ''
-            ? Category::select(['id', 'name', 'slug'])->where('name', 'like', "%{$q}%")->take(10)->get()
-            : collect();
+            try {
+                if (Schema::hasTable('categories')) {
+                    $categories = Category::select(['id', 'name', 'slug'])
+                        ->where('name', 'like', "%{$q}%")
+                        ->take(10)
+                        ->get();
+                }
+            } catch (QueryException|\Throwable) {
+                $categories = collect();
+            }
 
-        $tags = $q !== ''
-            ? Tag::select(['id', 'name', 'slug'])->where('name', 'like', "%{$q}%")->take(10)->get()
-            : collect();
+            try {
+                if (Schema::hasTable('tags')) {
+                    $tags = Tag::select(['id', 'name', 'slug'])
+                        ->where('name', 'like', "%{$q}%")
+                        ->take(10)
+                        ->get();
+                }
+            } catch (QueryException|\Throwable) {
+                $tags = collect();
+            }
+        }
 
         return view('admin.search', compact('q', 'caseStudies', 'posts', 'categories', 'tags'));
     }
@@ -346,11 +413,20 @@ class DashboardController extends Controller
                 : "DATE_FORMAT(viewed_at, '%Y-%m-%d')";
         }
 
-        // Agregasi tunggal di database untuk count per bucket + rata-rata durasi baca
-        $bucketRows = PageView::selectRaw("{$bucketExpr} as bucket, COUNT(*) as total, COALESCE(SUM(read_seconds), 0) as sum_seconds")
-            ->where('viewed_at', '>=', $start)
-            ->groupBy('bucket')
-            ->get();
+        $bucketRows = collect();
+        try {
+            if (Schema::hasTable('page_views') && Schema::hasColumn('page_views', 'viewed_at')) {
+                $readExpr = Schema::hasColumn('page_views', 'read_seconds')
+                    ? 'COALESCE(SUM(read_seconds), 0)'
+                    : '0';
+                $bucketRows = PageView::selectRaw("{$bucketExpr} as bucket, COUNT(*) as total, {$readExpr} as sum_seconds")
+                    ->where('viewed_at', '>=', $start)
+                    ->groupBy('bucket')
+                    ->get();
+            }
+        } catch (QueryException|\Throwable) {
+            $bucketRows = collect();
+        }
 
         $grouped = $bucketRows->pluck('total', 'bucket');
         $totalRows = (int) $bucketRows->sum('total');
@@ -365,7 +441,7 @@ class DashboardController extends Controller
                 $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
-                if ($count >= $peakValue) {
+                if ($count > 0 && $count >= $peakValue) {
                     $peakValue = $count;
                     $peakLabel = 'Pukul ' . $label;
                 }
@@ -378,7 +454,7 @@ class DashboardController extends Controller
                 $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
-                if ($count >= $peakValue) {
+                if ($count > 0 && $count >= $peakValue) {
                     $peakValue = $count;
                     $peakLabel = $day->translatedFormat('d F Y');
                 }
@@ -391,7 +467,7 @@ class DashboardController extends Controller
                 $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
-                if ($count >= $peakValue) {
+                if ($count > 0 && $count >= $peakValue) {
                     $peakValue = $count;
                     $peakLabel = $month->translatedFormat('F Y');
                 }
@@ -404,7 +480,7 @@ class DashboardController extends Controller
                 $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
-                if ($count >= $peakValue) {
+                if ($count > 0 && $count >= $peakValue) {
                     $peakValue = $count;
                     $peakLabel = $month->translatedFormat('F Y');
                 }
@@ -417,7 +493,7 @@ class DashboardController extends Controller
                 $count = (int) ($grouped[$key] ?? 0);
                 $labels[] = $label;
                 $values[] = $count;
-                if ($count >= $peakValue) {
+                if ($count > 0 && $count >= $peakValue) {
                     $peakValue = $count;
                     $peakLabel = $day->translatedFormat('d F Y');
                 }

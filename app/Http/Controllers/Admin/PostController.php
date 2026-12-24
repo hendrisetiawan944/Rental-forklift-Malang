@@ -12,6 +12,9 @@ use App\Support\PublicCache;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -20,37 +23,62 @@ class PostController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
-        $type = $request->query('type', '');
-        $status = $request->query('status', '');
-        $categoryId = $request->query('category_id', '');
+        $type = (string) $request->query('type', '');
+        $status = (string) $request->query('status', '');
+        $categoryId = (string) $request->query('category_id', '');
+        $page = max(1, (int) $request->query('page', 1));
 
-        $query = Post::select([
-            'id', 'category_id', 'type', 'title', 'slug', 'excerpt',
-            Post::lightweightImageSelect(),
-            'status', 'show_on_home', 'views_count', 'published_at', 'created_at', 'updated_at',
-        ])->with('category:id,name');
+        $emptyPaginator = new LengthAwarePaginator([], 0, 10, $page, [
+            'path' => $request->url(),
+            'query' => $request->query(),
+        ]);
 
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('excerpt', 'like', "%{$search}%");
-            });
+        $posts = $emptyPaginator;
+        $categories = $this->safeCategories();
+
+        try {
+            if (Schema::hasTable('posts')) {
+                $query = Post::query();
+
+                if (Schema::hasTable('categories') && Post::tableHasColumn('category_id')) {
+                    $query->with('category:id,name');
+                }
+
+                if ($search !== '') {
+                    $query->where(function ($q) use ($search): void {
+                        if (Post::tableHasColumn('title')) {
+                            $q->where('title', 'like', "%{$search}%");
+                        }
+                        if (Post::tableHasColumn('excerpt')) {
+                            $q->orWhere('excerpt', 'like', "%{$search}%");
+                        }
+                    });
+                }
+
+                $typeCol = Post::firstExistingColumn(['type', 'post_type']);
+                if ($typeCol !== null && in_array($type, ['news', 'article'], true)) {
+                    $query->where($typeCol, $type);
+                }
+
+                if (Post::tableHasColumn('status') && in_array($status, ['published', 'draft'], true)) {
+                    $query->where('status', $status);
+                }
+
+                if ($categoryId !== '' && Post::tableHasColumn('category_id')) {
+                    $query->where('category_id', $categoryId);
+                }
+
+                if (Post::tableHasColumn('updated_at')) {
+                    $query->orderByDesc('updated_at');
+                } else {
+                    $query->orderByDesc('id');
+                }
+
+                $posts = $query->paginate(10)->withQueryString();
+            }
+        } catch (QueryException|\Throwable) {
+            $posts = $emptyPaginator;
         }
-
-        if (in_array($type, ['news', 'article'], true)) {
-            $query->where('type', $type);
-        }
-
-        if (in_array($status, ['published', 'draft'], true)) {
-            $query->where('status', $status);
-        }
-
-        if ($categoryId !== '') {
-            $query->where('category_id', $categoryId);
-        }
-
-        $posts = $query->orderByDesc('updated_at')->paginate(10)->withQueryString();
-        $categories = Category::select(['id', 'name'])->orderBy('name')->get();
 
         return view('admin.posts.index', [
             'posts' => $posts,
@@ -74,15 +102,11 @@ class PostController extends Controller
                 'status' => 'published',
                 'show_on_home' => true,
                 'read_time' => 5,
-<<<<<<< HEAD
-                'author_name' => 'Admin Rental Mobil Malang',
-=======
                 'author_name' => 'Admin Forklift Malang',
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
                 'published_at' => now(),
             ]),
-            'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),
-            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
+            'categories' => $this->safeCategories(),
+            'tags' => $this->safeTags(),
             'isEdit' => false,
         ]);
     }
@@ -96,22 +120,22 @@ class PostController extends Controller
         $data['slug'] = $this->uniqueSlug($slugSource);
 
         if ($request->hasFile('featured_image')) {
-<<<<<<< HEAD
-            $data['featured_image'] = $this->storeImage($request->file('featured_image'));
-=======
             $imageCol = Post::firstExistingColumn(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']) ?? 'featured_image';
             $data[$imageCol] = $this->storeImage($request->file('featured_image'), $imageCol);
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         }
 
-        $post = $this->persistWithUniqueSlug(function (string $slug) use ($data): Post {
-            $data['slug'] = $slug;
+        $filteredData = $this->filterToExistingPostColumns($data);
 
-            return Post::create($data);
+        $post = $this->persistWithUniqueSlug(function (string $slug) use ($filteredData): Post {
+            if (Post::tableHasColumn('slug')) {
+                $filteredData['slug'] = $slug;
+            }
+
+            return Post::create($filteredData);
         }, $data['slug'], $slugSource);
 
         $tagIds = $this->resolveValidTagIds($request->input('tags', []));
-        if ($tagIds !== []) {
+        if ($tagIds !== [] && Schema::hasTable('post_tag')) {
             $post->tags()->sync($tagIds);
         }
         PublicCache::flushPosts($post->type);
@@ -122,12 +146,14 @@ class PostController extends Controller
 
     public function edit(Post $post): View
     {
-        $post->load('tags:id,name');
+        if (Schema::hasTable('post_tag') && Schema::hasTable('tags')) {
+            $post->load('tags:id,name');
+        }
 
         return view('admin.posts.form', [
             'post' => $post,
-            'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),
-            'tags' => Tag::select(['id', 'name'])->orderBy('name')->get(),
+            'categories' => $this->safeCategories(),
+            'tags' => $this->safeTags(),
             'isEdit' => true,
         ]);
     }
@@ -141,24 +167,25 @@ class PostController extends Controller
         $data['slug'] = $this->uniqueSlug($slugSource, $post->id, $post->slug);
 
         if ($request->hasFile('featured_image')) {
-<<<<<<< HEAD
-            $this->deleteOldUploadedImage($post->featured_image);
-            $data['featured_image'] = $this->storeImage($request->file('featured_image'));
-=======
             $this->deleteOldUploadedImage($post->raw_image);
             $imageCol = Post::firstExistingColumn(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']) ?? 'featured_image';
             $data[$imageCol] = $this->storeImage($request->file('featured_image'), $imageCol);
->>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         }
 
-        $this->persistWithUniqueSlug(function (string $slug) use ($post, $data): Post {
-            $data['slug'] = $slug;
-            $post->update($data);
+        $filteredData = $this->filterToExistingPostColumns($data);
+
+        $this->persistWithUniqueSlug(function (string $slug) use ($post, $filteredData): Post {
+            if (Post::tableHasColumn('slug')) {
+                $filteredData['slug'] = $slug;
+            }
+            $post->update($filteredData);
 
             return $post;
         }, $data['slug'], $slugSource, $post->id);
 
-        $post->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+        if (Schema::hasTable('post_tag')) {
+            $post->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+        }
         PublicCache::flushPosts($previousType === $post->type ? $post->type : null);
 
         return redirect()->route('admin.posts.index')
@@ -169,7 +196,7 @@ class PostController extends Controller
     {
         $title = $post->title;
         $type = $post->type;
-        $this->deleteOldUploadedImage($post->featured_image);
+        $this->deleteOldUploadedImage($post->raw_image);
         $post->delete();
         PublicCache::flushPosts($type);
 
@@ -179,11 +206,16 @@ class PostController extends Controller
 
     protected function validateData(Request $request): array
     {
+        $categoryRules = ['nullable', 'integer'];
+        if (Schema::hasTable('categories')) {
+            $categoryRules[] = 'exists:categories,id';
+        }
+
         return $request->validate([
             'type' => ['required', 'in:news,article'],
             'title' => ['required', 'string', 'max:200'],
             'slug' => ['nullable', 'string', 'max:220'],
-            'category_id' => ['nullable', 'exists:categories,id'],
+            'category_id' => $categoryRules,
             'excerpt' => ['required', 'string', 'max:500'],
             'content' => ['required', 'string'],
             'author_name' => ['required', 'string', 'max:120'],
@@ -225,13 +257,54 @@ class PostController extends Controller
             'author_name' => $validated['author_name'],
             'read_time' => $validated['read_time'] ?? 5,
             'status' => $status,
+            'is_published' => $status === 'published',
             'show_on_home' => $request->boolean('show_on_home'),
             'published_at' => $publishedAt,
         ];
     }
 
+    protected function filterToExistingPostColumns(array $data): array
+    {
+        $columns = Post::tableColumns();
+        if ($columns === []) {
+            return $data;
+        }
+
+        return array_intersect_key($data, array_flip($columns));
+    }
+
+    protected function safeCategories(): Collection
+    {
+        try {
+            if (! Schema::hasTable('categories')) {
+                return collect();
+            }
+
+            return Category::select(['id', 'name'])->orderBy('name')->get();
+        } catch (\Throwable) {
+            return collect();
+        }
+    }
+
+    protected function safeTags(): Collection
+    {
+        try {
+            if (! Schema::hasTable('tags')) {
+                return collect();
+            }
+
+            return Tag::select(['id', 'name'])->orderBy('name')->get();
+        } catch (\Throwable) {
+            return collect();
+        }
+    }
+
     protected function resolveValidTagIds(mixed $rawTags): array
     {
+        if (! Schema::hasTable('tags')) {
+            return [];
+        }
+
         $ids = collect(is_array($rawTags) ? $rawTags : [])
             ->map(fn ($id) => (int) $id)
             ->filter(fn ($id) => $id > 0)
@@ -254,7 +327,7 @@ class PostController extends Controller
     protected function persistWithUniqueSlug(callable $callback, string $initialSlug, string $source, ?int $ignoreId = null): Post
     {
         $slug = $initialSlug;
-        $base = Str::limit(Str::slug($source), 180, '') ?: 'konten-otomotif';
+        $base = Str::limit(Str::slug($source), 180, '') ?: 'konten-forklift';
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
             try {

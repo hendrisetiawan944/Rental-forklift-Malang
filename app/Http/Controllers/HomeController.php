@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CarCaseStudy;
 use App\Models\Category;
+use App\Models\Contact;
 use App\Models\ContactMessage;
+use App\Models\ForkliftCaseStudy;
+use App\Models\ForkliftUnit;
 use App\Models\PageView;
 use App\Models\Post;
 use App\Support\PublicCache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -27,18 +30,16 @@ class HomeController extends Controller
         $activeSegment = $request->query('segmen', 'Semua');
 
         $payload = PublicCache::remember('home_page', [], 90, function () {
-            $caseStudies = CarCaseStudy::select([
-                'id', 'name', 'slug', 'brand', 'segment', 'transmission', 'capacity', 'rating',
-                'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
-                'founder', 'founded_year', 'summary', 'tech_fuel', 'tech_chassis', 'pros', 'cons',
-                CarCaseStudy::lightweightImageSelect(),
-                'is_featured', 'views_count', 'updated_at',
-            ])
-                ->published()
-                ->orderByDesc('is_featured')
-                ->orderByDesc('views_count')
-                ->take(12)
-                ->get();
+            $caseStudies = Schema::hasTable('forklift_case_studies')
+                ? ForkliftCaseStudy::query()
+                    ->published()
+                    ->orderByDesc('is_featured')
+                    ->orderByDesc('views_count')
+                    ->take(12)
+                    ->get()
+                : (Schema::hasTable('forklift_units')
+                    ? ForkliftUnit::query()->with('images')->published()->orderedForCatalog()->take(12)->get()
+                    : collect());
 
             $postListColumns = [
                 'id', 'category_id', 'type', 'title', 'slug', 'excerpt',
@@ -82,13 +83,17 @@ class HomeController extends Controller
             ['segmen' => $segment, 'q' => $search, 'page' => $page],
             $ttl,
             function () use ($segment, $search) {
-                $query = CarCaseStudy::select([
-                    'id', 'name', 'slug', 'segment', 'transmission',
-                    'capacity', 'rating', 'price_self_drive', 'price_driver_bbm', 'price_weekly_day',
-                    'founder', 'founded_year', 'summary',
-                    CarCaseStudy::lightweightImageSelect(),
-                    'views_count', 'updated_at',
-                ])->published();
+                if (! Schema::hasTable('forklift_case_studies') && Schema::hasTable('forklift_units')) {
+                    return ForkliftUnit::query()
+                        ->with('images')
+                        ->published()
+                        ->filterSegment($segment)
+                        ->searchKeyword($search)
+                        ->orderedForCatalog()
+                        ->paginate(9);
+                }
+
+                $query = ForkliftCaseStudy::query()->published();
 
                 if ($segment !== 'Semua' && $segment !== '') {
                     if ($segment === 'SUV / Hybrid' || $segment === 'EV / Hybrid') {
@@ -125,7 +130,36 @@ class HomeController extends Controller
 
     public function showCaseStudy(string $slug, Request $request): View
     {
-        $query = CarCaseStudy::with(['category:id,name,slug', 'tags:id,name,slug'])->where('slug', $slug);
+        if (! Schema::hasTable('forklift_case_studies') && Schema::hasTable('forklift_units')) {
+            $query = ForkliftUnit::query()->with('images')->where('slug', $slug);
+            if (! auth()->check() || ! auth()->user()->isAdmin()) {
+                $query->published();
+            }
+            $caseStudy = $query->firstOrFail();
+
+            $related = PublicCache::remember('case_study_related', ['exclude' => $caseStudy->id], 90, function () use ($caseStudy) {
+                return ForkliftUnit::query()
+                    ->with('images')
+                    ->published()
+                    ->where('id', '!=', $caseStudy->id)
+                    ->orderedForCatalog()
+                    ->take(3)
+                    ->get();
+            });
+
+            return view('frontend.case-studies.show', [
+                'caseStudy' => $caseStudy,
+                'related' => $related,
+            ]);
+        }
+
+        $query = ForkliftCaseStudy::query()->where('slug', $slug);
+        if (Schema::hasTable('categories')) {
+            $query->with('category:id,name,slug');
+        }
+        if (Schema::hasTable('forklift_case_study_tag') && Schema::hasTable('tags')) {
+            $query->with('tags:id,name,slug');
+        }
 
         if (! auth()->check() || ! auth()->user()->isAdmin()) {
             $query->published();
@@ -142,26 +176,31 @@ class HomeController extends Controller
             $readSec = max(120, ($caseStudy->read_time ?: 6) * 45);
 
             defer(function () use ($csId, $csSlug, $csCatId, $readSec, $ip, $ua) {
-                CarCaseStudy::where('id', $csId)->increment('views_count');
+                try {
+                    if (Schema::hasColumn('forklift_case_studies', 'views_count')) {
+                        ForkliftCaseStudy::where('id', $csId)->increment('views_count');
+                    }
 
-                PageView::create([
-                    'viewable_type' => CarCaseStudy::class,
-                    'viewable_id' => $csId,
-                    'path' => '/unit-mobil/' . $csSlug,
-                    'category_id' => $csCatId,
-                    'read_seconds' => $readSec,
-                    'ip_address' => $ip,
-                    'user_agent' => $ua,
-                    'viewed_at' => now(),
-                ]);
+                    if (Schema::hasTable('page_views')) {
+                        PageView::create([
+                            'viewable_type' => ForkliftCaseStudy::class,
+                            'viewable_id' => $csId,
+                            'path' => '/unit-mobil/' . $csSlug,
+                            'category_id' => $csCatId,
+                            'read_seconds' => $readSec,
+                            'ip_address' => $ip,
+                            'user_agent' => $ua,
+                            'viewed_at' => now(),
+                        ]);
+                    }
+                } catch (\Throwable) {
+                    // Abaikan kegagalan analitik pada serverless
+                }
             });
         }
 
         $related = PublicCache::remember('case_study_related', ['exclude' => $caseStudy->id], 90, function () use ($caseStudy) {
-            return CarCaseStudy::select([
-                'id', 'name', 'slug', 'segment', 'transmission', 'capacity',
-                CarCaseStudy::lightweightImageSelect(), 'updated_at',
-            ])
+            return ForkliftCaseStudy::query()
                 ->published()
                 ->where('id', '!=', $caseStudy->id)
                 ->orderByDesc('views_count')
