@@ -14,9 +14,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includePublicNav' => true])
 </head>
-<body data-page-type="public" class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
+<body data-page-type="public" class="bg-[#0F172A] text-[#F1F5F9] antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/70">
+    <header class="sticky top-0 z-40 bg-[#090E1A]/95 backdrop-blur border-b border-slate-700/70">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
@@ -30,7 +30,7 @@
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL MOBIL MALANG</span>
-                            <span class="block text-[11px] font-medium text-slate-500">Sewa Mobil &amp; Edukasi Otomotif</span>
+                            <span class="block text-[11px] font-medium text-slate-400">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </span>
                     </a>
                 </div>
@@ -40,7 +40,7 @@
                     @php
                         $navItems = [
                             ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-                            ['label' => 'Unit Mobil', 'href' => route('case-studies.index'), 'active' => request()->routeIs('case-studies.*')],
+                            ['label' => 'Unit Armada', 'href' => route('case-studies.index'), 'active' => request()->routeIs('case-studies.*')],
                             ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
                             ['label' => 'Artikel', 'href' => route('articles.index'), 'active' => request()->routeIs('articles.*')],
                             ['label' => 'Hubungi Kami', 'href' => route('home') . '#hubungi-kami', 'active' => false],
@@ -48,11 +48,11 @@
                     @endphp
                     @foreach($navItems as $item)
                         <a href="{{ $item['href'] }}" data-motion="nav-link"
-                           class="relative h-full inline-flex flex-col items-center justify-center px-1 text-[13.5px] font-semibold transition {{ $item['active'] ? 'text-[#1D4ED8]' : 'text-slate-600 hover:text-blue-600' }}">
+                           class="relative h-full inline-flex flex-col items-center justify-center px-1 text-[13.5px] font-semibold transition {{ $item['active'] ? 'text-[#F59E0B]' : 'text-slate-300 hover:text-amber-400' }}">
                             <span>{{ $item['label'] }}</span>
                             @if($item['active'])
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] mt-1"></span>
-                                <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B] mt-1"></span>
+                                <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-full bg-[#F59E0B]"></span>
                             @endif
                         </a>
                     @endforeach
@@ -69,18 +69,18 @@
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
                                placeholder="Cari Unit Mobil..."
                                aria-label="Cari Unit Mobil"
-                               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50/85 hover:bg-white focus:bg-white border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#1E293B]/85 hover:bg-[#1E293B] focus:bg-[#1E293B] border border-slate-700/90 text-xs text-[#F1F5F9] placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </form>
 
                     <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
                        data-motion="btn"
-                       class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition whitespace-nowrap">
+                       class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold shadow-md shadow-amber-600/20 transition whitespace-nowrap">
                         <span>Sewa Sekarang</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
 
                     <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi"
-                            class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                            class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:bg-slate-700 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -90,7 +90,7 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-4 space-y-1.5">
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-700 bg-[#1E293B] px-4 pt-3 pb-4 space-y-1.5">
             <form method="GET" action="{{ route('case-studies.index') }}" class="relative mb-2.5">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -100,15 +100,15 @@
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
                        placeholder="Cari Unit Mobil..."
                        aria-label="Cari Unit Mobil"
-                       class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                       class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#1E293B] border border-slate-700 text-xs text-[#F1F5F9] placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
             </form>
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
-            <a href="{{ route('case-studies.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('case-studies.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Unit Mobil</a>
-            <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Berita</a>
-            <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">Artikel</a>
-            <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Hubungi Kami</a>
+            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Beranda</a>
+            <a href="{{ route('case-studies.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('case-studies.*') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Unit Armada</a>
+            <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Berita</a>
+            <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Artikel</a>
+            <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#1E293B]">Hubungi Kami</a>
             <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
-               class="mt-2 block w-full text-center px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+               class="mt-2 block w-full text-center px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
                 Sewa Sekarang &rarr;
             </a>
         </div>
@@ -117,8 +117,8 @@
     @if(session('success') || session('error'))
         <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
             @if(session('success'))
-                <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-800 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="rounded-xl bg-emerald-600 border border-emerald-500 px-4 py-3 text-sm font-medium text-white flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span>{{ session('success') }}</span>
                 </div>
             @endif
@@ -139,7 +139,7 @@
     @include('partials.page-skeleton')
 
     <!-- Footer Gelap -->
-    <footer class="bg-[#0B1324] text-slate-300 border-t border-slate-800/80">
+    <footer class="bg-[#090E1A] text-slate-300 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <!-- Kolom 1: Rental Mobil Malang -->
@@ -148,7 +148,7 @@
                         @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                         <div>
                             <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL MOBIL MALANG</span>
-                            <span class="block text-[11px] text-blue-400 font-medium">Sewa Mobil &amp; Edukasi Otomotif</span>
+                            <span class="block text-[11px] text-amber-400 font-medium">Sewa Mobil &amp; Edukasi Otomotif</span>
                         </div>
                     </div>
 
@@ -162,7 +162,7 @@
                     <h4 class="text-white font-bold text-xs tracking-wide mb-4">Tautan Cepat</h4>
                     <ul class="space-y-2.5 text-xs text-slate-400">
                         <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
-                        <li><a href="{{ route('case-studies.index') }}" class="hover:text-white transition">Unit Mobil</a></li>
+                        <li><a href="{{ route('case-studies.index') }}" class="hover:text-white transition">Unit Armada</a></li>
                         <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita</a></li>
                         <li><a href="{{ route('articles.index') }}" class="hover:text-white transition">Artikel</a></li>
                         <li><a href="{{ route('home') }}#hubungi-kami" class="hover:text-white transition">Hubungi Kami</a></li>
@@ -181,7 +181,7 @@
                 </div>
             </div>
 
-            <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
                 <p>&copy; 2026 Rental Mobil Malang. Hak Cipta Dilindungi.</p>
                 <p>Sewa Mobil &amp; Edukasi Otomotif</p>
             </div>

@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includeCharts' => request()->routeIs('admin.dashboard')])
 </head>
-<body data-page-type="admin" class="bg-[#F8FAFC] text-slate-800 antialiased">
+<body data-page-type="admin" class="bg-[#0F172A] text-[#F1F5F9] antialiased">
     <div class="min-h-screen w-full">
         <!-- Mobile Sidebar Overlay -->
         <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
@@ -39,13 +39,13 @@
             <!-- Menu Navigasi Sidebar -->
             <nav class="flex-1 overflow-y-auto overscroll-contain px-3 py-5 space-y-1.5">
                 <a href="{{ route('admin.dashboard') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     DASHBOARD
                 </a>
 
                 <a href="{{ route('admin.case-studies.index') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.case-studies.*') ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.case-studies.*') ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     STUDI KASUS MOBIL
                 </a>
@@ -66,18 +66,18 @@
 
                         <div class="px-2 space-y-1">
                             <a href="{{ route('admin.posts.index') }}"
-                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.posts.index') || request()->routeIs('admin.posts.edit') ? 'bg-blue-600 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
-                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.posts.index') || request()->routeIs('admin.posts.edit') ? 'bg-white' : 'bg-slate-500' }}"></span>
+                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.posts.index') || request()->routeIs('admin.posts.edit') ? 'bg-amber-500 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
+                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.posts.index') || request()->routeIs('admin.posts.edit') ? 'bg-[#1E293B]' : 'bg-[#1E293B]0' }}"></span>
                                 Daftar Berita &amp; Artikel
                             </a>
                             <a href="{{ route('admin.posts.create') }}"
-                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.posts.create') ? 'bg-blue-600 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
-                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.posts.create') ? 'bg-white' : 'bg-slate-500' }}"></span>
+                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.posts.create') ? 'bg-amber-500 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
+                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.posts.create') ? 'bg-[#1E293B]' : 'bg-[#1E293B]0' }}"></span>
                                 Tambah Baru
                             </a>
                             <a href="{{ route('admin.taxonomy.index') }}"
-                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.taxonomy.*') ? 'bg-blue-600 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
-                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.taxonomy.*') ? 'bg-white' : 'bg-slate-500' }}"></span>
+                               class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-150 {{ request()->routeIs('admin.taxonomy.*') ? 'bg-amber-500 text-white font-semibold shadow-xs' : 'text-slate-400 hover:text-white hover:bg-slate-800/80' }}">
+                                <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.taxonomy.*') ? 'bg-[#1E293B]' : 'bg-[#1E293B]0' }}"></span>
                                 Kategori &amp; Tag
                             </a>
                         </div>
@@ -85,20 +85,20 @@
                 </div>
 
                 <a href="{{ route('admin.messages.index') }}"
-                   class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.messages.*') ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
+                   class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.messages.*') ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
                     <span class="flex items-center gap-3">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         PESAN MASUK
                     </span>
                     @if(($unreadMessagesCount ?? 0) > 0)
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
                             {{ $unreadMessagesCount }}
                         </span>
                     @endif
                 </a>
 
                 <a href="{{ route('admin.settings.account') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.settings.*') ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-colors duration-150 {{ request()->routeIs('admin.settings.*') ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white' }}">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     PENGATURAN AKUN
                 </a>
@@ -111,12 +111,12 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                     Lihat Website Publik
                 </a>
-                <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
                     <span class="flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         Versi 2.4 &bull; Admin Panel
                     </span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-6000"></span>
                 </div>
             </div>
         </aside>
@@ -124,9 +124,9 @@
         <!-- Wrapper Konten Kanan (Lebar penuh mengisi sisa layar di sebelah kanan sidebar) -->
         <div class="w-full min-h-screen flex flex-col min-w-0 lg:pl-64">
             <!-- Topbar Putih -->
-            <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <header class="sticky top-0 z-30 h-16 bg-[#1E293B] border-b border-slate-700/80 px-4 sm:px-6 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <button id="open-sidebar-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-700">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
@@ -136,13 +136,13 @@
                     <form method="GET" action="{{ route('admin.search') }}" class="hidden md:flex items-center relative">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari data, artikel, berita..."
-                               class="w-56 xl:w-64 pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                               class="w-56 xl:w-64 pl-9 pr-3 py-2 rounded-lg bg-[#1E293B] border border-slate-700 text-xs text-[#F1F5F9] placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </form>
 
                     <!-- Notifikasi & Bantuan -->
                     <div class="flex items-center gap-1">
                         <a href="{{ route('admin.messages.index') }}" title="Notifikasi Pesan Masuk"
-                           class="relative inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
+                           class="relative inline-flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-700 transition">
                             <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             @if(($unreadMessagesCount ?? 0) > 0)
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white"></span>
@@ -150,22 +150,22 @@
                         </a>
 
                         <a href="{{ route('admin.settings.account') }}" title="Bantuan & Pengaturan"
-                           class="hidden sm:inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition">
+                           class="hidden sm:inline-flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-700 transition">
                             <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </a>
                     </div>
 
-                    <span class="hidden sm:block h-6 w-px bg-slate-200/80" aria-hidden="true"></span>
+                    <span class="hidden sm:block h-6 w-px bg-slate-600/80" aria-hidden="true"></span>
 
                     <!-- Profil Admin -->
                     <a href="{{ route('admin.settings.account') }}"
-                       class="hidden sm:flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:bg-slate-100/70 transition">
-                        <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center uppercase shrink-0">
+                       class="hidden sm:flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-[#1E293B]/60 hover:bg-slate-700/70 transition">
+                        <div class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-[11px] flex items-center justify-center uppercase shrink-0">
                             {{ substr(auth()->user()->name, 0, 2) }}
                         </div>
                         <div class="leading-tight">
-                            <p class="text-xs font-bold text-slate-800 max-w-[140px] truncate">{{ auth()->user()->name }}</p>
-                            <p class="text-[10px] text-slate-500">{{ auth()->user()->job_title ?: 'Super Admin' }}</p>
+                            <p class="text-xs font-bold text-[#F1F5F9] max-w-[140px] truncate">{{ auth()->user()->name }}</p>
+                            <p class="text-[10px] text-slate-400">{{ auth()->user()->job_title ?: 'Super Admin' }}</p>
                         </div>
                         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </a>
@@ -174,7 +174,7 @@
                     <form method="POST" action="{{ route('admin.logout') }}" class="flex items-center">
                         @csrf
                         <button type="submit"
-                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition cursor-pointer">
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-[#1E293B] text-xs font-semibold text-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition cursor-pointer">
                             <span>Keluar</span>
                         </button>
                     </form>
@@ -185,14 +185,14 @@
             <main class="flex-1 w-full max-w-none px-4 sm:px-6 lg:px-8 py-6" data-page-transition>
                 <!-- Breadcrumb Halaman -->
                 @hasSection('breadcrumb')
-                    <nav class="text-xs text-slate-500 mb-2 flex items-center flex-wrap gap-1" aria-label="Breadcrumb">
+                    <nav class="text-xs text-slate-400 mb-2 flex items-center flex-wrap gap-1" aria-label="Breadcrumb">
                         @yield('breadcrumb')
                     </nav>
                 @endif
 
                 @if(session('success'))
-                    <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-800 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div class="mb-5 rounded-xl bg-emerald-600 border border-emerald-500 px-4 py-3 text-xs sm:text-sm font-medium text-white flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span>{{ session('success') }}</span>
                     </div>
                 @endif

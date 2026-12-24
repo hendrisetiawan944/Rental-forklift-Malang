@@ -36,7 +36,7 @@ html {
 
 /* Editorial rich-text content styling */
 .editorial-content {
-    color: #334155;
+    color: #F1F5F9;
     line-height: 1.8;
     font-size: 1.03rem;
 }
@@ -52,7 +52,7 @@ html {
 .editorial-content h2 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #F1F5F9;
     margin-top: 2rem;
     margin-bottom: 0.75rem;
 }
@@ -60,7 +60,7 @@ html {
 .editorial-content h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #F1F5F9;
     margin-top: 1.6rem;
     margin-bottom: 0.6rem;
 }
@@ -82,17 +82,17 @@ html {
 }
 
 .editorial-content blockquote {
-    border-left: 4px solid #2563eb;
-    background-color: #eff6ff;
+    border-left: 4px solid #F59E0B;
+    background-color: #1e293b;
     padding: 1rem 1.25rem;
     margin: 1.5rem 0;
     border-radius: 0 0.5rem 0.5rem 0;
     font-style: italic;
-    color: #1e3a8a;
+    color: #F1F5F9;
 }
 
 .editorial-content a {
-    color: #2563eb;
+    color: #F59E0B;
     text-decoration: underline;
 }
 

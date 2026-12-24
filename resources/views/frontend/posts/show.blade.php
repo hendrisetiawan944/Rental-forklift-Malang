@@ -5,41 +5,41 @@
 @section('content')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <!-- Breadcrumb di Atas Grid agar Kotak Artikel & Sidebar Sejajar Persis -->
-        <nav class="text-xs sm:text-sm text-slate-500 mb-5 flex items-center flex-wrap gap-2" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-blue-600 transition">Beranda</a>
+        <nav class="text-xs sm:text-sm text-slate-400 mb-5 flex items-center flex-wrap gap-2" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-amber-400 transition">Beranda</a>
             <span class="text-slate-300">/</span>
-            <a href="{{ $post->type === 'news' ? route('news.index') : route('articles.index') }}" class="hover:text-blue-600 transition">
+            <a href="{{ $post->type === 'news' ? route('news.index') : route('articles.index') }}" class="hover:text-amber-400 transition">
                 {{ $post->type === 'news' ? 'Berita' : 'Artikel' }}
             </a>
             <span class="text-slate-300">/</span>
-            <span class="text-slate-900 font-semibold truncate">{{ Str::limit($post->title, 65) }}</span>
+            <span class="text-white font-semibold truncate">{{ Str::limit($post->title, 65) }}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-stretch">
             <!-- Kolom Kiri: Kotak Artikel/Berita Menyatu Utuh (~8 kolom pada desktop) -->
             <article class="lg:col-span-8 min-w-0 flex flex-col">
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex-1 flex flex-col">
+                <div class="bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-xs overflow-hidden flex-1 flex flex-col">
                     <header class="px-6 sm:px-8 lg:px-10 pt-7 sm:pt-8 pb-6">
                         <!-- Badge Tipe & Kategori -->
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $post->type === 'news' ? 'bg-blue-50 text-blue-700 border border-blue-200/80' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' }}">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $post->type === 'news' ? 'bg-amber-950 text-amber-400 border border-amber-700/80' : 'bg-emerald-600 text-emerald-700 border border-emerald-500/80' }}">
                                 {{ $post->type_label }}
                             </span>
                             @if($post->category)
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-700 text-slate-200">
                                     {{ $post->category->name }}
                                 </span>
                             @endif
                         </div>
 
                         <!-- Judul Utama -->
-                        <h1 class="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+                        <h1 class="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-white tracking-tight leading-tight">
                             {{ $post->title }}
                         </h1>
 
                         <!-- Info Penulis, Tanggal, Waktu Baca, Jumlah Dibaca -->
-                        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mt-4 text-xs sm:text-sm text-slate-500">
-                            <span>Oleh <strong class="text-slate-800">{{ $post->author_name }}</strong></span>
+                        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mt-4 text-xs sm:text-sm text-slate-400">
+                            <span>Oleh <strong class="text-[#F1F5F9]">{{ $post->author_name }}</strong></span>
                             <span class="text-slate-300">&bull;</span>
                             <time>{{ optional($post->published_at ?? $post->created_at)->translatedFormat('d F Y') }}</time>
                             <span class="text-slate-300">&bull;</span>
@@ -50,7 +50,7 @@
                     </header>
 
                     <!-- Gambar Utama -->
-                    <div class="mx-6 sm:mx-8 lg:mx-10 mb-7 rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100 shadow-xs">
+                    <div class="mx-6 sm:mx-8 lg:mx-10 mb-7 rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-700 shadow-xs">
                         <img src="{{ $post->image_url }}"
                              alt="{{ $post->title }}"
                              fetchpriority="high"
@@ -62,7 +62,7 @@
                     <div class="px-6 sm:px-8 lg:px-10 pb-8 flex-1 flex flex-col">
                         <!-- Kotak Ringkasan (Excerpt) -->
                         @if($post->excerpt)
-                            <div class="bg-blue-50/60 border-l-4 border-blue-600 rounded-r-xl p-5 mb-7 text-slate-700 text-sm sm:text-[15.5px] font-medium leading-relaxed">
+                            <div class="bg-amber-950/60 border-l-4 border-amber-600 rounded-r-xl p-5 mb-7 text-slate-200 text-sm sm:text-[15.5px] font-medium leading-relaxed">
                                 {{ $post->excerpt }}
                             </div>
                         @endif
@@ -75,9 +75,9 @@
                         <!-- Daftar Tag di Bagian Paling Bawah di Dalam Kotak Artikel -->
                         @if($post->tags->isNotEmpty())
                             <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                                <span class="mr-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tags:</span>
+                                <span class="mr-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tags:</span>
                                 @foreach($post->tags as $tag)
-                                    <span class="px-3 py-1 rounded-full border border-blue-100 bg-blue-50/75 text-blue-700 text-xs font-semibold">#{{ $tag->name }}</span>
+                                    <span class="px-3 py-1 rounded-full border border-amber-800 bg-amber-950/75 text-amber-400 text-xs font-semibold">#{{ $tag->name }}</span>
                                 @endforeach
                             </div>
                         @endif
@@ -86,12 +86,12 @@
             </article>
 
             <!-- Kolom Kanan: Sidebar Konten Terkait Memanjang Sejajar Hingga Bawah Kotak Artikel -->
-            <aside class="lg:col-span-4 flex flex-col h-full bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6" aria-label="{{ $post->type === 'news' ? 'Berita Lainnya' : 'Artikel Lainnya' }}">
+            <aside class="lg:col-span-4 flex flex-col h-full bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-xs p-5 sm:p-6" aria-label="{{ $post->type === 'news' ? 'Berita Lainnya' : 'Artikel Lainnya' }}">
                 <div class="pb-3.5 mb-5 border-b border-slate-100 shrink-0">
-                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">
                         {{ $post->type === 'news' ? 'Berita Lainnya' : 'Artikel Lainnya' }}
                     </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Dalam kategori yang sama</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Dalam kategori yang sama</p>
                 </div>
 
                 @if($related->isNotEmpty())
@@ -103,7 +103,7 @@
                                     : route('articles.show', $rel->slug);
                             @endphp
                             <a href="{{ $relUrl }}" class="group flex items-start gap-3.5">
-                                <div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100 border border-slate-200/70">
+                                <div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-700 border border-slate-700/70">
                                     <img src="{{ $rel->image_url }}"
                                          alt="{{ $rel->title }}"
                                          loading="lazy"
@@ -112,11 +112,11 @@
                                          class="w-full h-full object-cover group-hover:scale-103 transition duration-300">
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h3 class="text-[13px] sm:text-sm font-semibold text-blue-600 group-hover:text-blue-700 group-hover:underline leading-snug line-clamp-2">
+                                    <h3 class="text-[13px] sm:text-sm font-semibold text-amber-400 group-hover:text-amber-400 group-hover:underline leading-snug line-clamp-2">
                                         {{ $rel->title }}
                                     </h3>
                                     @if($rel->excerpt)
-                                        <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 mt-1">
+                                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-3 mt-1">
                                             {{ $rel->excerpt }}
                                         </p>
                                     @endif
@@ -127,18 +127,18 @@
 
                     <div class="mt-auto pt-5 border-t border-slate-100">
                         <a href="{{ $post->type === 'news' ? route('news.index') : route('articles.index') }}"
-                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline transition">
+                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-400 hover:underline transition">
                             <span>Lihat semua {{ $post->type === 'news' ? 'berita' : 'artikel' }}</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 @else
-                    <p class="text-xs text-slate-500 leading-relaxed flex-1">
+                    <p class="text-xs text-slate-400 leading-relaxed flex-1">
                         Belum ada {{ $post->type === 'news' ? 'berita' : 'artikel' }} lainnya saat ini.
                     </p>
                     <div class="mt-auto pt-5 border-t border-slate-100">
                         <a href="{{ $post->type === 'news' ? route('news.index') : route('articles.index') }}"
-                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline transition">
+                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-400 hover:underline transition">
                             <span>Lihat semua {{ $post->type === 'news' ? 'berita' : 'artikel' }}</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
@@ -148,13 +148,13 @@
         </div>
 
         <!-- Navigasi Bawah di Luar Grid agar Kotak Artikel & Sidebar Rata Bawah -->
-        <div class="mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-between flex-wrap gap-3">
+        <div class="mt-8 pt-6 border-t border-slate-700/80 flex items-center justify-between flex-wrap gap-3">
             <a href="{{ $post->type === 'news' ? route('news.index') : route('articles.index') }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[#F1F5F9] text-sm font-semibold transition">
                 &larr; Kembali ke Daftar {{ $post->type === 'news' ? 'Berita' : 'Artikel' }}
             </a>
             <a href="{{ route('home') }}#hubungi-kami"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-xs hover:shadow-sm transition">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-xs hover:shadow-sm transition">
                 Diskusikan Topik Ini &rarr;
             </a>
         </div>

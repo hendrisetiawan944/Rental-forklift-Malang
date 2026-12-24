@@ -1,6 +1,6 @@
 <!-- Bar Progres Navigasi Instan -->
 <div id="nav-progress-bar"
-     class="fixed top-0 left-0 z-[100] h-[3px] w-0 bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.35)] transition-[width,opacity] duration-200 ease-out opacity-0 pointer-events-none"></div>
+     class="fixed top-0 left-0 z-[100] h-[3px] w-0 bg-amber-500 shadow-[0_0_8px_rgba(37,99,235,0.35)] transition-[width,opacity] duration-200 ease-out opacity-0 pointer-events-none"></div>
 
 <script>
 (function () {

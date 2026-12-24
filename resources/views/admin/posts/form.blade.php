@@ -3,11 +3,11 @@
 @section('title', $isEdit ? 'Edit Berita & Artikel: ' . $post->title : 'Tambah Berita & Artikel Baru')
 
 @section('breadcrumb')
-    <a href="{{ route('admin.dashboard') }}" class="font-medium text-blue-600 hover:text-blue-700">Dashboard</a>
+    <a href="{{ route('admin.dashboard') }}" class="font-medium text-amber-400 hover:text-amber-400">Dashboard</a>
     <span class="mx-1 text-slate-400">/</span>
-    <a href="{{ route('admin.posts.index') }}" class="font-medium text-blue-600 hover:text-blue-700">Manajemen Konten</a>
+    <a href="{{ route('admin.posts.index') }}" class="font-medium text-amber-400 hover:text-amber-400">Manajemen Konten</a>
     <span class="mx-1 text-slate-400">/</span>
-    <span class="font-semibold text-slate-700">{{ $isEdit ? 'Edit Konten' : 'Tambah Baru' }}</span>
+    <span class="font-semibold text-slate-200">{{ $isEdit ? 'Edit Konten' : 'Tambah Baru' }}</span>
 @endsection
 
 @section('content')
@@ -34,23 +34,23 @@
         <!-- Header Baris Judul + Segmented Toggle Tipe Konten -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">
                     {{ $isEdit ? 'Edit Berita & Artikel' : 'Tambah Berita & Artikel Baru' }}
                 </h1>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
                     Buat, edit, dan publikasikan berita atau artikel edukasi otomotif terbaru ke website Rental Mobil Malang.
                 </p>
             </div>
 
             <!-- Toggle Tipe Konten (Kanan Atas) -->
             <div class="flex items-center gap-2.5 self-start md:self-center shrink-0">
-                <span class="text-xs font-medium text-slate-500">Tipe Konten:</span>
-                <div class="inline-flex items-center p-1 rounded-lg bg-slate-100 border border-slate-200/90">
-                    <label class="type-pill cursor-pointer px-3.5 py-1.5 rounded-md text-xs font-semibold transition {{ $currentType === 'news' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                <span class="text-xs font-medium text-slate-400">Tipe Konten:</span>
+                <div class="inline-flex items-center p-1 rounded-lg bg-slate-700 border border-slate-700/90">
+                    <label class="type-pill cursor-pointer px-3.5 py-1.5 rounded-md text-xs font-semibold transition {{ $currentType === 'news' ? 'bg-[#1E293B] text-amber-400 shadow-xs' : 'text-slate-300 hover:text-white' }}">
                         <input type="radio" name="type" value="news" class="sr-only" {{ $currentType === 'news' ? 'checked' : '' }}>
                         Berita
                     </label>
-                    <label class="type-pill cursor-pointer px-3.5 py-1.5 rounded-md text-xs font-semibold transition {{ $currentType === 'article' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                    <label class="type-pill cursor-pointer px-3.5 py-1.5 rounded-md text-xs font-semibold transition {{ $currentType === 'article' ? 'bg-[#1E293B] text-amber-400 shadow-xs' : 'text-slate-300 hover:text-white' }}">
                         <input type="radio" name="type" value="article" class="sr-only" {{ $currentType === 'article' ? 'checked' : '' }}>
                         Artikel / Tips Otomotif
                     </label>
@@ -72,26 +72,26 @@
         <!-- Tata Letak 2 Kolom (Kiri ~67%, Kanan ~33%) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <!-- KOLOM KIRI: Formulir Konten Baru -->
-            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
-                <h2 class="text-base font-bold text-slate-900">
+            <div class="lg:col-span-8 bg-[#1E293B] rounded-2xl border border-slate-700/90 shadow-xs p-5 sm:p-6 space-y-5">
+                <h2 class="text-base font-bold text-white">
                     {{ $isEdit ? 'Formulir Edit Konten' : 'Formulir Konten Baru' }}
                 </h2>
 
                 <!-- 1. Judul Berita / Artikel -->
                 <div>
-                    <label for="post-title" class="block text-xs font-bold text-slate-700 mb-1.5">Judul Berita / Artikel</label>
+                    <label for="post-title" class="block text-xs font-bold text-slate-200 mb-1.5">Judul Berita / Artikel</label>
                     <input type="text" id="post-title" name="title" value="{{ old('title', $post->title) }}" required
                            placeholder="Contoh: Rental Mobil Malang Hadirkan Analisis Toyota Innova Zenix Hybrid Terbaru"
-                           class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                           class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                 </div>
 
                 <!-- 2. Kategori & Tags Sejajar -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                     <!-- Kategori -->
                     <div class="md:col-span-5">
-                        <label for="post-category" class="block text-xs font-bold text-slate-700 mb-1.5">Kategori</label>
+                        <label for="post-category" class="block text-xs font-bold text-slate-200 mb-1.5">Kategori</label>
                         <select id="post-category" name="category_id"
-                                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3 py-2.5 text-sm text-[#F1F5F9] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                             <option value="">Pilih Kategori</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}" {{ (string) old('category_id', $post->category_id) === (string) $cat->id ? 'selected' : '' }}>
@@ -103,20 +103,20 @@
 
                     <!-- Tags Chip Selector -->
                     <div class="md:col-span-7">
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tags</label>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">Tags</label>
                         <div class="relative">
                             <div id="tags-chip-box"
-                                 class="min-h-[42px] w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/15 transition">
+                                 class="min-h-[42px] w-full rounded-lg border border-slate-700 bg-[#1E293B] px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/15 transition">
                                 <div id="selected-tags-list" class="flex flex-wrap items-center gap-1.5"></div>
                                 <button type="button" id="open-tag-picker"
-                                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-blue-600 hover:bg-blue-50/70 transition cursor-pointer">
+                                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-amber-400 hover:bg-amber-950/70 transition cursor-pointer">
                                     <span>+ Tambah Tag</span>
                                 </button>
                             </div>
 
                             <!-- Dropdown Pilihan Tag dari Database -->
                             <div id="tag-picker-dropdown"
-                                 class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl border border-slate-200 shadow-lg p-2 z-30 max-h-48 overflow-y-auto">
+                                 class="hidden absolute left-0 right-0 mt-1.5 bg-[#1E293B] rounded-xl border border-slate-700 shadow-lg p-2 z-30 max-h-48 overflow-y-auto">
                                 <p class="px-2 py-1 text-[11px] font-semibold text-slate-400">Pilih tag yang tersedia:</p>
                                 <div id="available-tags-list" class="flex flex-wrap gap-1.5 p-1"></div>
                             </div>
@@ -130,71 +130,71 @@
                 <!-- 3. Ringkasan / Snippet -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label for="post-excerpt" class="block text-xs font-bold text-slate-700">Ringkasan / Snippet (Maks 500 Karakter)</label>
+                        <label for="post-excerpt" class="block text-xs font-bold text-slate-200">Ringkasan / Snippet (Maks 500 Karakter)</label>
                         <span id="excerpt-counter" class="text-[11px] text-slate-400">0 / 500</span>
                     </div>
                     <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="500" required
                               placeholder="Tuliskan ringkasan singkat berita atau artikel edukasi otomotif yang akan tampil di beranda..."
-                              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 leading-relaxed focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">{{ old('excerpt', $post->excerpt) }}</textarea>
+                              class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">{{ old('excerpt', $post->excerpt) }}</textarea>
                 </div>
 
                 <!-- 4. Isi Konten (Rich Text Editor) -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Isi Konten</label>
-                    <div class="rounded-xl border border-slate-200 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/15 transition">
+                    <label class="block text-xs font-bold text-slate-200 mb-1.5">Isi Konten</label>
+                    <div class="rounded-xl border border-slate-700 overflow-hidden focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/15 transition">
                         <!-- Toolbar Rich Text Editor -->
-                        <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center gap-1 text-slate-600">
+                        <div class="bg-[#1E293B] border-b border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1 text-slate-300">
                             <button type="button" onclick="execFmt('bold')" title="Tebal (Bold)"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 text-xs font-extrabold flex items-center justify-center cursor-pointer">B</button>
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 text-xs font-extrabold flex items-center justify-center cursor-pointer">B</button>
                             <button type="button" onclick="execFmt('italic')" title="Miring (Italic)"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 text-xs italic font-serif font-bold flex items-center justify-center cursor-pointer">I</button>
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 text-xs italic font-serif font-bold flex items-center justify-center cursor-pointer">I</button>
                             <button type="button" onclick="execFmt('underline')" title="Garis Bawah"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 text-xs underline font-bold flex items-center justify-center cursor-pointer">U</button>
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 text-xs underline font-bold flex items-center justify-center cursor-pointer">U</button>
 
-                            <span class="w-px h-4 bg-slate-200 mx-1"></span>
+                            <span class="w-px h-4 bg-slate-600 mx-1"></span>
 
                             <button type="button" onclick="insertEditorLink()" title="Sisipkan Tautan"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                             </button>
                             <button type="button" onclick="insertEditorImage()" title="Sisipkan Gambar via URL"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             </button>
 
-                            <span class="w-px h-4 bg-slate-200 mx-1"></span>
+                            <span class="w-px h-4 bg-slate-600 mx-1"></span>
 
                             <button type="button" onclick="execFmt('formatBlock', 'h2')" title="Heading 1"
-                                    class="px-1.5 h-7 rounded-md hover:bg-slate-200/80 text-[11px] font-bold flex items-center justify-center cursor-pointer">H1</button>
+                                    class="px-1.5 h-7 rounded-md hover:bg-slate-600/80 text-[11px] font-bold flex items-center justify-center cursor-pointer">H1</button>
                             <button type="button" onclick="execFmt('formatBlock', 'h3')" title="Heading 2"
-                                    class="px-1.5 h-7 rounded-md hover:bg-slate-200/80 text-[11px] font-bold flex items-center justify-center cursor-pointer">H2</button>
+                                    class="px-1.5 h-7 rounded-md hover:bg-slate-600/80 text-[11px] font-bold flex items-center justify-center cursor-pointer">H2</button>
                             <button type="button" onclick="execFmt('insertUnorderedList')" title="Daftar Poin"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                             </button>
                             <button type="button" onclick="execFmt('justifyLeft')" title="Rata Kiri"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>
                             </button>
                             <button type="button" onclick="execFmt('justifyCenter')" title="Rata Tengah"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>
                             </button>
                             <button type="button" onclick="execFmt('justifyRight')" title="Rata Kanan"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>
                             </button>
 
-                            <span class="w-px h-4 bg-slate-200 mx-1"></span>
+                            <span class="w-px h-4 bg-slate-600 mx-1"></span>
 
                             <button type="button" onclick="execFmt('formatBlock', 'blockquote')" title="Kutipan"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 text-sm font-serif font-bold flex items-center justify-center cursor-pointer">&rdquo;</button>
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 text-sm font-serif font-bold flex items-center justify-center cursor-pointer">&rdquo;</button>
                             <button type="button" onclick="execFmt('undo')" title="Urungkan"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4"/></svg>
                             </button>
                             <button type="button" onclick="execFmt('redo')" title="Ulangi"
-                                    class="w-7 h-7 rounded-md hover:bg-slate-200/80 flex items-center justify-center cursor-pointer">
+                                    class="w-7 h-7 rounded-md hover:bg-slate-600/80 flex items-center justify-center cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4"/></svg>
                             </button>
                         </div>
@@ -203,7 +203,7 @@
                         <div id="rich-editor"
                              contenteditable="true"
                              data-placeholder="Mulai tuliskan atau tempel isi berita atau panduan edukasi otomotif di sini..."
-                             class="rich-editor-field min-h-[260px] p-4 bg-white editorial-content text-sm outline-none">{!! old('content', $post->content ?? '') !!}</div>
+                             class="rich-editor-field min-h-[260px] p-4 bg-[#1E293B] editorial-content text-sm outline-none">{!! old('content', $post->content ?? '') !!}</div>
                     </div>
                     <textarea name="content" id="content-hidden" class="hidden">{{ old('content', $post->content) }}</textarea>
                 </div>
@@ -212,18 +212,18 @@
             <!-- KOLOM KANAN: Unggah Gambar Utama + Pengaturan Publikasi + Status -->
             <div class="lg:col-span-4 space-y-5">
                 <!-- Card 1: Unggah Gambar Utama (Featured Image) -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
-                    <h3 class="text-sm font-bold text-slate-900 mb-3.5">Unggah Gambar Utama (Featured Image)</h3>
+                <div class="bg-[#1E293B] rounded-2xl border border-slate-700/90 shadow-xs p-5">
+                    <h3 class="text-sm font-bold text-white mb-3.5">Unggah Gambar Utama (Featured Image)</h3>
 
                     <!-- Dropzone Area -->
                     <div id="image-dropzone"
-                         class="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 hover:border-blue-400 hover:bg-blue-50/30 px-4 py-6 text-center transition cursor-pointer">
-                        <div class="w-9 h-9 mx-auto rounded-full bg-white border border-slate-200 text-slate-400 flex items-center justify-center mb-2.5">
+                         class="rounded-xl border-2 border-dashed border-slate-700 bg-[#1E293B]/60 hover:border-amber-400 hover:bg-amber-950/30 px-4 py-6 text-center transition cursor-pointer">
+                        <div class="w-9 h-9 mx-auto rounded-full bg-[#1E293B] border border-slate-700 text-slate-400 flex items-center justify-center mb-2.5">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                             </svg>
                         </div>
-                        <p class="text-xs font-bold text-slate-700">Klik atau Seret Gambar ke Sini</p>
+                        <p class="text-xs font-bold text-slate-200">Klik atau Seret Gambar ke Sini</p>
                         <p class="text-[11px] text-slate-400 mt-1">Otomatis dikompres ke maks 1100 px (JPEG) agar unggah &amp; simpan cepat</p>
                     </div>
                     <p id="post-image-status" class="hidden text-[11px] font-medium text-emerald-700 mt-2"></p>
@@ -232,7 +232,7 @@
 
                     <!-- Pratinjau Thumbnail + Tombol Ubah / Hapus -->
                     <div class="mt-4 flex items-center gap-3.5">
-                        <div class="w-28 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                        <div class="w-28 h-20 rounded-xl overflow-hidden border border-slate-700 bg-slate-700 shrink-0">
                             <img id="post-image-preview"
                                  src="{{ $isEdit && $post->featured_image ? $post->image_url : '/images/cars/innova-zenix.jpg' }}"
                                  data-default-src="{{ $isEdit && $post->featured_image ? $post->image_url : '/images/cars/innova-zenix.jpg' }}"
@@ -242,12 +242,12 @@
                         </div>
                         <div class="flex-1 space-y-2">
                             <button type="button" id="btn-change-image"
-                                    class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
-                                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-[#1E293B] hover:bg-[#1E293B] text-xs font-semibold text-slate-200 transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 Ubah Gambar
                             </button>
                             <button type="button" id="btn-reset-image"
-                                    class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-red-50 hover:border-red-200 text-xs font-semibold text-red-600 transition cursor-pointer">
+                                    class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-[#1E293B] hover:bg-red-50 hover:border-red-200 text-xs font-semibold text-red-600 transition cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                 Hapus
                             </button>
@@ -256,13 +256,13 @@
                 </div>
 
                 <!-- Card 2: Pengaturan Publikasi -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-                    <h3 class="text-sm font-bold text-slate-900">Pengaturan Publikasi</h3>
+                <div class="bg-[#1E293B] rounded-2xl border border-slate-700/90 shadow-xs p-5 space-y-4">
+                    <h3 class="text-sm font-bold text-white">Pengaturan Publikasi</h3>
 
                     <div>
-                        <label for="post-status" class="block text-xs font-semibold text-slate-600 mb-1.5">Status Publikasi</label>
+                        <label for="post-status" class="block text-xs font-semibold text-slate-300 mb-1.5">Status Publikasi</label>
                         <select id="post-status" name="status"
-                                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3 py-2.5 text-xs sm:text-sm font-medium text-[#F1F5F9] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                             <option value="published" {{ old('status', $post->status ?: 'published') === 'published' ? 'selected' : '' }}>
                                 Publikasikan Sekarang (Terbit)
                             </option>
@@ -273,16 +273,16 @@
                     </div>
 
                     <div>
-                        <label for="post-published-at" class="block text-xs font-semibold text-slate-600 mb-1.5">Tanggal Terbit</label>
+                        <label for="post-published-at" class="block text-xs font-semibold text-slate-300 mb-1.5">Tanggal Terbit</label>
                         <input type="datetime-local" id="post-published-at" name="published_at"
                                value="{{ old('published_at', optional($post->published_at ?? now())->format('Y-m-d\TH:i')) }}"
-                               class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                               class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3 py-2.5 text-xs sm:text-sm text-[#F1F5F9] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </div>
 
                     <div>
-                        <label for="post-author" class="block text-xs font-semibold text-slate-600 mb-1.5">Penulis / Author</label>
+                        <label for="post-author" class="block text-xs font-semibold text-slate-300 mb-1.5">Penulis / Author</label>
                         <select id="post-author" name="author_name"
-                                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none transition">
+                                class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3 py-2.5 text-xs sm:text-sm text-[#F1F5F9] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                             @foreach($authorOptions as $authorOption)
                                 <option value="{{ $authorOption }}" {{ $selectedAuthor === $authorOption ? 'selected' : '' }}>
                                     {{ $authorOption }}
@@ -296,17 +296,17 @@
                     <!-- Toggle Tampilkan di Beranda -->
                     <div class="pt-1 space-y-3 border-t border-slate-100">
                         <label for="show_on_home" class="flex items-center justify-between gap-3 cursor-pointer pt-2">
-                            <span class="text-xs font-bold text-slate-700">Tampilkan di Beranda</span>
+                            <span class="text-xs font-bold text-slate-200">Tampilkan di Beranda</span>
                             <span class="relative inline-flex items-center">
                                 <input type="checkbox" id="show_on_home" name="show_on_home" value="1"
                                        {{ old('show_on_home', $post->show_on_home ?? true) ? 'checked' : '' }}
                                        class="sr-only peer">
-                                <span class="w-10 h-5.5 bg-slate-200 rounded-full peer peer-checked:bg-emerald-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:shadow-xs after:transition-all peer-checked:after:translate-x-[18px]"></span>
+                                <span class="w-10 h-5.5 bg-slate-600 rounded-full peer peer-checked:bg-emerald-6000 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-[#1E293B] after:rounded-full after:h-4.5 after:w-4.5 after:shadow-xs after:transition-all peer-checked:after:translate-x-[18px]"></span>
                             </span>
                         </label>
 
-                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-                            <input type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-slate-600 text-amber-400 focus:ring-amber-500">
                             <span>Kirim Notifikasi ke Pembaca (Email/WA)</span>
                         </label>
                     </div>
@@ -314,16 +314,16 @@
                     <!-- Tombol Aksi Publikasi -->
                     <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                         <a href="{{ route('admin.posts.index') }}"
-                           class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                           class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-700 bg-[#1E293B] hover:bg-[#1E293B] text-xs font-semibold text-slate-200 transition">
                             Batal
                         </a>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="btn-save-draft"
-                                    class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                                    class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-slate-700 bg-[#1E293B] hover:bg-slate-700 text-xs font-semibold text-slate-200 transition cursor-pointer">
                                 Simpan ke Draft
                             </button>
                             <button type="button" id="btn-publish-now"
-                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
                                 <span>Simpan &amp; Publikasikan</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </button>
@@ -333,8 +333,8 @@
 
                 <!-- Card 3: Status Penyimpanan -->
                 <div id="autosave-banner"
-                     class="rounded-xl bg-emerald-50 border border-emerald-200/80 border-l-4 border-l-emerald-500 px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-emerald-700">
-                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                     class="rounded-xl bg-emerald-600 border border-emerald-500/80 border-l-4 border-l-emerald-500 px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-emerald-700">
+                    <svg class="w-4 h-4 text-emerald-100 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                     </svg>
                     <span id="autosave-text">Semua perubahan siap disimpan</span>
@@ -437,10 +437,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.type-pill').forEach(pill => {
                 const input = pill.querySelector('input[type="radio"]');
                 const active = input?.checked;
-                pill.classList.toggle('bg-white', active);
-                pill.classList.toggle('text-blue-600', active);
+                pill.classList.toggle('bg-[#1E293B]', active);
+                pill.classList.toggle('text-amber-400', active);
                 pill.classList.toggle('shadow-xs', active);
-                pill.classList.toggle('text-slate-600', !active);
+                pill.classList.toggle('text-slate-300', !active);
             });
         });
     });
@@ -466,8 +466,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!tag) return;
 
             const chip = document.createElement('span');
-            chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200/80 text-xs font-medium text-slate-700';
-            chip.innerHTML = `<span>${tag.name}</span><button type="button" class="text-slate-400 hover:text-slate-700 leading-none cursor-pointer" aria-label="Hapus tag">&times;</button>`;
+            chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 border border-slate-700/80 text-xs font-medium text-slate-200';
+            chip.innerHTML = `<span>${tag.name}</span><button type="button" class="text-slate-400 hover:text-slate-200 leading-none cursor-pointer" aria-label="Hapus tag">&times;</button>`;
             chip.querySelector('button').addEventListener('click', () => {
                 selectedIds = selectedIds.filter(item => item !== id);
                 renderTags();
@@ -489,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
             remaining.forEach(tag => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'px-2.5 py-1 rounded-md bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-medium text-slate-700 hover:text-blue-700 transition cursor-pointer';
+                btn.className = 'px-2.5 py-1 rounded-md bg-[#1E293B] hover:bg-amber-950 border border-slate-700 hover:border-amber-300 text-xs font-medium text-slate-200 hover:text-amber-400 transition cursor-pointer';
                 btn.textContent = `+ ${tag.name}`;
                 btn.addEventListener('click', () => {
                     selectedIds.push(tag.id);
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (imgStatus) {
             imgStatus.textContent = 'Mengompres gambar...';
             imgStatus.classList.remove('hidden', 'text-emerald-700');
-            imgStatus.classList.add('text-blue-600');
+            imgStatus.classList.add('text-amber-400');
         }
         if (autosaveText) autosaveText.textContent = 'Mengompres gambar agar proses simpan lebih cepat...';
 
@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         : `Gambar siap diunggah (${after})`;
                     if (imgStatus) {
                         imgStatus.textContent = summary;
-                        imgStatus.classList.remove('text-blue-600');
+                        imgStatus.classList.remove('text-amber-400');
                         imgStatus.classList.add('text-emerald-700');
                     }
                     if (autosaveText) autosaveText.textContent = summary;
@@ -563,14 +563,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ['dragenter', 'dragover'].forEach(evt => {
         dropzone?.addEventListener(evt, (e) => {
             e.preventDefault();
-            dropzone.classList.add('border-blue-500', 'bg-blue-50/50');
+            dropzone.classList.add('border-amber-500', 'bg-amber-950/50');
         });
     });
 
     ['dragleave', 'drop'].forEach(evt => {
         dropzone?.addEventListener(evt, (e) => {
             e.preventDefault();
-            dropzone.classList.remove('border-blue-500', 'bg-blue-50/50');
+            dropzone.classList.remove('border-amber-500', 'bg-amber-950/50');
         });
     });
 
