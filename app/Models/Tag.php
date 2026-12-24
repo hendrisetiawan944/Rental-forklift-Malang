@@ -17,11 +17,11 @@ class Tag extends Model
 
     public function posts(): BelongsToMany
     {
-        return $this->belongsToMany(Post::class);
+        return $this->belongsToMany(Post::class, 'post_tag', 'tag_id', 'post_id');
     }
 
     public function caseStudies(): BelongsToMany
     {
-        return $this->belongsToMany(CarCaseStudy::class);
+        return $this->belongsToMany(ForkliftCaseStudy::class, 'forklift_case_study_tag', 'tag_id', 'forklift_case_study_id');
     }
 }

@@ -16,8 +16,13 @@
         $selectedTagIds = collect(old('tags', $isEdit ? $post->tags->pluck('id')->all() : []))->map(fn ($id) => (int) $id)->values()->all();
         $allTagsPayload = $tags->map(fn ($t) => ['id' => (int) $t->id, 'name' => $t->name])->values()->all();
         $storedAuthor = $isEdit ? $post->author_name : null;
+<<<<<<< HEAD
         $selectedAuthor = old('author_name', $storedAuthor ?: 'Admin Rental Mobil Malang');
         $authorOptions = ['Admin Rental Mobil Malang'];
+=======
+        $selectedAuthor = old('author_name', $storedAuthor ?: 'Admin Forklift Malang');
+        $authorOptions = ['Admin Forklift Malang'];
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         if ($isEdit && $storedAuthor && ! in_array($storedAuthor, $authorOptions, true)) {
             $authorOptions[] = $storedAuthor;
         }

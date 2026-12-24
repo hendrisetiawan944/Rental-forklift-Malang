@@ -16,8 +16,13 @@
         $consItems = old('cons', $caseStudy->cons ?: ['']);
         $selectedTags = old('tags', $isEdit ? $caseStudy->tags->pluck('id')->all() : []);
         $storedCsAuthor = $isEdit ? $caseStudy->author_name : null;
+<<<<<<< HEAD
         $selectedCsAuthor = old('author_name', $storedCsAuthor ?: 'Admin Rental Mobil Malang');
         $csAuthorOptions = ['Admin Rental Mobil Malang'];
+=======
+        $selectedCsAuthor = old('author_name', $storedCsAuthor ?: 'Admin Forklift Malang');
+        $csAuthorOptions = ['Admin Forklift Malang'];
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         if ($isEdit && $storedCsAuthor && ! in_array($storedCsAuthor, $csAuthorOptions, true)) {
             $csAuthorOptions[] = $storedCsAuthor;
         }

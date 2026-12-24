@@ -74,7 +74,11 @@ class PostController extends Controller
                 'status' => 'published',
                 'show_on_home' => true,
                 'read_time' => 5,
+<<<<<<< HEAD
                 'author_name' => 'Admin Rental Mobil Malang',
+=======
+                'author_name' => 'Admin Forklift Malang',
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
                 'published_at' => now(),
             ]),
             'categories' => Category::select(['id', 'name'])->orderBy('name')->get(),
@@ -92,7 +96,12 @@ class PostController extends Controller
         $data['slug'] = $this->uniqueSlug($slugSource);
 
         if ($request->hasFile('featured_image')) {
+<<<<<<< HEAD
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
+=======
+            $imageCol = Post::firstExistingColumn(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']) ?? 'featured_image';
+            $data[$imageCol] = $this->storeImage($request->file('featured_image'), $imageCol);
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         }
 
         $post = $this->persistWithUniqueSlug(function (string $slug) use ($data): Post {
@@ -132,8 +141,14 @@ class PostController extends Controller
         $data['slug'] = $this->uniqueSlug($slugSource, $post->id, $post->slug);
 
         if ($request->hasFile('featured_image')) {
+<<<<<<< HEAD
             $this->deleteOldUploadedImage($post->featured_image);
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
+=======
+            $this->deleteOldUploadedImage($post->raw_image);
+            $imageCol = Post::firstExistingColumn(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']) ?? 'featured_image';
+            $data[$imageCol] = $this->storeImage($request->file('featured_image'), $imageCol);
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         }
 
         $this->persistWithUniqueSlug(function (string $slug) use ($post, $data): Post {
@@ -198,12 +213,15 @@ class PostController extends Controller
             $publishedAt = now();
         }
 
+        $cleanContent = ContentSanitizer::clean($validated['content']);
+
         return [
             'category_id' => $validated['category_id'] ?? null,
             'type' => $validated['type'],
             'title' => trim($validated['title']),
             'excerpt' => trim($validated['excerpt']),
-            'content' => ContentSanitizer::clean($validated['content']),
+            'content' => $cleanContent,
+            'body' => $cleanContent,
             'author_name' => $validated['author_name'],
             'read_time' => $validated['read_time'] ?? 5,
             'status' => $status,
@@ -263,9 +281,9 @@ class PostController extends Controller
             && (str_contains($message, 'slug') || str_contains($message, 'duplicate') || str_contains($message, 'unique'));
     }
 
-    protected function storeImage($file): string
+    protected function storeImage($file, string $column = 'featured_image'): string
     {
-        return ImageUploadHelper::store($file, 'posts');
+        return ImageUploadHelper::storeForColumn($file, 'posts', 'posts', $column);
     }
 
     protected function deleteOldUploadedImage(?string $path): void

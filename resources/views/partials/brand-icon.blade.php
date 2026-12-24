@@ -1,5 +1,5 @@
 <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
-     alt="Logo Rental Mobil Malang"
+     alt="Logo Rental Forklift Malang"
      width="256"
      height="284"
      decoding="async"

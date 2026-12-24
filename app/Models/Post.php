@@ -30,10 +30,12 @@ class Post extends Model
         'slug',
         'excerpt',
         'content',
+        'body',
         'featured_image',
         'author_name',
         'read_time',
         'status',
+        'is_published',
         'show_on_home',
         'views_count',
         'published_at',
@@ -105,7 +107,7 @@ class Post extends Model
 
     public function tags(): BelongsToMany
     {
-        return $this->belongsToMany(Tag::class);
+        return $this->belongsToMany(Tag::class, 'post_tag', 'post_id', 'tag_id');
     }
 
     public function pageViews(): MorphMany
@@ -123,6 +125,73 @@ class Post extends Model
         return $this->type === 'news' ? 'Berita' : 'Artikel';
     }
 
+<<<<<<< HEAD
+=======
+    public function getCategoryLabelAttribute(): string
+    {
+        if ($this->relationLoaded('category') && $this->getRelation('category')) {
+            return (string) $this->getRelation('category')->name;
+        }
+
+        $direct = $this->firstFilledAttribute(['category_name', 'category_label']);
+        if (is_string($direct) && trim($direct) !== '') {
+            return trim($direct);
+        }
+
+        return $this->short_type_label;
+    }
+
+    public function getTypeAttribute(): string
+    {
+        return (string) $this->firstFilledAttribute(['type', 'post_type'], 'article');
+    }
+
+    public function getContentAttribute(): string
+    {
+        return (string) $this->firstFilledAttribute(['content', 'body'], '');
+    }
+
+    public function getBodyAttribute(): string
+    {
+        return (string) $this->firstFilledAttribute(['body', 'content'], '');
+    }
+
+    public function getAuthorNameAttribute(): string
+    {
+        return (string) $this->firstFilledAttribute(['author_name', 'author'], 'Admin Forklift Malang');
+    }
+
+    public function getReadTimeAttribute(): int
+    {
+        return (int) $this->firstFilledAttribute(['read_time', 'reading_time'], 5);
+    }
+
+    public function getViewsCountAttribute(): int
+    {
+        return (int) $this->firstFilledAttribute(['views_count', 'views'], 0);
+    }
+
+    public function getStatusAttribute(): string
+    {
+        if (array_key_exists('status', $this->attributes) && $this->attributes['status']) {
+            return (string) $this->attributes['status'];
+        }
+
+        if (array_key_exists('is_published', $this->attributes)) {
+            return $this->attributes['is_published'] ? 'published' : 'draft';
+        }
+
+        return 'published';
+    }
+
+    public function getRawImageAttribute(): ?string
+    {
+        $val = $this->firstFilledAttribute(['featured_image', 'cover_image', 'image', 'thumbnail', 'image_url']);
+
+        return is_string($val) && trim($val) !== '' ? trim($val) : null;
+    }
+
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
     public function getImageUrlAttribute(): string
     {
         $fallback = '/images/posts/malang-road.jpg';

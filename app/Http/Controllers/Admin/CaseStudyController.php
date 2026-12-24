@@ -3,8 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\CarCaseStudy;
 use App\Models\Category;
+<<<<<<< HEAD
+=======
+use App\Models\ForkliftCaseStudy;
+use App\Models\ForkliftUnit;
+use App\Models\ForkliftUnitImage;
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 use App\Models\Tag;
 use App\Support\ImageUploadHelper;
 use App\Support\PublicCache;
@@ -35,12 +40,79 @@ class CaseStudyController extends Controller
             'is_featured', 'status', 'views_count', 'updated_at',
         ])->with('category:id,name');
 
+<<<<<<< HEAD
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('brand', 'like', "%{$search}%")
                     ->orWhere('founder', 'like', "%{$search}%");
             });
+=======
+        $caseStudies = $emptyPaginator;
+        $segments = self::SEGMENTS;
+
+        try {
+            if ($this->usesForkliftUnitsTable()) {
+                $query = ForkliftUnit::query()->with('images');
+
+                if ($search !== '') {
+                    $query->searchKeyword($search);
+                }
+
+                if ($segment !== '') {
+                    $query->filterSegment($segment);
+                }
+
+                if ($status !== '') {
+                    if (ForkliftUnit::tableHasColumn('status')) {
+                        $query->where('status', $status);
+                    } elseif (ForkliftUnit::tableHasColumn('is_active')) {
+                        $query->where('is_active', $status === 'published');
+                    }
+                }
+
+                if (ForkliftUnit::tableHasColumn('updated_at')) {
+                    $query->orderByDesc('updated_at');
+                } else {
+                    $query->orderByDesc('id');
+                }
+
+                $caseStudies = $query->paginate(10)->withQueryString();
+                $segments = $this->resolveAvailableSegments();
+            } elseif (Schema::hasTable('forklift_case_studies')) {
+                $query = ForkliftCaseStudy::query();
+
+                if (Schema::hasTable('categories') && ForkliftCaseStudy::tableHasColumn('category_id')) {
+                    $query->with('category:id,name');
+                }
+
+                if ($search !== '') {
+                    $query->where(function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('brand', 'like', "%{$search}%")
+                            ->orWhere('founder', 'like', "%{$search}%");
+                    });
+                }
+
+                if ($segment !== '' && ForkliftCaseStudy::tableHasColumn('segment')) {
+                    $query->where('segment', $segment);
+                }
+
+                if ($status !== '' && ForkliftCaseStudy::tableHasColumn('status')) {
+                    $query->where('status', $status);
+                }
+
+                if (ForkliftCaseStudy::tableHasColumn('updated_at')) {
+                    $query->orderByDesc('updated_at');
+                } else {
+                    $query->orderByDesc('id');
+                }
+
+                $caseStudies = $query->paginate(10)->withQueryString();
+            }
+        } catch (QueryException|\Throwable) {
+            $caseStudies = $emptyPaginator;
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         }
 
         if ($segment !== '') {
@@ -67,9 +139,21 @@ class CaseStudyController extends Controller
         return view('admin.case-studies.form', [
             'caseStudy' => new CarCaseStudy([
                 'status' => 'published',
+<<<<<<< HEAD
                 'rating' => 4.7,
                 'read_time' => 7,
                 'author_name' => 'Admin Rental Mobil Malang',
+=======
+                'rating' => 4.9,
+                'read_time' => 5,
+                'author_name' => 'Admin Forklift Malang',
+            ])
+            : new ForkliftCaseStudy([
+                'status' => 'published',
+                'rating' => 4.9,
+                'read_time' => 5,
+                'author_name' => 'Admin Forklift Malang',
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
                 'pros' => [''],
                 'cons' => [''],
             ]),
@@ -84,16 +168,54 @@ class CaseStudyController extends Controller
     {
         $validated = $this->validateData($request);
         $data = $this->preparePayload($request, $validated);
+<<<<<<< HEAD
         $data['user_id'] = auth()->id();
         $data['slug'] = $this->uniqueSlug(($validated['slug'] ?? '') ?: $validated['name']);
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
+=======
+        $slugSource = trim((string) ($validated['slug'] ?? '')) ?: $validated['name'];
+
+        $uploadedImage = null;
+        if ($request->hasFile('featured_image')) {
+            $uploadedImage = $this->storeImage($request->file('featured_image'));
         }
 
-        $caseStudy = CarCaseStudy::create($data);
+        if ($this->usesForkliftUnitsTable()) {
+            $data['slug'] = $this->uniqueForkliftSlug($slugSource);
+            $filtered = $this->mapForkliftUnitPayload($data, $uploadedImage);
+            $unit = ForkliftUnit::create($filtered);
+
+            if ($uploadedImage !== null && $this->shouldSaveToUnitImagesTable()) {
+                $this->storeForkliftUnitImage($unit->id, $uploadedImage);
+            }
+
+            PublicCache::flushCaseStudies();
+
+            return redirect()->route('admin.case-studies.index')
+                ->with('success', 'Unit forklift "' . $unit->name . '" berhasil ditambahkan.');
+        }
+
+        if (! Schema::hasTable('forklift_case_studies')) {
+            return redirect()->route('admin.case-studies.index')
+                ->with('error', 'Tabel unit/studi kasus forklift belum tersedia di database.');
+        }
+
+        $data['user_id'] = auth()->id();
+        $data['slug'] = $this->uniqueCaseStudySlug($slugSource);
+        if ($uploadedImage !== null) {
+            $data['featured_image'] = $uploadedImage;
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
+        }
+
+        $caseStudy = ForkliftCaseStudy::create($data);
         $tagIds = $this->resolveValidTagIds($request->input('tags', []));
+<<<<<<< HEAD
         if ($tagIds !== []) {
+=======
+        if ($tagIds !== [] && Schema::hasTable('forklift_case_study_tag')) {
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
             $caseStudy->tags()->sync($tagIds);
         }
         PublicCache::flushCaseStudies();
@@ -104,7 +226,26 @@ class CaseStudyController extends Controller
 
     public function edit(CarCaseStudy $caseStudy): View
     {
+<<<<<<< HEAD
         $caseStudy->load('tags:id,name');
+=======
+        if ($this->usesForkliftUnitsTable()) {
+            $unit = ForkliftUnit::query()->with('images')->findOrFail($caseStudy);
+
+            return view('admin.case-studies.form', [
+                'caseStudy' => $unit,
+                'segments' => $this->resolveAvailableSegments(),
+                'categories' => $this->safeCategories(),
+                'tags' => $this->safeTags(),
+                'isEdit' => true,
+            ]);
+        }
+
+        $record = ForkliftCaseStudy::findOrFail($caseStudy);
+        if (Schema::hasTable('forklift_case_study_tag') && Schema::hasTable('tags')) {
+            $record->load('tags:id,name');
+        }
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
         return view('admin.case-studies.form', [
             'caseStudy' => $caseStudy,
@@ -126,8 +267,54 @@ class CaseStudyController extends Controller
             $data['featured_image'] = $this->storeImage($request->file('featured_image'));
         }
 
+<<<<<<< HEAD
         $caseStudy->update($data);
         $caseStudy->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+=======
+        if ($this->usesForkliftUnitsTable()) {
+            $unit = ForkliftUnit::query()->with('images')->findOrFail($caseStudy);
+            $data = $this->preparePayload($request, $validated, $unit);
+            $data['slug'] = $this->uniqueForkliftSlug(
+                trim((string) ($validated['slug'] ?? '')) ?: $validated['name'],
+                $unit->id,
+                $unit->slug
+            );
+
+            if ($uploadedImage !== null) {
+                $this->deleteOldUploadedImage($unit->raw_image);
+            }
+
+            $filtered = $this->mapForkliftUnitPayload($data, $uploadedImage);
+            $unit->update($filtered);
+
+            if ($uploadedImage !== null && $this->shouldSaveToUnitImagesTable()) {
+                $this->storeForkliftUnitImage($unit->id, $uploadedImage);
+            }
+
+            PublicCache::flushCaseStudies();
+
+            return redirect()->route('admin.case-studies.index')
+                ->with('success', 'Unit forklift "' . $unit->name . '" berhasil diperbarui.');
+        }
+
+        $record = ForkliftCaseStudy::findOrFail($caseStudy);
+        $data = $this->preparePayload($request, $validated, $record);
+        $data['slug'] = $this->uniqueCaseStudySlug(
+            trim((string) ($validated['slug'] ?? '')) ?: $validated['name'],
+            $record->id,
+            $record->slug
+        );
+
+        if ($uploadedImage !== null) {
+            $this->deleteOldUploadedImage($record->featured_image);
+            $data['featured_image'] = $uploadedImage;
+        }
+
+        $record->update($data);
+        if (Schema::hasTable('forklift_case_study_tag')) {
+            $record->tags()->sync($this->resolveValidTagIds($request->input('tags', [])));
+        }
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         PublicCache::flushCaseStudies();
 
         return redirect()->route('admin.case-studies.index')
@@ -136,9 +323,27 @@ class CaseStudyController extends Controller
 
     public function destroy(CarCaseStudy $caseStudy): RedirectResponse
     {
+<<<<<<< HEAD
         $name = $caseStudy->name;
         $this->deleteOldUploadedImage($caseStudy->featured_image);
         $caseStudy->delete();
+=======
+        if ($this->usesForkliftUnitsTable()) {
+            $unit = ForkliftUnit::query()->with('images')->findOrFail($caseStudy);
+            $name = $unit->name;
+            $this->deleteOldUploadedImage($unit->raw_image);
+            $unit->delete();
+            PublicCache::flushCaseStudies();
+
+            return redirect()->route('admin.case-studies.index')
+                ->with('success', 'Unit forklift "' . $name . '" berhasil dihapus.');
+        }
+
+        $record = ForkliftCaseStudy::findOrFail($caseStudy);
+        $name = $record->name;
+        $this->deleteOldUploadedImage($record->featured_image);
+        $record->delete();
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
         PublicCache::flushCaseStudies();
 
         return redirect()->route('admin.case-studies.index')
@@ -274,7 +479,14 @@ class CaseStudyController extends Controller
 
     protected function uniqueSlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
     {
+<<<<<<< HEAD
         $base = Str::slug($source) ?: 'studi-kasus-mobil';
+=======
+        $base = Str::slug($source) ?: 'unit-forklift';
+
+        if (! ForkliftUnit::tableHasColumn('slug')) {
+            return $base;
+        }
 
         if ($currentSlug !== null && $base === $currentSlug) {
             return $currentSlug;
@@ -284,7 +496,30 @@ class CaseStudyController extends Controller
         $counter = 2;
 
         while (
-            CarCaseStudy::where('slug', $slug)
+            ForkliftUnit::where('slug', $slug)
+                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            $slug = $base . '-' . $counter++;
+        }
+
+        return $slug;
+    }
+
+    protected function uniqueCaseStudySlug(string $source, ?int $ignoreId = null, ?string $currentSlug = null): string
+    {
+        $base = Str::slug($source) ?: 'unit-forklift';
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
+
+        if ($currentSlug !== null && $base === $currentSlug) {
+            return $currentSlug;
+        }
+
+        $slug = $base;
+        $counter = 2;
+
+        while (
+            ForkliftCaseStudy::where('slug', $slug)
                 ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
                 ->exists()
         ) {
@@ -296,7 +531,12 @@ class CaseStudyController extends Controller
 
     protected function storeImage($file): string
     {
-        return ImageUploadHelper::store($file, 'case-studies');
+        $table = $this->usesForkliftUnitsTable() ? 'forklift_units' : 'forklift_case_studies';
+        $col = $this->usesForkliftUnitsTable()
+            ? (ForkliftUnit::firstExistingColumn(['featured_image', 'primary_image', 'image_url', 'image', 'thumbnail', 'photo']) ?? 'featured_image')
+            : 'featured_image';
+
+        return ImageUploadHelper::storeForColumn($file, 'case-studies', $table, $col);
     }
 
     protected function deleteOldUploadedImage(?string $path): void

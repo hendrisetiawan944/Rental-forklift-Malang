@@ -15,8 +15,79 @@ class TaxonomyController extends Controller
 {
     public function index(): View
     {
+<<<<<<< HEAD
         $categories = Category::withCount(['caseStudies', 'posts'])->orderBy('name')->get();
         $tags = Tag::withCount(['caseStudies', 'posts'])->orderBy('name')->get();
+=======
+        $categories = collect();
+        $tags = collect();
+
+        try {
+            if (Schema::hasTable('categories')) {
+                $catQuery = Category::query();
+                if (Schema::hasColumn('categories', 'name')) {
+                    $catQuery->orderBy('name');
+                } else {
+                    $catQuery->orderBy('id');
+                }
+
+                $counts = [];
+                if (
+                    Schema::hasTable('forklift_case_studies')
+                    && Schema::hasColumn('forklift_case_studies', 'category_id')
+                ) {
+                    $counts[] = 'caseStudies';
+                }
+                if (
+                    Schema::hasTable('posts')
+                    && Schema::hasColumn('posts', 'category_id')
+                ) {
+                    $counts[] = 'posts';
+                }
+                if ($counts !== []) {
+                    $catQuery->withCount($counts);
+                }
+                $categories = $catQuery->get();
+            }
+        } catch (QueryException|\Throwable) {
+            $categories = collect();
+        }
+
+        try {
+            if (Schema::hasTable('tags')) {
+                $tagQuery = Tag::query();
+                if (Schema::hasColumn('tags', 'name')) {
+                    $tagQuery->orderBy('name');
+                } else {
+                    $tagQuery->orderBy('id');
+                }
+
+                $counts = [];
+                if (
+                    Schema::hasTable('forklift_case_study_tag')
+                    && Schema::hasTable('forklift_case_studies')
+                    && Schema::hasColumn('forklift_case_study_tag', 'tag_id')
+                    && Schema::hasColumn('forklift_case_study_tag', 'forklift_case_study_id')
+                ) {
+                    $counts[] = 'caseStudies';
+                }
+                if (
+                    Schema::hasTable('post_tag')
+                    && Schema::hasTable('posts')
+                    && Schema::hasColumn('post_tag', 'tag_id')
+                    && Schema::hasColumn('post_tag', 'post_id')
+                ) {
+                    $counts[] = 'posts';
+                }
+                if ($counts !== []) {
+                    $tagQuery->withCount($counts);
+                }
+                $tags = $tagQuery->get();
+            }
+        } catch (QueryException|\Throwable) {
+            $tags = collect();
+        }
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
 
         return view('admin.taxonomy.index', compact('categories', 'tags'));
     }

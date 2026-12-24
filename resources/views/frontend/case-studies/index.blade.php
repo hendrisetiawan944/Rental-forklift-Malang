@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Daftar Unit Mobil — Rental Mobil Malang')
+@section('title', 'Daftar Unit Mobil — Rental Forklift Malang')
 
 @section('content')
     <section class="bg-[#1E293B] border-b border-slate-700/80 py-10">

@@ -20,7 +20,7 @@ class Category extends Model
 
     public function caseStudies(): HasMany
     {
-        return $this->hasMany(CarCaseStudy::class);
+        return $this->hasMany(ForkliftCaseStudy::class, 'category_id');
     }
 
     public function posts(): HasMany

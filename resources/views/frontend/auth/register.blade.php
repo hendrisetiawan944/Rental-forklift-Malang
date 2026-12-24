@@ -1,14 +1,20 @@
 @extends('layouts.public')
 
-@section('title', 'Daftar Akun Pembaca — Rental Mobil Malang')
+@section('title', 'Daftar Akun Pembaca — Rental Forklift Malang')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-14">
         <div class="bg-[#1E293B] rounded-2xl border border-slate-700 shadow-sm p-7 sm:p-8">
             <div class="text-center mb-6">
+<<<<<<< HEAD
                 <span class="inline-flex px-3 py-1 rounded-full bg-amber-950 text-amber-400 text-xs font-bold mb-2">Bergabung Gratis</span>
                 <h1 class="text-2xl font-extrabold text-white">Daftar Akun Baru</h1>
                 <p class="text-sm text-slate-400 mt-1">Buat akun pembaca Rental Mobil Malang dalam hitungan detik</p>
+=======
+                <span class="inline-flex px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">Bergabung Gratis</span>
+                <h1 class="text-2xl font-extrabold text-slate-900">Daftar Akun Baru</h1>
+                <p class="text-sm text-slate-500 mt-1">Buat akun pembaca Rental Forklift Malang dalam hitungan detik</p>
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
             </div>
 
             @if($errors->any())

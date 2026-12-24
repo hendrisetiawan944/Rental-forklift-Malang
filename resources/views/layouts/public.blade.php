@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Rental Mobil Malang — Studi Kasus & Edukasi Otomotif')</title>
+    <title>@yield('title', 'Rental Forklift Malang — Sewa Forklift & Solusi Material Handling')</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
@@ -21,16 +21,21 @@
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL MOBIL MALANG — Sewa Mobil &amp; Edukasi Otomotif">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT MALANG — Sewa Forklift &amp; Material Handling">
                         <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
-                             alt="Logo RENTAL MOBIL MALANG"
+                             alt="Logo RENTAL FORKLIFT MALANG"
                              width="256"
                              height="284"
                              decoding="async"
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
+<<<<<<< HEAD
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] font-medium text-slate-400">Sewa Mobil &amp; Edukasi Otomotif</span>
+=======
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL FORKLIFT MALANG</span>
+                            <span class="block text-[11px] font-medium text-slate-500">Sewa Forklift &amp; Material Handling</span>
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
                         </span>
                     </a>
                 </div>
@@ -142,13 +147,18 @@
     <footer class="bg-[#090E1A] text-slate-300 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-                <!-- Kolom 1: Rental Mobil Malang -->
+                <!-- Kolom 1: Rental Forklift Malang -->
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-3">
                         @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                         <div>
+<<<<<<< HEAD
                             <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL MOBIL MALANG</span>
                             <span class="block text-[11px] text-amber-400 font-medium">Sewa Mobil &amp; Edukasi Otomotif</span>
+=======
+                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL FORKLIFT MALANG</span>
+                            <span class="block text-[11px] text-blue-400 font-medium">Sewa Forklift &amp; Material Handling</span>
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
                         </div>
                     </div>
 
@@ -181,9 +191,15 @@
                 </div>
             </div>
 
+<<<<<<< HEAD
             <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
                 <p>&copy; 2026 Rental Mobil Malang. Hak Cipta Dilindungi.</p>
                 <p>Sewa Mobil &amp; Edukasi Otomotif</p>
+=======
+            <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+                <p>&copy; 2026 Rental Forklift Malang. Hak Cipta Dilindungi.</p>
+                <p>Sewa Forklift &amp; Solusi Material Handling</p>
+>>>>>>> 22831b4 (Remove remaining car_case_studies references, harden image upload & schema guards, and unify Rental Forklift Malang branding)
             </div>
         </div>
     </footer>
