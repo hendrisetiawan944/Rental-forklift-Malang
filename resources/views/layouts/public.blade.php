@@ -29,8 +29,13 @@
                              decoding="async"
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
+<<<<<<< HEAD
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0F172A] uppercase">RENTAL FORKLIFT MALANG</span>
                             <span class="block text-[11px] font-medium text-slate-400">Sewa Forklift &amp; Material Handling</span>
+=======
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-white uppercase">RENTAL FORKLIFT MALANG</span>
+                            <span class="block text-[11px] font-medium text-amber-300">Sewa Forklift &amp; Material Handling</span>
+>>>>>>> 3cad9b3 (ganti warna)
                         </span>
                     </a>
                 </div>
@@ -182,8 +187,13 @@
             </div>
 
             <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+<<<<<<< HEAD
                 <p>&copy; 2026 Rental Forklift Malang. Hak Cipta Dilindungi.</p>
                 <p>Sewa Forklift &amp; Solusi Material Handling</p>
+=======
+                <p>&copy; 2026 Rental Mobil Malang. Hak Cipta Dilindungi.</p>
+                <p>Sewa Forklift &amp; Material Handling</p>
+>>>>>>> 3cad9b3 (ganti warna)
             </div>
         </div>
     </footer>
