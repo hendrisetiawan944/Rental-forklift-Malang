@@ -22,7 +22,7 @@
                     <header class="px-6 sm:px-8 lg:px-10 pt-7 sm:pt-8 pb-6">
                         <!-- Badge Tipe & Kategori -->
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $post->type === 'news' ? 'bg-amber-950 text-amber-400 border border-amber-700/80' : 'bg-emerald-600 text-emerald-700 border border-emerald-500/80' }}">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $post->type === 'news' ? 'bg-amber-950 text-amber-400 border border-amber-700/80' : 'bg-emerald-700 text-white border border-emerald-500/80' }}">
                                 {{ $post->type_label }}
                             </span>
                             @if($post->category)

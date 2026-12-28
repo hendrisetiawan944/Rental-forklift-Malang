@@ -50,7 +50,7 @@
                     </a>
                     <div class="p-5 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs text-slate-400 mb-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full {{ $post->type === 'news' ? 'bg-amber-950 text-amber-400' : 'bg-emerald-600 text-emerald-700' }} font-semibold">
+                            <span class="px-2.5 py-0.5 rounded-full {{ $post->type === 'news' ? 'bg-amber-950 text-amber-400' : 'bg-emerald-700 text-white' }} font-semibold">
                                 {{ $post->category?->name ?? $post->short_type_label }}
                             </span>
                             <span>{{ optional($post->published_at ?? $post->created_at)->translatedFormat('d M Y') }}</span>
