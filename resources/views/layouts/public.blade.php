@@ -16,7 +16,7 @@
 </head>
 <body data-page-type="public" class="bg-[#0F172A] text-[#F1F5F9] antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
-    <header class="sticky top-0 z-40 bg-[#090E1A]/95 backdrop-blur border-b border-slate-700/70">
+    <header class="sticky top-0 z-40 bg-[#090E1A] border-b border-slate-700/70">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
@@ -29,7 +29,7 @@
                              decoding="async"
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
-                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-white uppercase">RENTAL FORKLIFT MALANG</span>
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-white uppercase">RENTAL FORKLIFT & CRANE MALANG</span>
                             <span class="block text-[11px] font-medium text-amber-300">Sewa Forklift &amp; Material Handling</span>
                         </span>
                     </a>
