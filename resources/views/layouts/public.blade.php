@@ -22,7 +22,7 @@
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT MALANG — Sewa Forklift &amp; Material Handling">
-                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
+                        <img src="{{ asset('images/Gemini_Generated_Image.png') }}?v=2"
                              alt="Logo RENTAL FORKLIFT MALANG"
                              width="256"
                              height="284"
