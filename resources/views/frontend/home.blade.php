@@ -1,178 +1,1313 @@
 @extends('layouts.public')
 
-@section('title', 'Rental Forklift & Crane Malang | Sewa Forklift dan Crane')
+@section('title', 'Rental Forklift Malang — Studi Kasus & Edukasi Otomotif')
 
 @section('content')
-    <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#0B1324] via-[#14233A] to-[#20334B] text-white">
-        <div class="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
-            <div class="absolute -top-32 right-0 h-[32rem] w-[32rem] rounded-full bg-amber-400/20 blur-3xl"></div>
-            <div class="absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl"></div>
-            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] bg-[size:42px_42px]"></div>
-        </div>
+    <!-- 1. HERO SECTION (Studio Terang Putih-Biru Lembut + Platform Melingkar Dua Toyota Innova Zenix Hybrid) -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-r from-white via-[#FAFDFE] to-[#EAF2FA] border-b border-slate-700/60">
+        <!-- Pencahayaan Studio Halus Full-Width -->
+        <div class="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_80%_48%,rgba(224,242,254,0.35),transparent_72%)]" aria-hidden="true"></div>
 
-        <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-24">
-            <div class="relative z-10">
-                <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[.16em] text-amber-300">
-                    <span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24]"></span>
-                    Layanan alat berat Malang Raya
+        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                <!-- Kiri: Konten Hero -->
+                <div class="lg:col-span-6 relative z-20 space-y-5">
+                    <!-- Badge Atas -->
+                    <div data-gsap="hero-item" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#090E1A]/95 border border-amber-700/80 text-white text-[10.5px] font-bold tracking-wider uppercase shadow-2xs">
+                        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        PLATFORM SEWA MOBIL &amp; EDUKASI OTOMOTIF TERBAIK DI MALANG
+                    </div>
+
+                    <!-- Judul Utama -->
+                    <h1 data-gsap="hero-item" class="text-[2rem] sm:text-[2.5rem] lg:text-[2.85rem] xl:text-[3.05rem] font-extrabold text-[#0F172A] tracking-tight leading-[1.12]">
+                        Sewa Mobil Malang Terbaik &amp; Edukasi Otomotif Terpercaya
+                    </h1>
+
+                    <!-- Deskripsi -->
+                    <p data-gsap="hero-item" class="text-sm sm:text-[15px] text-slate-700 leading-[1.7] max-w-[555px]">
+                        Solusi rental mobil terpercaya di Malang Raya dengan armada prima, pilihan lepas kunci atau driver lokal berpengalaman, serta jaminan kebersihan, performa, perawatan rutin, dan edukasi teknis transparan untuk kenyamanan perjalanan Anda ke Batu, Bromo, dan sekitarnya.
+                    </p>
+
+                    <!-- 2 Tombol CTA -->
+                    <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#studi-kasus-populer" data-motion="btn"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-amber-600/25 transition">
+                            <span>Jelajahi Unit Mobil</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="{{ route('case-studies.index') }}" data-motion="btn"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1E293B] hover:bg-[#1E293B] text-[#F1F5F9] font-semibold text-xs sm:text-sm border border-slate-600/90 shadow-2xs transition">
+                            <span>Lihat Daftar Mobil</span>
+                        </a>
+                    </div>
+
+                    <!-- 4 Pill Fitur (Sejajar 1 Baris di Desktop) -->
+                    <div data-gsap="hero-item" class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 xl:gap-2 pt-2">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1E293B] border border-slate-700/90 shadow-2xs text-[10.5px] xl:text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0">
+                            <svg class="w-3 h-3 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            Lepas Kunci &amp; Driver
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1E293B] border border-slate-700/90 shadow-2xs text-[10.5px] xl:text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0">
+                            <svg class="w-3 h-3 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Analisis Teknis Lengkap
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1E293B] border border-slate-700/90 shadow-2xs text-[10.5px] xl:text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0">
+                            <svg class="w-3 h-3 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                            Unit Terawat &amp; Higienis
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1E293B] border border-slate-700/90 shadow-2xs text-[10.5px] xl:text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0">
+                            <svg class="w-3 h-3 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Bebas Khawatir 24/7
+                        </span>
+                    </div>
                 </div>
-                <h1 class="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                    Rental Forklift <span class="text-amber-400">&amp; Crane</span> Malang
-                </h1>
-                <p class="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-                    Solusi sewa forklift dan crane untuk bongkar muat, pemindahan material, dan kebutuhan proyek. Ceritakan pekerjaan Anda, kami bantu mencarikan unit yang sesuai.
-                </p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20konsultasi%20sewa%20forklift%20atau%20crane%20di%20Malang." target="_blank" rel="noopener noreferrer" data-motion="btn"
-                       class="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-950/30 transition hover:bg-amber-300">
-                        Konsultasi kebutuhan unit <span aria-hidden="true">&rarr;</span>
-                    </a>
-                    <a href="#studi-kasus-populer" data-motion="btn"
-                       class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition hover:border-amber-300/60 hover:bg-white/10">
-                        Lihat layanan
-                    </a>
-                </div>
-                <div class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-300 sm:text-sm">
-                    <span class="inline-flex items-center gap-2"><span class="text-amber-400">?</span> Forklift untuk kebutuhan material</span>
-                    <span class="inline-flex items-center gap-2"><span class="text-amber-400">?</span> Crane untuk pekerjaan angkat</span>
-                    <span class="inline-flex items-center gap-2"><span class="text-amber-400">?</span> Area Malang Raya dan sekitarnya</span>
+
+                <!-- Kanan: Platform Melingkar Utuh + Dua Toyota Innova Zenix (Putih & Gelap) + 4 Callout Persis Referensi -->
+                <div class="lg:col-span-6 relative" data-gsap="hero-media">
+                    <div class="relative mx-auto w-full max-w-[720px] aspect-[16/9] flex items-center justify-center">
+                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=5"
+                             alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar — Luxury MPV Premium, Kabin Luas 7-Seater, Performa dan Efisiensi Tinggi"
+                             fetchpriority="high"
+                             decoding="async"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                             class="w-full h-full object-contain scale-[1.10] lg:scale-[1.15] brightness-[1.03] contrast-[1.03] mix-blend-multiply select-none"
+                             style="-webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);">
+                        <ul class="sr-only">
+                            <li>Toyota Innova Zenix (Hybrid)</li>
+                            <li>Luxury MPV Premium</li>
+                            <li>Kabin Luas 7-Seater</li>
+                            <li>Performa &amp; Efisiensi Tinggi</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <div class="relative mx-auto w-full max-w-[590px]" data-gsap="hero-media">
-                <div class="absolute inset-8 rounded-full bg-sky-400/10 blur-3xl" aria-hidden="true"></div>
-                <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/45 p-4 shadow-2xl shadow-black/30 backdrop-blur-sm sm:p-7">
-                    <div class="absolute inset-x-12 top-12 h-48 rounded-full border border-sky-300/15" aria-hidden="true"></div>
-                    <div class="absolute inset-x-20 top-20 h-36 rounded-full border border-sky-300/10" aria-hidden="true"></div>
-                    <svg class="relative z-10 mx-auto w-full max-w-[470px]" viewBox="0 0 520 360" role="img" aria-labelledby="hero-machine-title hero-machine-desc">
-                        <title id="hero-machine-title">Ilustrasi forklift dan crane</title>
-                        <desc id="hero-machine-desc">Ilustrasi alat angkat berwarna biru tua dan amber di atas area kerja.</desc>
-                        <defs>
-                            <linearGradient id="machine-blue" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
-                            <linearGradient id="machine-amber" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient>
-                            <filter id="machine-shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-                        </defs>
-                        <ellipse cx="262" cy="318" rx="202" ry="22" fill="#020617" opacity=".45" filter="url(#machine-shadow)"/>
-                        <ellipse cx="262" cy="310" rx="190" ry="20" fill="#0F2742" stroke="#38BDF8" stroke-opacity=".35" stroke-width="2"/>
-                        <path d="M86 284h346" stroke="#38BDF8" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 9"/>
-                        <!-- Mobile crane -->
-                        <path d="M88 264h162l-12 22H100z" fill="#173B5C" stroke="#60A5FA" stroke-width="3"/>
-                        <circle cx="127" cy="287" r="17" fill="#0B1324" stroke="#94A3B8" stroke-width="5"/>
-                        <circle cx="215" cy="287" r="17" fill="#0B1324" stroke="#94A3B8" stroke-width="5"/>
-                        <path d="M146 260l20-77h43l17 77z" fill="url(#machine-blue)" stroke="#BAE6FD" stroke-width="3"/>
-                        <path d="M161 180L87 72l12-10 111 114" fill="#123252" stroke="#FBBF24" stroke-width="7" stroke-linejoin="round"/>
-                        <path d="M166 178l-59-89m72 75l-45-72m30 58l-32-51" stroke="#7DD3FC" stroke-width="3" opacity=".8"/>
-                        <path d="M86 70l-9-13 18-15 14 4-10 18" fill="url(#machine-amber)" stroke="#FDE68A" stroke-width="3"/>
-                        <path d="M91 75v96m-7 0h15m-14 0l7 10 7-10" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M150 187h48l11 67h-76z" fill="#0E2439" stroke="#7DD3FC" stroke-width="3"/>
-                        <path d="M162 198h24l8 39h-43z" fill="#38BDF8" fill-opacity=".28"/>
-                        <!-- Forklift -->
-                        <path d="M266 257h164v27H254z" fill="#153B5A" stroke="#7DD3FC" stroke-width="3"/>
-                        <circle cx="302" cy="284" r="22" fill="#0B1324" stroke="#CBD5E1" stroke-width="6"/>
-                        <circle cx="400" cy="284" r="22" fill="#0B1324" stroke="#CBD5E1" stroke-width="6"/>
-                        <path d="M280 251v-75h66l35 75z" fill="url(#machine-amber)" stroke="#FDE68A" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M298 188h38l24 52h-62z" fill="#143451" stroke="#F8FAFC" stroke-width="3"/>
-                        <path d="M347 178h29v80h-29zm30 75h54l15 11h-69z" fill="#2563EB" stroke="#BAE6FD" stroke-width="4" stroke-linejoin="round"/>
-                        <path d="M435 164v101m-10 0h25m-23-8h19" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M271 256h-24m0 0v-9m0 9h-9" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
-                        <rect x="309" y="258" width="23" height="8" rx="3" fill="#0F172A"/>
-                        <path d="M88 310h345" stroke="#FBBF24" stroke-opacity=".5" stroke-width="2"/>
+            <!-- Bar Pencarian Armada Interaktif -->
+            <form id="fleet-search-form"
+                  class="mt-10 lg:mt-12 bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-lg shadow-slate-900/5 p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center gap-2.5"
+                  role="search"
+                  aria-label="Pencarian dan Filter Armada">
+                <!-- 1. Input Pencarian Mobil -->
+                <div class="relative flex-1 min-w-[200px]">
+                    <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
-                    <div class="relative z-10 mt-1 grid grid-cols-2 gap-3">
-                        <div class="rounded-xl border border-white/10 bg-[#101D31]/90 px-4 py-3">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Layanan</span>
-                            <span class="mt-1 block text-sm font-extrabold text-white">Forklift &amp; Crane</span>
+                    <input type="search"
+                           id="fleet-search-input"
+                           placeholder="Cari mobil (Avanza, XL7, Calya)..."
+                           aria-label="Cari mobil"
+                           class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-700/90 bg-[#1E293B] text-xs sm:text-[13px] text-[#F1F5F9] placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
+                </div>
+
+                <!-- 2. Dropdown Paket -->
+                <div class="relative lg:w-[235px] shrink-0">
+                    <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <select id="fleet-package-select"
+                            aria-label="Pilih paket sewa"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-amber-700/90 bg-amber-950/55 text-xs sm:text-[13px] font-bold text-amber-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none cursor-pointer transition">
+                        <option value="self_drive">Paket: Lepas Kunci / 24 Jam</option>
+                        <option value="driver_bbm">Paket: + Driver &amp; BBM</option>
+                        <option value="weekly">Paket: Mingguan (7 Hari)</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-amber-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 3. Dropdown Kategori Armada -->
+                <div class="relative lg:w-[175px] shrink-0">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <select id="fleet-segment-select"
+                            aria-label="Pilih kategori armada"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-700/90 bg-[#1E293B] text-xs sm:text-[13px] font-semibold text-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none cursor-pointer transition">
+                        <option value="Semua">Semua Armada</option>
+                        @foreach($segments as $seg)
+                            @if($seg !== 'Semua')
+                                <option value="{{ $seg }}">{{ $seg }}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 4. Dropdown Transmisi -->
+                <div class="relative lg:w-[192px] shrink-0">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l3-3m-9.364 5.364a9 9 0 1112.728 0M12 5v2"/>
+                    </svg>
+                    <select id="fleet-transmission-select"
+                            aria-label="Pilih transmisi"
+                            class="appearance-none w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-700/90 bg-[#1E293B] text-xs sm:text-[13px] font-semibold text-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none cursor-pointer transition">
+                        <option value="all">Semua Transmisi</option>
+                        <option value="auto">Matic / CVT / AT</option>
+                        <option value="manual">Manual (M/T)</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+
+                <!-- 5. Tombol Cari Armada & 6. Tombol Reset -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="submit"
+                            class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#0EA5E9] hover:from-amber-600 hover:to-amber-600 text-white text-xs sm:text-[13px] font-bold shadow-md shadow-amber-600/20 transition cursor-pointer whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span>Cari Armada</span>
+                    </button>
+
+                    <button type="button"
+                            id="fleet-reset-btn"
+                            title="Reset filter pencarian"
+                            aria-label="Reset filter pencarian"
+                            class="w-10 h-10 rounded-xl border border-slate-700/90 bg-[#1E293B] hover:bg-[#1E293B] hover:border-amber-300 text-slate-400 hover:text-amber-400 flex items-center justify-center shrink-0 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 2. SECTION PILIHAN UNIT MOBIL POPULER & TARIF SEWA -->
+    <section id="studi-kasus-populer" class="bg-[#1E293B] border-b border-slate-700/60 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <!-- Baris Header & Toggle Paket -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+                <div class="max-w-2xl">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">PILIHAN ARMADA &amp; TARIF SEWA</span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-white tracking-tight mt-1">Pilihan Unit Mobil Populer</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Analisis mendalam sejarah, spesifikasi, transmisi, dan hasil uji performa unit mobil pilihan &mdash; lengkap dengan paket harga sewa harian maupun mingguan.
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-start lg:items-end gap-3 shrink-0">
+                    <a href="#layanan-transparansi" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:text-amber-400 transition">
+                        <span>Lihat Semua Paket Layanan</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <!-- Toggle Paket Sewa (Tanpa Kotak Border Keras) -->
+                    <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-700/80" id="package-toggle-bar">
+                        <button type="button" data-package="self_drive"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white shadow-xs transition cursor-pointer whitespace-nowrap">
+                            Lepas Kunci
+                        </button>
+                        <button type="button" data-package="driver_bbm"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-amber-400 transition cursor-pointer whitespace-nowrap">
+                            + Driver &amp; BBM
+                        </button>
+                        <button type="button" data-package="weekly"
+                                class="pkg-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-amber-400 transition cursor-pointer whitespace-nowrap">
+                            Paket Mingguan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Filter Kategori & Info Tarif Aktif -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div class="flex flex-wrap items-center gap-2" id="segment-filter-bar">
+                    @foreach($segments as $seg)
+                        <button type="button"
+                                data-segment="{{ $seg }}"
+                                class="segment-btn px-4 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer whitespace-nowrap {{ $activeSegment === $seg ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-[#1E293B] text-slate-300 border-slate-700/90 hover:border-amber-300 hover:text-amber-400' }}">
+                            {{ $seg === 'Semua' ? 'SEMUA' : $seg }}
+                        </button>
+                    @endforeach
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 text-xs text-slate-400 leading-snug">
+                    <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="active-rate-info">Menampilkan tarif <strong class="text-[#F1F5F9]">Lepas Kunci / 24 Jam</strong> area Malang Raya.</span>
+                </div>
+            </div>
+
+            <!-- Grid 3 Kartu Studi Kasus & Tarif Sewa -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="case-studies-grid" data-gsap-stagger>
+                @forelse($caseStudies as $cs)
+                    @php
+                        $rp = $cs->rental_profile;
+                        $unitPayload = [
+                            'id' => $cs->id,
+                            'name' => $cs->name,
+                            'slug' => $cs->slug,
+                            'brand' => $cs->brand ?: $cs->founder,
+                            'segment' => $cs->segment,
+                            'transmission' => $cs->transmission,
+                            'capacity' => $cs->capacity,
+                            'founded_year' => $cs->founded_year,
+                            'summary' => $cs->summary,
+                            'image_url' => $cs->image_url,
+                            'detail_url' => route('case-studies.show', $cs->slug),
+                            'fuel_badge' => $rp['fuel_badge'],
+                            'fuel_short' => $rp['fuel_short'],
+                            'city_score' => $rp['city_score'],
+                            'hill_score' => $rp['hill_score'],
+                            'best_route' => $rp['best_route'],
+                            'price_self_drive' => $rp['price_self_drive'],
+                            'price_driver_bbm' => $rp['price_driver_bbm'],
+                            'price_weekly_day' => $rp['price_weekly_day'],
+                            'suspension_note' => $rp['suspension_note'],
+                            'pros' => $rp['pros'],
+                            'cons' => $rp['cons'],
+                            'rating_display' => $rp['rating_display'],
+                            'rent_count_label' => $rp['rent_count_label'],
+                        ];
+                    @endphp
+                    <article data-segment="{{ $cs->segment }}"
+                             data-unit='@json($unitPayload)'
+                             class="case-study-card bg-[#1E293B] rounded-2xl border border-slate-700/75 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-amber-700/80 transition-all duration-200 flex flex-col">
+                        <!-- Area Foto Bersih Berlatar Putih + Badge 24 Jam / BBM & Rekomendasi -->
+                        <div class="bg-[#1E293B] px-4 pt-4 pb-2">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-full bg-amber-950/80 text-[10.5px] font-bold text-amber-400">
+                                    24 Jam / BBM
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E293B] text-[10.5px] font-semibold text-slate-300 select-none">
+                                    <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                                    <span>Rekomendasi</span>
+                                </span>
+                            </div>
+
+                            <a href="{{ route('case-studies.show', $cs->slug) }}" class="flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-[#1E293B] overflow-hidden">
+                                <img src="{{ $cs->image_url }}"
+                                     alt="{{ $cs->name }}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
+                                     class="w-full h-full object-contain hover:scale-103 transition duration-500">
+                            </a>
                         </div>
-                        <div class="rounded-xl border border-white/10 bg-[#101D31]/90 px-4 py-3">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-300">Cakupan</span>
-                            <span class="mt-1 block text-sm font-extrabold text-white">Malang Raya</span>
+
+                        <div class="px-5 pb-5 pt-2 flex-1 flex flex-col">
+                            <!-- Nama Model & Pabrikan -->
+                            <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug">
+                                <a href="{{ route('case-studies.show', $cs->slug) }}" class="hover:text-amber-400 transition">
+                                    {{ $cs->name }}
+                                </a>
+                            </h3>
+
+                            <p class="text-[11px] text-slate-400 mt-1 mb-2.5">
+                                Pabrikan: <span class="font-semibold text-slate-200">{{ $cs->brand ?: $cs->founder }}</span> &bull; Tahun: <span class="font-semibold text-slate-200">{{ $cs->founded_year }}</span>
+                            </p>
+
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-2 flex-1">
+                                {{ $cs->summary }}
+                            </p>
+
+                            <!-- Harga Sewa + Kapasitas (Bersih Tanpa Kotak Bersarang) -->
+                            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="card-price-label block text-[10px] font-semibold text-slate-400">Lepas Kunci / 24 Jam</span>
+                                    <div class="flex items-baseline gap-1 mt-0.5">
+                                        <span class="card-price-value text-base font-extrabold text-amber-400">
+                                            Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}
+                                        </span>
+                                        <span class="text-[11px] text-slate-400">/hari</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-400 text-[10px] font-bold shrink-0">
+                                    {{ $cs->capacity }}
+                                </span>
+                            </div>
+
+                            <!-- 1 Tombol Aksi: Detail Unit -->
+                            <div class="mt-3.5">
+                                <a href="{{ route('case-studies.show', $cs->slug) }}"
+                                   class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white shadow-xs transition">
+                                    <span>Detail Unit</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
                         </div>
+                    </article>
+                @empty
+                    <div class="col-span-full bg-[#1E293B] rounded-2xl border border-dashed border-slate-600/90 py-12 px-6 text-center shadow-xs">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-slate-700 text-slate-400 flex items-center justify-center mb-3">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <p class="text-sm font-bold text-[#F1F5F9]">Belum Ada Studi Kasus Mobil</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Data studi kasus mobil yang dipublikasikan akan tampil secara otomatis di bagian ini.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div id="empty-segment-msg" class="hidden bg-[#1E293B] rounded-2xl border border-dashed border-slate-600/90 py-12 px-6 text-center shadow-xs mt-4">
+                <div class="w-11 h-11 mx-auto rounded-full bg-amber-950 text-amber-400 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <p class="text-sm font-bold text-[#F1F5F9]">Belum Ada Studi Kasus untuk Segmen Ini</p>
+                <p class="text-xs text-slate-400 mt-1">Silakan pilih kategori segmen lain untuk melihat model mobil yang tersedia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 SECTION LAYANAN & STANDAR TRANSPARANSI (TEPAT DI ATAS BERITA) -->
+    <section id="layanan-transparansi" class="bg-[#1E293B] border-b border-slate-700/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10" data-gsap="reveal-section">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-950 border border-amber-800 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                    LAYANAN &amp; STANDAR TRANSPARANSI
+                </span>
+                <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-white tracking-tight mt-2.5">
+                    Standar Baru Sewa Mobil Berbasis Data
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                    Kami menggabungkan keterbukaan data studi kasus kendaraan dengan kemudahan layanan rental profesional di Malang Raya.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Keunggulan Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6" data-gsap-stagger>
+                <div class="rounded-2xl bg-[#1E293B]/70 border border-slate-700/80 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Audit Teknis &amp; Servis Berkala</h3>
+                    <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                        Setiap unit memiliki catatan studi kasus aktual &mdash; mulai dari konsumsi BBM riil, kondisi suspensi, hingga kalibrasi pengereman sebelum diserahkan kepada penyewa.
+                    </p>
+                </div>
+
+                <!-- Highlight Biru -->
+                <div class="rounded-2xl bg-amber-500 text-white p-6 space-y-3 shadow-md shadow-amber-600/20">
+                    <div class="w-10 h-10 rounded-xl bg-[#1E293B]/15 border border-white/25 text-white flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Lepas Kunci &amp; Driver Lokal Malang</h3>
+                    <p class="text-xs sm:text-[13px] text-amber-100 leading-relaxed">
+                        Bebas memilih paket Lepas Kunci 24 Jam untuk fleksibilitas penuh, atau paket All-In Driver Lokal yang menguasai rute wisata Batu, Bromo, dan pantai selatan.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-[#1E293B]/70 border border-slate-700/80 p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Tarif Transparan &amp; Antar-Jemput</h3>
+                    <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                        Tanpa biaya tersembunyi. Gratis pengantaran unit ke Stasiun Malang Kota Baru maupun hotel dalam kota, serta dukungan layanan Bandara Abdulrachman Saleh.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Paket Layanan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-gsap-stagger>
+                <!-- Paket 01 -->
+                <div class="rounded-2xl bg-[#1E293B] border border-slate-700/90 p-6 shadow-xs flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-950 text-amber-400 text-[10px] font-bold">Paket 01</span>
+                        <span class="text-[11px] font-medium text-slate-400">24 Jam Penuh</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Sewa Lepas Kunci</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Ideal untuk penyewa yang ingin berkendara mandiri.</p>
+                    <ul class="space-y-2 text-xs text-slate-300 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Wajib memiliki e-KTP &amp; SIM A aktif</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Area penggunaan Malang Raya &amp; Batu</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Gratis antar-jemput Stasiun Kota Baru</li>
+                    </ul>
+                    <button type="button" data-select-package="self_drive"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl border border-slate-700 bg-[#1E293B] hover:bg-amber-950 hover:border-amber-300 text-xs font-bold text-amber-400 transition cursor-pointer">
+                        Tampilkan Tarif Lepas Kunci
+                    </button>
+                </div>
+
+                <!-- Paket 02 (Populer) -->
+                <div class="rounded-2xl bg-[#1E293B] border-2 border-amber-600 p-6 shadow-sm flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500 text-white text-[10px] font-bold">Paket 02 &bull; Populer</span>
+                        <span class="text-[11px] font-semibold text-amber-400">12 Jam / Hari</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Dengan Driver + BBM</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Terima beres tanpa repot menyetir atau isi bensin.</p>
+                    <ul class="space-y-2 text-xs text-slate-300 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Termasuk Unit + Jasa Driver + BBM</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Tanpa syarat deposit / jaminan dokumen</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Rekomendasi kuliner &amp; wisata Batu-Malang</li>
+                    </ul>
+                    <button type="button" data-select-package="driver_bbm"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white shadow-xs transition cursor-pointer">
+                        Tampilkan Tarif Driver + BBM
+                    </button>
+                </div>
+
+                <!-- Paket 03 -->
+                <div class="rounded-2xl bg-[#1E293B] border border-slate-700/90 p-6 shadow-xs flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-950 text-amber-400 text-[10px] font-bold">Paket 03</span>
+                        <span class="text-[11px] font-bold text-emerald-100">Hemat hingga 15%</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-white">Paket Mingguan / Dinas</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Solusi hemat untuk kunjungan kerja &amp; liburan panjang.</p>
+                    <ul class="space-y-2 text-xs text-slate-300 flex-1 mb-5">
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Durasi sewa 7 hari penuh lebih ekonomis</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Prioritas unit tahun terbaru &amp; hybrid</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">&#10003;</span> Tersedia kwitansi / invoice resmi kantor</li>
+                    </ul>
+                    <button type="button" data-select-package="weekly"
+                            class="btn-jump-package w-full py-2.5 px-4 rounded-xl border border-slate-700 bg-[#1E293B] hover:bg-amber-950 hover:border-amber-300 text-xs font-bold text-amber-400 transition cursor-pointer">
+                        Tampilkan Tarif Mingguan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.6 SECTION CARA PESAN DALAM 3 LANGKAH SIMPEL -->
+    <section id="cara-pesan" class="bg-[#1E293B]/70 border-b border-slate-700/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-11" data-gsap="reveal-section">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-950 border border-amber-800 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                    PROSES MUDAH &amp; CEPAT
+                </span>
+                <h2 class="text-2xl sm:text-[1.9rem] font-extrabold text-white tracking-tight mt-2.5">
+                    Cara Pesan dalam <span class="text-amber-400">3 Langkah Simpel</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                    Tidak perlu proses rumit. Pilih unit berbasis data studi kasus dan unit langsung kami siapkan di lokasi Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-gsap-stagger>
+                <!-- Langkah 01 -->
+                <div class="relative bg-[#1E293B] rounded-2xl border border-slate-700/80 p-6 shadow-xs hover:border-amber-700/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">01</span>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white mb-2">Pilih Unit &amp; Cek Studi Kasus</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Telusuri 6 armada unggulan, bandingkan konsumsi BBM, skor tanjakan, serta baca catatan uji rute Malang-Batu sesuai kebutuhan perjalanan.
+                    </p>
+                </div>
+
+                <!-- Langkah 02 -->
+                <div class="relative bg-[#1E293B] rounded-2xl border border-slate-700/80 p-6 shadow-xs hover:border-amber-700/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">02</span>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white mb-2">Hitung Estimasi &amp; Atur Jadwal</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Gunakan kalkulator sewa interaktif untuk memilih paket (Lepas Kunci, Driver + BBM, atau Mingguan), durasi hari, dan titik serah terima.
+                    </p>
+                </div>
+
+                <!-- Langkah 03 -->
+                <div class="relative bg-[#1E293B] rounded-2xl border border-slate-700/80 p-6 shadow-xs hover:border-amber-700/90 hover:shadow-sm transition overflow-hidden">
+                    <span class="pointer-events-none select-none absolute top-4 right-5 text-4xl font-black text-slate-100 leading-none tracking-tight">03</span>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white mb-2">Konfirmasi WhatsApp &amp; Unit Diantar</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Kirim format pesanan otomatis ke Admin WhatsApp (0838-6612-3474). Unit bersih dan terawat siap diantar ke Stasiun, Bandara, atau hotel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION BERITA OTOMOTIF & WISATA MALANG (LAYOUT ASIMETRIS 2 KOLOM) -->
+    <section class="bg-[#1E293B]/90 border-b border-slate-700/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-950 border border-amber-800 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                        WARTA TERKINI &amp; INFO RUTE
+                    </span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-white tracking-tight mt-2">
+                        Berita Otomotif &amp; <span class="text-amber-400">Wisata Malang</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
+                        Informasi terkini mengenai industri otomotif, kondisi rute wisata Malang Raya, rilis model baru, dan perkembangan teknologi kendaraan.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 self-start md:self-end shrink-0">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E293B] border border-slate-700/90 shadow-2xs text-[11px] font-semibold text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Diperbarui {{ now()->translatedFormat('F Y') }}
+                    </span>
+                    <a href="{{ route('news.index') }}" class="text-xs font-semibold text-amber-400 hover:text-amber-400 transition">
+                        Semua Berita &rarr;
+                    </a>
+                </div>
+            </div>
+
+            @php
+                $featuredNews = $latestNews->first();
+                $sideNews = $latestNews->slice(1, 3)->values();
+            @endphp
+
+            @if($featuredNews)
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Kolom Kiri: 1 Kartu Berita Utama Besar dengan Foto Asli Jelas & Judul di Area Putih -->
+                    <article class="{{ $sideNews->isNotEmpty() ? 'lg:col-span-6' : 'lg:col-span-12' }} group bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-xs hover:shadow-md hover:border-amber-700/90 transition-all duration-200 overflow-hidden flex flex-col">
+                        <a href="{{ route('news.show', $featuredNews->slug) }}"
+                           class="relative block h-56 sm:h-64 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 overflow-hidden">
+                            @if($featuredNews->featured_image)
+                                <img src="{{ $featuredNews->image_url }}"
+                                     alt="{{ $featuredNews->title }}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.style.display='none';"
+                                     class="w-full h-full object-cover group-hover:scale-103 transition duration-500">
+                                <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-900/45 to-transparent"></div>
+                            @else
+                                <div class="w-full h-full flex items-center justify-center text-white/25">
+                                    <svg class="w-16 h-16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                                </div>
+                            @endif
+
+                            <div class="absolute top-4 inset-x-4 z-10 flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/95 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                                    {{ $featuredNews->category?->name ?? 'Berita Utama' }}
+                                </span>
+                                <time datetime="{{ optional($featuredNews->published_at ?? $featuredNews->created_at)->toDateString() }}"
+                                      class="px-2.5 py-1 rounded-full bg-[#1E293B]/90 backdrop-blur-xs text-[11px] font-semibold text-slate-200 shadow-xs">
+                                    {{ optional($featuredNews->published_at ?? $featuredNews->created_at)->translatedFormat('d F Y') }}
+                                </time>
+                            </div>
+                        </a>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg sm:text-[1.35rem] font-extrabold text-white leading-snug tracking-tight mb-2.5">
+                                    <a href="{{ route('news.show', $featuredNews->slug) }}" class="hover:text-amber-400 transition">
+                                        {{ $featuredNews->title }}
+                                    </a>
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                                    {{ $featuredNews->excerpt }}
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <div class="text-xs text-slate-400">
+                                    <span class="font-bold text-[#F1F5F9]">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Forklift Malang' }}</span>
+                                    <span class="mx-1.5 text-slate-300">&bull;</span>
+                                    <span>{{ $featuredNews->read_time ?: 4 }} menit baca</span>
+                                </div>
+                                <a href="{{ route('news.show', $featuredNews->slug) }}"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-xs transition">
+                                    <span>Baca Selengkapnya</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolom Kanan: 3 Kartu Berita Ringkas Bertumpuk dengan Thumbnail Asli -->
+                    @if($sideNews->isNotEmpty())
+                        <div class="lg:col-span-6 flex flex-col gap-4 justify-between">
+                            @foreach($sideNews as $newsItem)
+                                <article class="group flex-1 bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-xs hover:border-amber-700/90 hover:shadow-sm transition-all duration-200 p-4 sm:p-5 flex items-start gap-4">
+                                    <!-- Thumbnail Gambar Asli Berita (Fallback Gradien Biru Bersih) -->
+                                    <a href="{{ route('news.show', $newsItem->slug) }}"
+                                       class="w-24 h-24 sm:w-28 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-amber-500 to-amber-500 border border-slate-700/70 flex items-center justify-center">
+                                        @if($newsItem->featured_image)
+                                            <img src="{{ $newsItem->image_url }}"
+                                                 alt="{{ $newsItem->title }}"
+                                                 loading="lazy"
+                                                 decoding="async"
+                                                 onerror="this.style.display='none';"
+                                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                        @else
+                                            <svg class="w-7 h-7 text-white/40" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                                        @endif
+                                    </a>
+
+                                    <div class="min-w-0 flex-1 flex flex-col justify-between h-full">
+                                        <div>
+                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-amber-950 text-amber-400 text-[10px] font-bold uppercase tracking-wide">
+                                                    {{ $newsItem->category?->name ?? 'Berita Otomotif' }}
+                                                </span>
+                                                <time datetime="{{ optional($newsItem->published_at ?? $newsItem->created_at)->toDateString() }}"
+                                                      class="text-[11px] text-slate-400 font-medium">
+                                                    {{ optional($newsItem->published_at ?? $newsItem->created_at)->translatedFormat('d M Y') }}
+                                                </time>
+                                            </div>
+
+                                            <h3 class="text-sm sm:text-[15px] font-extrabold text-white leading-snug">
+                                                <a href="{{ route('news.show', $newsItem->slug) }}" class="group-hover:text-amber-400 transition line-clamp-2">
+                                                    {{ $newsItem->title }}
+                                                </a>
+                                            </h3>
+
+                                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-2 mt-1">
+                                                {{ $newsItem->excerpt }}
+                                            </p>
+                                        </div>
+
+                                        <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                                            <span class="text-slate-400 font-medium">{{ $newsItem->read_time ?: 4 }} menit baca</span>
+                                            <a href="{{ route('news.show', $newsItem->slug) }}"
+                                               class="inline-flex items-center gap-1 font-bold text-amber-400 hover:text-amber-400 transition">
+                                                <span>Baca Berita</span>
+                                                <span aria-hidden="true">&rsaquo;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @else
+                <div class="bg-[#1E293B] rounded-2xl border border-dashed border-slate-600/90 py-12 px-6 text-center shadow-xs">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-slate-700 text-slate-400 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                    </div>
+                    <p class="text-sm font-bold text-[#F1F5F9]">Belum Ada Berita Terbaru</p>
+                    <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Berita otomotif dan info rute Malang terbaru akan segera ditampilkan di sini setelah dipublikasikan.</p>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <!-- 4. SECTION ARTIKEL & PANDUAN PERJALANAN -->
+    <section class="bg-[#1E293B] border-b border-slate-700/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-950 border border-amber-800 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                        EDUKASI &amp; JURNAL BERKENDARA
+                    </span>
+                    <h2 class="text-2xl sm:text-[1.85rem] font-extrabold text-white tracking-tight mt-2">
+                        Artikel &amp; <span class="text-amber-400">Panduan Perjalanan</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
+                        Panduan berkendara, perawatan mobil, persiapan rute pegunungan, dan rekomendasi armada terbaik untuk Anda.
+                    </p>
+                </div>
+
+                <a href="#studi-kasus-populer" class="text-xs font-semibold text-amber-400 hover:text-amber-400 shrink-0 transition">
+                    Cek Ketersediaan Armada &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-gsap-stagger>
+                @forelse($latestArticles as $article)
+                    @php
+                        $guideNumber = str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT);
+                    @endphp
+                    <article class="group bg-[#1E293B] rounded-2xl border border-slate-700/80 shadow-xs overflow-hidden hover:border-amber-700/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+                        <!-- Area Banner Gambar Asli Artikel + Badge Topik, Waktu Baca & Nomor Samar ("01", "02", "03") -->
+                        <a href="{{ route('articles.show', $article->slug) }}"
+                           class="relative block h-44 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 border-b border-slate-100 overflow-hidden">
+                            @if($article->featured_image)
+                                <img src="{{ $article->image_url }}"
+                                     alt="{{ $article->title }}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.style.display='none';"
+                                     class="w-full h-full object-cover group-hover:scale-103 transition duration-500">
+                                <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-900/40 via-transparent to-slate-900/45"></div>
+                            @endif
+
+                            <span class="pointer-events-none select-none absolute right-4 bottom-1 z-10 text-5xl font-black leading-none text-white/35 tracking-tighter">
+                                {{ $guideNumber }}
+                            </span>
+
+                            <div class="absolute top-3.5 inset-x-4 z-10 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-[#090E1A]/95 text-[10px] font-bold text-amber-400 shadow-xs truncate max-w-[65%]">
+                                    {{ $article->category?->name ?? 'Panduan Otomotif' }}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-slate-900/65 backdrop-blur-xs text-[10px] font-semibold text-white shrink-0">
+                                    {{ $article->read_time ?: 5 }} mnt baca
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- Ikon Kecil di Bawah Banner -->
+                        <div class="-mt-5 ml-5 relative z-10 w-10 h-10 rounded-xl bg-amber-500 text-white shadow-sm ring-4 ring-white flex items-center justify-center">
+                            @if($loop->iteration === 1)
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            @elseif($loop->iteration === 2)
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            @else
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            @endif
+                        </div>
+
+                        <div class="p-5 pt-3 flex-1 flex flex-col">
+                            <div class="text-[11px] text-slate-400 font-medium mb-2 flex items-center gap-1.5">
+                                <time datetime="{{ optional($article->published_at ?? $article->created_at)->toDateString() }}">
+                                    {{ optional($article->published_at ?? $article->created_at)->translatedFormat('d M Y') }}
+                                </time>
+                                <span>&bull;</span>
+                                <span class="truncate">{{ $article->category?->name ?? 'Edukasi' }}</span>
+                            </div>
+
+                            <h3 class="text-sm sm:text-[15px] font-extrabold text-white leading-snug mb-2">
+                                <a href="{{ route('articles.show', $article->slug) }}" class="hover:text-amber-400 transition line-clamp-2">
+                                    {{ $article->title }}
+                                </a>
+                            </h3>
+
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 flex-1">
+                                {{ $article->excerpt }}
+                            </p>
+
+                            <div class="mt-5 pt-3.5 border-t border-slate-100">
+                                <a href="{{ route('articles.show', $article->slug) }}"
+                                   class="block w-full text-center py-2.5 px-4 rounded-xl border border-slate-700/90 bg-[#1E293B] hover:bg-amber-500 hover:border-amber-600 hover:text-white text-xs font-bold text-slate-200 transition">
+                                    Baca Panduan Lengkap
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="col-span-full bg-[#1E293B]/70 rounded-2xl border border-dashed border-slate-600/90 py-12 px-6 text-center">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-[#1E293B] border border-slate-700 text-slate-400 flex items-center justify-center mb-3 shadow-xs">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <p class="text-sm font-bold text-[#F1F5F9]">Belum Ada Artikel &amp; Panduan</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Artikel panduan berkendara dan tips perawatan mobil akan tampil di sini setelah diterbitkan.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5 SECTION FAQ SEPUTAR RENTAL FORKLIFT & CRANE MALANG -->
+    @php
+        $faqItems = [
+            [
+                'q' => 'Layanan apa saja yang tersedia di Rental Forklift & Crane Malang?',
+                'a' => 'Kami melayani kebutuhan sewa forklift dan crane untuk bongkar muat, pengangkatan, serta pemindahan material di lokasi proyek maupun area operasional.',
+            ],
+            [
+                'q' => 'Bagaimana memilih forklift atau crane yang sesuai kebutuhan?',
+                'a' => 'Sampaikan berat dan ukuran beban, tinggi angkat yang dibutuhkan, kondisi lokasi kerja, serta lama pemakaian. Tim kami dapat membantu mencocokkan kebutuhan tersebut dengan unit yang tersedia.',
+            ],
+            [
+                'q' => 'Apakah sewa unit dapat disertai operator?',
+                'a' => 'Ketersediaan operator mengikuti jenis unit dan jadwal kerja. Sampaikan kebutuhan operator saat berkonsultasi agar layanan dan penawarannya dapat disesuaikan.',
+            ],
+            [
+                'q' => 'Area mana saja yang dilayani?',
+                'a' => 'Kami melayani Malang Raya dan area sekitarnya. Untuk memastikan jangkauan pengiriman unit dan jadwal kerja, informasikan alamat atau titik proyek saat meminta penawaran.',
+            ],
+            [
+                'q' => 'Informasi apa yang perlu disiapkan untuk meminta penawaran?',
+                'a' => 'Sertakan jenis pekerjaan, lokasi, tanggal dan durasi sewa, serta detail beban atau kebutuhan angkat. Hubungi Admin melalui WhatsApp di 0838-6612-3474 untuk mengecek unit dan jadwal.',
+            ],
+        ];
+    @endphp
+    <section id="faq-rental-forklift-crane" class="bg-[#1E293B]/80 border-b border-slate-700/80 py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10" data-gsap="reveal-section">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-950 border border-amber-800 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                    PERTANYAAN UMUM
+                </span>
+                <h2 class="text-2xl sm:text-[1.95rem] font-extrabold text-white tracking-tight mt-2.5">
+                    FAQ Seputar <span class="text-amber-400">Sewa Forklift &amp; Crane Malang</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                    Jawaban ringkas seputar layanan rental forklift dan crane untuk kebutuhan kerja di Malang Raya.
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3.5" id="faq-accordion">
+                @foreach($faqItems as $faq)
+                    <div class="faq-item bg-[#1E293B] rounded-2xl border border-slate-700/85 shadow-2xs overflow-hidden transition hover:border-amber-700/80">
+                        <button type="button"
+                                aria-expanded="true"
+                                class="faq-toggle w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                            <span class="text-xs sm:text-sm font-bold text-white leading-snug">
+                                {{ $faq['q'] }}
+                            </span>
+                            <svg class="faq-chevron w-4 h-4 text-amber-400 shrink-0 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-5 pt-3 border-t border-slate-100 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                            {{ $faq['a'] }}
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION HUBUNGI KAMI -->
+    <section id="hubungi-kami" class="bg-gradient-to-b from-slate-50/60 via-white to-slate-50/70 py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-gsap="reveal-section">
+                <!-- Kolom Kiri: Info & 3 Kartu Fitur -->
+                <div class="lg:col-span-6 lg:pt-2">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/85 border border-amber-700/70 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        KONSULTASI SEWA MOBIL
+                    </span>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-4 leading-tight">
+                        Hubungi Kami
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed max-w-lg">
+                        Punya pertanyaan seputar sewa mobil atau layanan rental kami? Kirimkan pesan Anda di bawah ini.
+                    </p>
+
+                    <div class="mt-8 space-y-3.5">
+                        <!-- Kartu 1: Konsultasi Sewa Mobil -->
+                        <div class="flex items-center gap-4 rounded-2xl bg-[#1E293B] border border-slate-700/85 px-5 py-4 shadow-2xs transition hover:border-amber-700/80 hover:shadow-xs">
+                            <div class="w-11 h-11 rounded-xl bg-amber-950 text-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0a2 2 0 00-2 2v4a1 1 0 001 1h1a1 1 0 001-1v-1h10v1a1 1 0 001 1h1a1 1 0 001-1v-4a2 2 0 00-2-2"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Konsultasi Sewa Mobil</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-400 mt-0.5 leading-relaxed">
+                                    Pilihan unit kendaraan dan paket sewa sesuai kebutuhan Anda.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Respon Cepat & Tanggap -->
+                        <div class="flex items-center gap-4 rounded-2xl bg-[#1E293B] border border-slate-700/85 px-5 py-4 shadow-2xs transition hover:border-amber-700/80 hover:shadow-xs">
+                            <div class="w-11 h-11 rounded-xl bg-amber-950 text-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Respon Cepat &amp; Tanggap</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-400 mt-0.5 leading-relaxed">
+                                    Tim kami siap melayani dan menjawab pertanyaan Anda dengan cepat.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 3: WhatsApp Resmi -->
+                        <a href="https://wa.me/6283866123474" target="_blank" rel="noopener"
+                           class="flex items-center gap-4 rounded-2xl bg-[#1E293B] border border-slate-700/85 px-5 py-4 shadow-2xs transition hover:border-emerald-500 hover:shadow-xs group">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-emerald-100 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white group-hover:text-emerald-300 transition">WhatsApp Resmi</h3>
+                                <p class="text-xs sm:text-[13px] text-slate-400 mt-0.5 leading-relaxed">
+                                    Tanya jawab langsung yang mudah, praktis, dan interaktif.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Formulir Pertanyaan -->
+                <div class="lg:col-span-6">
+                    <div class="bg-[#1E293B] rounded-3xl border border-slate-700/85 shadow-xl shadow-slate-900/5 p-6 sm:p-8">
+                        <div class="mb-6">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Formulir Pertanyaan</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Isi data berikut agar tim kami dapat menghubungi Anda.</p>
+                        </div>
+
+                        @if(session('contact_success'))
+                            <div class="mb-5 rounded-xl bg-emerald-600 border border-emerald-500 p-4 text-xs sm:text-sm text-white font-medium flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-100 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>{{ session('contact_success') }}</span>
+                            </div>
+                        @endif
+
+                        @if($errors->any())
+                            <div class="mb-5 rounded-xl bg-red-50 border border-red-200 p-4 text-xs text-red-700">
+                                <ul class="list-disc pl-4 space-y-0.5">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('contact.store') }}" class="space-y-5">
+                            @csrf
+                            @if(request('topik'))
+                                <input type="hidden" name="subject" value="{{ request('topik') }}">
+                            @endif
+
+                            <!-- Field: Nama Lengkap * -->
+                            <div>
+                                <label for="full_name" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#F1F5F9] mb-2">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    <span>Nama Lengkap</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    </span>
+                                    <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
+                                           placeholder="Contoh: Budi Santoso"
+                                           class="w-full rounded-xl border border-slate-700 bg-[#1E293B] pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">
+                                </div>
+                            </div>
+
+                            <!-- Field: Nomor WhatsApp * dengan prefix +62 -->
+                            <div>
+                                <label for="whatsapp" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#F1F5F9] mb-2">
+                                    <svg class="w-4 h-4 text-emerald-100 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    <span>Nomor WhatsApp</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <div class="flex items-stretch rounded-xl border border-slate-700 bg-[#1E293B] overflow-hidden focus-within:border-amber-500 focus-within:ring-4 focus-within:ring-amber-500/10 transition-all duration-150">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 bg-[#1E293B]/80 border-r border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 select-none shrink-0">
+                                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                        +62
+                                    </span>
+                                    <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
+                                           placeholder="Contoh: 0812-3456-7890"
+                                           class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-400 bg-transparent outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Field: Pesan Anda * -->
+                            <div>
+                                <label for="message" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#F1F5F9] mb-2">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    <span>Pesan Anda</span>
+                                    <span class="text-slate-400 font-semibold">*</span>
+                                </label>
+                                <textarea id="message" name="message" rows="4" required
+                                          placeholder="Tuliskan pertanyaan Anda seputar sewa mobil, jenis unit, tarif, atau kebutuhan perjalanan Anda..."
+                                          class="w-full rounded-xl border border-slate-700 bg-[#1E293B] px-3.5 py-3 text-sm text-white placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Forklift Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
+                            </div>
+
+                            <div class="pt-1">
+                                <button type="submit" data-loading-text="Mengirim pesan..."
+                                        class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md shadow-amber-600/20 transition cursor-pointer">
+                                    <span>Kirim Pesan</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                                <p class="mt-3.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-slate-400 font-medium text-center">
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                    <span>Data Anda aman &amp; terjaga &bull; Kami akan segera merespons</span>
+                                </p>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="studi-kasus-populer" class="bg-[#F8FAFC] py-16 text-slate-900 sm:py-20">
-        <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-            <div class="mx-auto mb-10 max-w-2xl text-center" data-gsap="reveal-section">
-                <span class="text-xs font-extrabold uppercase tracking-[.18em] text-amber-600">Layanan Kami</span>
-                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Dukungan alat angkat untuk pekerjaan Anda</h2>
-                <p class="mt-3 text-sm leading-6 text-slate-600 sm:text-base">Pilih jenis layanan, lalu konsultasikan detail pekerjaan agar unit dan jadwal dapat disesuaikan.</p>
-            </div>
-            <div class="grid gap-5 md:grid-cols-3" data-gsap-stagger>
-                <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl hover:shadow-slate-900/5">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h14l-1.5-5H8l-2-3H3v8zm14-5h2l2 3v2h-4m-9 0a2 2 0 104 0m5 0a2 2 0 104 0M8 12V6h7v6"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-extrabold">Sewa Forklift</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Untuk membantu pemindahan, penataan, dan bongkar muat material di gudang, area industri, maupun proyek.</p>
-                    <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20konsultasi%20sewa%20forklift." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-700 transition group-hover:text-amber-800">Konsultasikan forklift <span aria-hidden="true">&rarr;</span></a>
-                </article>
-                <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-slate-900/5">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M6 20V8l3-3 3 3v12m-6-9h6m2 9V5h2l4 4v11m-6-8h6m-3-3v3m-2 8h.01"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-extrabold">Sewa Crane</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Dukungan pengangkatan untuk kebutuhan proyek dan pemindahan beban. Unit disesuaikan dengan kondisi lokasi kerja.</p>
-                    <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20konsultasi%20sewa%20crane." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sky-700 transition group-hover:text-sky-800">Konsultasikan crane <span aria-hidden="true">&rarr;</span></a>
-                </article>
-                <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16M7 4v16m10-16v16M2 7h2m16 0h2M2 17h2m16 0h2"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-extrabold">Material Handling</h3>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Bicarakan kebutuhan bongkar muat dan pemindahan material agar jenis alat, waktu, serta lokasi kerja dapat direncanakan.</p>
-                    <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20konsultasi%20kebutuhan%20material%20handling." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-emerald-700 transition group-hover:text-emerald-800">Konsultasi pekerjaan <span aria-hidden="true">&rarr;</span></a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="border-y border-slate-700/70 bg-[#111C2E] py-16 text-white sm:py-20">
-        <div class="mx-auto grid max-w-7xl gap-10 px-6 sm:px-8 lg:grid-cols-2 lg:items-center lg:px-12">
-            <div>
-                <span class="text-xs font-extrabold uppercase tracking-[.18em] text-amber-300">Rental Forklift &amp; Crane Malang</span>
-                <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Mulai dari kebutuhan kerja, kami bantu arahkan pilihan unit.</h2>
-                <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">Setiap pekerjaan memiliki kondisi berbeda. Informasi tentang beban, tinggi angkat, akses lokasi, dan durasi membantu kami menyiapkan rekomendasi serta penawaran yang lebih tepat.</p>
-                <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20meminta%20penawaran%20rental%20forklift%20atau%20crane." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-amber-300/50 bg-amber-400/10 px-4 py-3 text-sm font-bold text-amber-200 transition hover:bg-amber-400/20">Minta penawaran <span aria-hidden="true">&rarr;</span></a>
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl font-black text-amber-300">01</span><h3 class="mt-3 font-extrabold">Ceritakan pekerjaan</h3><p class="mt-1 text-sm leading-6 text-slate-400">Jelaskan jenis material, lokasi, dan target pekerjaan.</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl font-black text-sky-300">02</span><h3 class="mt-3 font-extrabold">Tentukan kebutuhan unit</h3><p class="mt-1 text-sm leading-6 text-slate-400">Bahas kapasitas, jangkauan angkat, serta kondisi akses.</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl font-black text-emerald-300">03</span><h3 class="mt-3 font-extrabold">Cek jadwal dan penawaran</h3><p class="mt-1 text-sm leading-6 text-slate-400">Konfirmasi ketersediaan, durasi, dan rincian layanan.</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl font-black text-orange-300">04</span><h3 class="mt-3 font-extrabold">Koordinasi lokasi kerja</h3><p class="mt-1 text-sm leading-6 text-slate-400">Siapkan titik proyek dan waktu pelaksanaan bersama admin.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section id="faq-rental-forklift-crane" class="bg-[#F8FAFC] py-16 text-slate-900 sm:py-20">
-        <div class="mx-auto max-w-4xl px-6 sm:px-8 lg:px-12">
-            <div class="mb-9 text-center">
-                <span class="text-xs font-extrabold uppercase tracking-[.18em] text-amber-600">Pertanyaan umum</span>
-                <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Sebelum menyewa forklift atau crane</h2>
-                <p class="mt-3 text-sm text-slate-600">Beberapa hal yang sering ditanyakan sebelum pekerjaan dimulai.</p>
-            </div>
-            <div class="space-y-3">
-                <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" open><summary class="cursor-pointer list-none pr-6 font-bold text-slate-900 marker:hidden">Bagaimana memilih unit yang sesuai?</summary><p class="mt-3 text-sm leading-6 text-slate-600">Sampaikan berat dan ukuran beban, tinggi angkat, kondisi akses lokasi, serta lama pemakaian. Informasi ini membantu menentukan jenis unit yang sesuai.</p></details>
-                <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><summary class="cursor-pointer list-none pr-6 font-bold text-slate-900 marker:hidden">Apakah sewa dapat disertai operator?</summary><p class="mt-3 text-sm leading-6 text-slate-600">Ketersediaan operator bergantung pada jenis unit dan jadwal. Sampaikan kebutuhan operator saat meminta penawaran.</p></details>
-                <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><summary class="cursor-pointer list-none pr-6 font-bold text-slate-900 marker:hidden">Area mana yang dilayani?</summary><p class="mt-3 text-sm leading-6 text-slate-600">Layanan mencakup Malang Raya dan area sekitarnya. Hubungi admin dengan alamat proyek untuk memastikan jangkauan dan jadwal.</p></details>
-                <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><summary class="cursor-pointer list-none pr-6 font-bold text-slate-900 marker:hidden">Informasi apa yang dibutuhkan untuk penawaran?</summary><p class="mt-3 text-sm leading-6 text-slate-600">Siapkan jenis pekerjaan, detail beban, tinggi angkat, lokasi, tanggal, dan durasi sewa.</p></details>
-            </div>
-        </div>
-    </section>
-
-    <section id="hubungi-kami" class="relative overflow-hidden bg-[#0B1324] py-16 text-white sm:py-20">
-        <div class="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
-        <div class="relative mx-auto flex max-w-7xl flex-col gap-8 px-6 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-            <div class="max-w-2xl">
-                <span class="text-xs font-extrabold uppercase tracking-[.18em] text-amber-300">Hubungi kami</span>
-                <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Siap membahas kebutuhan proyek Anda?</h2>
-                <p class="mt-3 text-sm leading-6 text-slate-300 sm:text-base">Kirim detail pekerjaan dan lokasi. Admin kami siap membantu mengecek unit serta jadwal sewa.</p>
-            </div>
-            <a href="https://wa.me/6283866123474?text=Halo%2C%20saya%20ingin%20konsultasi%20rental%20forklift%20atau%20crane%20di%20Malang." target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-950/30 transition hover:bg-amber-300">
-                WhatsApp 0838-6612-3474 <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
-    </section>
+    @include('partials.unit-booking-modal')
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const WHATSAPP_NUMBER = '6283866123474';
+    const buttons = document.querySelectorAll('.segment-btn');
+    const pkgButtons = document.querySelectorAll('.pkg-toggle-btn');
+    const cards = Array.from(document.querySelectorAll('.case-study-card'));
+    const emptyMsg = document.getElementById('empty-segment-msg');
+    const activeRateInfo = document.getElementById('active-rate-info');
+
+    let activePackage = 'self_drive';
+    let activeUnit = null;
+    const comparedUnits = new Map();
+
+    const packageMeta = {
+        self_drive: {
+            cardLabel: 'Lepas Kunci / 24 Jam',
+            infoHtml: 'Menampilkan tarif <strong class="text-[#F1F5F9]">Lepas Kunci / 24 Jam</strong> area Malang Raya.',
+            waLabel: 'Lepas Kunci Harian (24 Jam)',
+            priceKey: 'price_self_drive',
+        },
+        driver_bbm: {
+            cardLabel: '+ Driver & BBM / 12 Jam',
+            infoHtml: 'Menampilkan tarif <strong class="text-[#F1F5F9]">Dengan Driver + BBM (12 Jam/Hari)</strong> area Malang Raya.',
+            waLabel: 'Dengan Driver + BBM (12 Jam / Hari)',
+            priceKey: 'price_driver_bbm',
+        },
+        weekly: {
+            cardLabel: 'Paket Mingguan / Hari (Hemat 15%)',
+            infoHtml: 'Menampilkan tarif <strong class="text-[#F1F5F9]">Paket Mingguan / Dinas</strong> (hemat hingga 15% per hari).',
+            waLabel: 'Paket Mingguan / Dinas (Hemat 15%)',
+            priceKey: 'price_weekly_day',
+        },
+    };
+
+    function formatRupiah(num) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
+    }
+
+    function getUnitFromCard(card) {
+        try {
+            return JSON.parse(card.dataset.unit || '{}');
+        } catch (_) {
+            return null;
+        }
+    }
+
+    // 1. Toggle Paket Tarif
+    function setActivePackage(pkgKey) {
+        activePackage = packageMeta[pkgKey] ? pkgKey : 'self_drive';
+        const meta = packageMeta[activePackage];
+
+        pkgButtons.forEach((btn) => {
+            const active = btn.dataset.package === activePackage;
+            btn.classList.toggle('bg-amber-500', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('shadow-xs', active);
+            btn.classList.toggle('text-slate-300', !active);
+        });
+
+        if (activeRateInfo) {
+            activeRateInfo.innerHTML = meta.infoHtml;
+        }
+
+        const fleetPkgSelect = document.getElementById('fleet-package-select');
+        if (fleetPkgSelect && fleetPkgSelect.value !== activePackage) {
+            fleetPkgSelect.value = activePackage;
+        }
+
+        cards.forEach((card) => {
+            const unit = getUnitFromCard(card);
+            if (!unit) return;
+            const labelEl = card.querySelector('.card-price-label');
+            const valEl = card.querySelector('.card-price-value');
+            if (labelEl) labelEl.textContent = meta.cardLabel;
+            if (valEl) valEl.textContent = formatRupiah(unit[meta.priceKey]);
+        });
+    }
+
+    pkgButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActivePackage(btn.dataset.package));
+    });
+
+    // Tombol "Tampilkan Tarif ..." di Section Layanan & Standar Transparansi
+    document.querySelectorAll('.btn-jump-package').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setActivePackage(btn.dataset.selectPackage);
+            const target = document.getElementById('studi-kasus-populer');
+            if (target) {
+                if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+                    window.__lenis.scrollTo(target, { offset: -72 });
+                } else {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    // 2. Filter Kategori / Segmen + Pencarian Armada & Transmisi
+    const fleetForm = document.getElementById('fleet-search-form');
+    const fleetSearchInput = document.getElementById('fleet-search-input');
+    const fleetPkgSelect = document.getElementById('fleet-package-select');
+    const fleetSegSelect = document.getElementById('fleet-segment-select');
+    const fleetTransSelect = document.getElementById('fleet-transmission-select');
+    const fleetResetBtn = document.getElementById('fleet-reset-btn');
+
+    let currentSegment = 'Semua';
+
+    function applyFleetFilters() {
+        const keyword = (fleetSearchInput?.value || '').trim().toLowerCase();
+        const transMode = fleetTransSelect?.value || 'all';
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+            const unit = getUnitFromCard(card) || {};
+            const cardSeg = card.dataset.segment || unit.segment || '';
+            const matchSeg = currentSegment === 'Semua'
+                || cardSeg === currentSegment
+                || (currentSegment === 'SUV / Hybrid' && (cardSeg === 'EV / Hybrid' || cardSeg === 'SUV / Hybrid'));
+
+            const haystack = `${unit.name || ''} ${unit.brand || ''} ${cardSeg} ${unit.summary || ''} ${unit.transmission || ''}`.toLowerCase();
+            const matchKeyword = keyword === '' || haystack.includes(keyword);
+
+            const transText = (unit.transmission || '').toLowerCase();
+            let matchTrans = true;
+            if (transMode === 'auto') {
+                matchTrans = /cvt|at|a\/t|auto|matic|otomatis|e-cvt|ev|single/.test(transText);
+            } else if (transMode === 'manual') {
+                matchTrans = /manual|m\/t/.test(transText);
+            }
+
+            const match = matchSeg && matchKeyword && matchTrans;
+            card.classList.toggle('hidden', !match);
+            if (match) visibleCount++;
+        });
+
+        if (emptyMsg) {
+            emptyMsg.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        if (fleetSegSelect && fleetSegSelect.value !== currentSegment) {
+            fleetSegSelect.value = currentSegment;
+        }
+
+        buttons.forEach((btn) => {
+            const isActive = btn.dataset.segment === currentSegment;
+            btn.classList.toggle('bg-amber-500', isActive);
+            btn.classList.toggle('text-white', isActive);
+            btn.classList.toggle('border-amber-600', isActive);
+            btn.classList.toggle('shadow-xs', isActive);
+            btn.classList.toggle('bg-[#1E293B]', !isActive);
+            btn.classList.toggle('text-slate-300', !isActive);
+            btn.classList.toggle('border-slate-700/90', !isActive);
+        });
+    }
+
+    function filterSegment(segment) {
+        currentSegment = segment || 'Semua';
+        applyFleetFilters();
+    }
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => filterSegment(btn.dataset.segment));
+    });
+
+    fleetPkgSelect?.addEventListener('change', () => setActivePackage(fleetPkgSelect.value));
+    fleetSegSelect?.addEventListener('change', () => filterSegment(fleetSegSelect.value));
+    fleetTransSelect?.addEventListener('change', applyFleetFilters);
+    fleetSearchInput?.addEventListener('input', applyFleetFilters);
+
+    fleetForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (fleetPkgSelect) setActivePackage(fleetPkgSelect.value);
+        if (fleetSegSelect) currentSegment = fleetSegSelect.value;
+        applyFleetFilters();
+
+        const target = document.getElementById('studi-kasus-populer');
+        if (target) {
+            if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+                window.__lenis.scrollTo(target, { offset: -76 });
+            } else {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    fleetResetBtn?.addEventListener('click', () => {
+        if (fleetSearchInput) fleetSearchInput.value = '';
+        if (fleetTransSelect) fleetTransSelect.value = 'all';
+        setActivePackage('self_drive');
+        filterSegment('Semua');
+    });
+
+    const initialSegment = @json($activeSegment);
+    if (initialSegment && initialSegment !== 'Semua') {
+        filterSegment(initialSegment);
+    }
+
+    // 3. Fitur Bandingkan Unit (Checkbox di Kanan Atas Kartu)
+    const compareBar = document.getElementById('compare-floating-bar');
+    const compareCountBadge = document.getElementById('compare-count-badge');
+    const compareNamesText = document.getElementById('compare-names-text');
+    const compareModal = document.getElementById('compare-units-modal');
+    const compareModalBody = document.getElementById('compare-modal-body');
+
+    function renderCompareBar() {
+        const list = Array.from(comparedUnits.values());
+        if (!compareBar) return;
+        if (list.length === 0) {
+            compareBar.classList.add('hidden');
+            compareBar.classList.remove('flex');
+            return;
+        }
+        compareBar.classList.remove('hidden');
+        compareBar.classList.add('flex');
+        if (compareCountBadge) compareCountBadge.textContent = String(list.length);
+        if (compareNamesText) compareNamesText.textContent = list.map((u) => u.name).join(' vs ');
+    }
+
+    cards.forEach((card) => {
+        const unit = getUnitFromCard(card);
+        const cb = card.querySelector('.compare-checkbox');
+        if (!unit || !cb) return;
+
+        cb.addEventListener('change', () => {
+            if (cb.checked) {
+                if (comparedUnits.size >= 3) {
+                    cb.checked = false;
+                    return;
+                }
+                comparedUnits.set(String(unit.id), unit);
+            } else {
+                comparedUnits.delete(String(unit.id));
+            }
+            renderCompareBar();
+        });
+    });
+
+    document.getElementById('btn-clear-compare')?.addEventListener('click', () => {
+        comparedUnits.clear();
+        document.querySelectorAll('.compare-checkbox').forEach((cb) => { cb.checked = false; });
+        renderCompareBar();
+    });
+
+    document.getElementById('btn-open-compare-modal')?.addEventListener('click', () => {
+        const list = Array.from(comparedUnits.values());
+        if (!compareModal || !compareModalBody || list.length === 0) return;
+
+        compareModalBody.innerHTML = `
+            <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-700">
+                        <th class="py-2.5 pr-4 text-slate-400 font-bold w-40">Spesifikasi</th>
+                        ${list.map((u) => `<th class="py-2.5 px-3 font-extrabold text-white">${u.name}</th>`).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Segmen</td>${list.map((u) => `<td class="py-2.5 px-3">${u.segment}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Transmisi</td>${list.map((u) => `<td class="py-2.5 px-3">${u.transmission}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Kapasitas</td>${list.map((u) => `<td class="py-2.5 px-3">${u.capacity}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Konsumsi BBM</td>${list.map((u) => `<td class="py-2.5 px-3 font-semibold text-amber-400">${u.fuel_badge}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Rute Kota / Tanjakan</td>${list.map((u) => `<td class="py-2.5 px-3">${u.city_score}% / ${u.hill_score}%</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">Lepas Kunci / 24 Jam</td>${list.map((u) => `<td class="py-2.5 px-3 font-extrabold text-amber-400">${formatRupiah(u.price_self_drive)}</td>`).join('')}</tr>
+                    <tr><td class="py-2.5 pr-4 text-slate-400 font-semibold">+ Driver &amp; BBM</td>${list.map((u) => `<td class="py-2.5 px-3 font-bold text-[#F1F5F9]">${formatRupiah(u.price_driver_bbm)}</td>`).join('')}</tr>
+                </tbody>
+            </table>
+        `;
+
+        compareModal.classList.remove('hidden');
+        compareModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    });
+
+    function closeCompareModal() {
+        if (!compareModal) return;
+        compareModal.classList.add('hidden');
+        compareModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('close-compare-modal')?.addEventListener('click', closeCompareModal);
+    compareModal?.addEventListener('click', (e) => {
+        if (e.target === compareModal) closeCompareModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeCompareModal();
+        }
+    });
+
+    // 6. FAQ Accordion Toggle
+    document.querySelectorAll('#faq-accordion .faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const answer = item?.querySelector('.faq-answer');
+            const chevron = btn.querySelector('.faq-chevron');
+            if (!answer) return;
+
+            const isOpen = !answer.classList.contains('hidden');
+            answer.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            chevron?.classList.toggle('rotate-180', !isOpen);
+        });
+    });
+});
+</script>
+@endpush

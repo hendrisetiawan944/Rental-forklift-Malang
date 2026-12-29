@@ -21,9 +21,9 @@
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT &amp; CRANE MALANG — Sewa Forklift &amp; Material Handling">
-                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
-                             alt="Logo Rental Forklift & Crane Malang"
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT MALANG — Sewa Forklift &amp; Material Handling">
+                        <img src="{{ asset('images/Gemini_Generated_Image.png') }}?v=2"
+                             alt="Logo RENTAL FORKLIFT MALANG"
                              width="256"
                              height="284"
                              decoding="async"
@@ -40,7 +40,7 @@
                     @php
                         $navItems = [
                             ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-                            ['label' => 'Unit & Layanan', 'href' => route('case-studies.index'), 'active' => request()->routeIs('case-studies.*')],
+                            ['label' => 'Unit Armada', 'href' => route('case-studies.index'), 'active' => request()->routeIs('case-studies.*')],
                             ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
                             ['label' => 'Artikel', 'href' => route('articles.index'), 'active' => request()->routeIs('articles.*')],
                             ['label' => 'Hubungi Kami', 'href' => route('home') . '#hubungi-kami', 'active' => false],
@@ -58,7 +58,7 @@
                     @endforeach
                 </nav>
 
-                <!-- Pencarian Unit + Tombol Konsultasi (Kanan) + Hamburger Mobile -->
+                <!-- Pencarian Unit Mobil + Tombol Sewa Sekarang (Kanan) + Hamburger Mobile -->
                 <div class="flex items-center justify-end gap-2.5 shrink-0">
                     <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-48 xl:w-56">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -67,15 +67,15 @@
                         <input type="search"
                                name="q"
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                               placeholder="Cari forklift atau crane..."
-                               aria-label="Cari forklift atau crane"
+                               placeholder="Cari Unit Mobil..."
+                               aria-label="Cari Unit Mobil"
                                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#1E293B]/85 hover:bg-[#1E293B] focus:bg-[#1E293B] border border-slate-700/90 text-xs text-[#F1F5F9] placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </form>
 
-                    <a href="{{ request()->routeIs('home') ? '#hubungi-kami' : route('home') . '#hubungi-kami' }}"
+                    <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
                        data-motion="btn"
                        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold shadow-md shadow-amber-600/20 transition whitespace-nowrap">
-                        <span>Konsultasi Sekarang</span>
+                        <span>Sewa Sekarang</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
 
@@ -98,8 +98,8 @@
                 <input type="search"
                        name="q"
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                       placeholder="Cari forklift atau crane..."
-                       aria-label="Cari forklift atau crane"
+                       placeholder="Cari Unit Mobil..."
+                       aria-label="Cari Unit Mobil"
                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#1E293B] border border-slate-700 text-xs text-[#F1F5F9] placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
             </form>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Beranda</a>
@@ -107,9 +107,9 @@
             <a href="{{ route('news.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('news.*') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Info &amp; Berita</a>
             <a href="{{ route('articles.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('articles.*') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Panduan</a>
             <a href="{{ route('home') }}#hubungi-kami" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-[#1E293B]">Hubungi Kami</a>
-            <a href="{{ request()->routeIs('home') ? '#hubungi-kami' : route('home') . '#hubungi-kami' }}"
+            <a href="{{ request()->routeIs('home') ? '#studi-kasus-populer' : route('home') . '#studi-kasus-populer' }}"
                class="mt-2 block w-full text-center px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
-                Konsultasi Sekarang &rarr;
+                Sewa Sekarang &rarr;
             </a>
         </div>
     </header>
