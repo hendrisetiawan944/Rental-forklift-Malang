@@ -47,7 +47,7 @@
             }
         }
         .editorial-content {
-            color: #334155;
+            color: #F1F5F9;
             line-height: 1.8;
             font-size: 1.03rem;
         }
@@ -57,14 +57,14 @@
         .editorial-content h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1F5F9;
             margin-top: 2rem;
             margin-bottom: 0.75rem;
         }
         .editorial-content h3 {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1F5F9;
             margin-top: 1.6rem;
             margin-bottom: 0.6rem;
         }
