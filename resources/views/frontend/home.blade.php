@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Rental Crane & Forklift Malang - Sewa Alat Angkat Profesional')
+@section('title', 'Rental Forklift dan Crane Malang')
 
 @section('content')
     <!-- 1. HERO SECTION (Studio Terang Putih-Biru Lembut + Platform Melingkar Dua Toyota Innova Zenix Hybrid) -->
@@ -20,7 +20,7 @@
 
                     <!-- Judul Utama -->
                     <h1 data-gsap="hero-item" class="text-[2rem] sm:text-[2.5rem] lg:text-[2.85rem] xl:text-[3.05rem] font-extrabold text-[#0F172A] tracking-tight leading-[1.12]">
-                        Rental Crane &amp; Forklift Malang untuk Kebutuhan Proyek
+                        Rental Forklift dan Crane Malang
                     </h1>
 
                     <!-- Deskripsi -->

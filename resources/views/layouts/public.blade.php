@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Rental Forklift Malang — Sewa Forklift & Solusi Material Handling')</title>
+    <title>@yield('title', 'Rental Forklift dan Crane Malang')</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
@@ -147,7 +147,7 @@
                     <div class="flex items-center gap-3">
                         @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                         <div>
-                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL FORKLIFT &amp; CRANE MALANG</span>
+                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL FORKLIFT DAN CRANE MALANG</span>
                             <span class="block text-[11px] text-amber-400 font-medium">Sewa Forklift, Crane &amp; Material Handling</span>
                         </div>
                     </div>
@@ -182,7 +182,7 @@
             </div>
 
             <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-                <p>&copy; 2026 Rental Forklift &amp; Crane Malang. Hak Cipta Dilindungi.</p>
+                <p>&copy; 2026 Rental Forklift dan Crane Malang. Hak Cipta Dilindungi.</p>
                 <p>Sewa Forklift &amp; Crane untuk Malang Raya dan sekitarnya</p>
             </div>
         </div>
