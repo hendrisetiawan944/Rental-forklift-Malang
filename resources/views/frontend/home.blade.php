@@ -594,7 +594,7 @@
 
                             <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                                 <div class="text-xs text-slate-400">
-                                    <span class="font-bold text-[#F1F5F9]">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Forklift Malang' }}</span>
+                                    <span class="font-bold text-[#F1F5F9]">{{ $featuredNews->author_name ?: 'Tim Redaksi Rental Forklift dan Crane Malang' }}</span>
                                     <span class="mx-1.5 text-slate-300">&bull;</span>
                                     <span>{{ $featuredNews->read_time ?: 4 }} menit baca</span>
                                 </div>
@@ -781,11 +781,11 @@
         </div>
     </section>
 
-    <!-- 4.5 SECTION FAQ SEPUTAR RENTAL FORKLIFT & CRANE MALANG -->
+    <!-- 4.5 SECTION FAQ SEPUTAR RENTAL FORKLIFT DAN CRANE MALANG -->
     @php
         $faqItems = [
             [
-                'q' => 'Layanan apa saja yang tersedia di Rental Forklift & Crane Malang?',
+                'q' => 'Layanan apa saja yang tersedia di Rental Forklift dan Crane Malang?',
                 'a' => 'Kami melayani kebutuhan sewa forklift dan crane untuk bongkar muat, pengangkatan, serta pemindahan material di lokasi proyek maupun area operasional.',
             ],
             [
@@ -979,7 +979,7 @@
                                 </label>
                                 <textarea id="message" name="message" rows="4" required
                                           placeholder="Tuliskan pertanyaan seputar sewa crane atau forklift, lokasi, kapasitas, durasi, dan kebutuhan proyek Anda..."
-                                          class="w-full rounded-xl border border-slate-700 bg-[#1E293B] px-3.5 py-3 text-sm text-white placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Forklift Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
+                                          class="w-full rounded-xl border border-slate-700 bg-[#1E293B] px-3.5 py-3 text-sm text-white placeholder-slate-400 leading-relaxed focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all duration-150">{{ old('message', request('topik') ? 'Halo tim Rental Forklift dan Crane Malang, saya ingin berkonsultasi mengenai ' . request('topik') . '.' : '') }}</textarea>
                             </div>
 
                             <div class="pt-1">

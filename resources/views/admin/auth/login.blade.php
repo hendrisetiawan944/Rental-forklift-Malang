@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin — Rental Mobil Malang</title>
+    <title>Login Admin — Rental Forklift dan Crane Malang</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
@@ -25,7 +25,7 @@
                 <div class="inline-flex items-center gap-3">
                     @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0'])
                     <div class="text-left leading-tight">
-                        <span class="block text-base font-extrabold text-white tracking-tight uppercase">RENTAL MOBIL MALANG</span>
+                        <span class="block text-base font-extrabold text-white tracking-tight uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                         <span class="block text-xs font-semibold text-amber-400">Panel Administrator</span>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
                 <div class="flex flex-col items-center gap-3 pt-1">
                     <div class="w-8 h-8 rounded-full border-[3px] border-amber-800 border-t-amber-500 animate-spin"></div>
                     <div>
-                        <p class="text-sm font-bold text-white">Beralih ke Panel Admin Rental Mobil Malang...</p>
+                        <p class="text-sm font-bold text-white">Beralih ke Panel Admin Rental Forklift dan Crane Malang...</p>
                         <p class="text-xs text-slate-400 mt-1">Memverifikasi sesi administrator Anda</p>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
                     @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0 group-hover:scale-103 transition'])
                     <div class="leading-tight">
-                        <span class="block text-[15px] font-extrabold text-white tracking-tight uppercase">RENTAL MOBIL MALANG</span>
+                        <span class="block text-[15px] font-extrabold text-white tracking-tight uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                         <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-400 mt-0.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                             Panel Administrator
@@ -133,7 +133,7 @@
                     <span aria-hidden="true">&larr;</span>
                     <span>Kembali ke Beranda Publik</span>
                 </a>
-                <span class="text-slate-400">&copy; 2026 Rental Mobil Malang</span>
+                <span class="text-slate-400">&copy; 2026 Rental Forklift dan Crane Malang</span>
             </div>
         </div>
     </div>

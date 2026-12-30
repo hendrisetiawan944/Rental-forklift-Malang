@@ -21,15 +21,15 @@
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT MALANG — Sewa Forklift &amp; Material Handling">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT DAN CRANE MALANG — Sewa Forklift &amp; Material Handling">
                         <img src="{{ asset('images/Gemini_Generated_Image.png') }}?v=2"
-                             alt="Logo RENTAL FORKLIFT MALANG"
+                             alt="Logo RENTAL FORKLIFT DAN CRANE MALANG"
                              width="256"
                              height="284"
                              decoding="async"
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
-                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-white uppercase">RENTAL FORKLIFT & CRANE MALANG</span>
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-white uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                             <span class="block text-[11px] font-medium text-amber-300">Sewa Forklift &amp; Material Handling</span>
                         </span>
                     </a>
@@ -142,7 +142,7 @@
     <footer class="bg-[#090E1A] text-slate-300 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-                <!-- Kolom 1: Rental Forklift & Crane Malang -->
+                <!-- Kolom 1: Rental Forklift dan Crane Malang -->
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-3">
                         @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])

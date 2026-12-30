@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard Admin') — Rental Mobil Malang</title>
+    <title>@yield('title', 'Dashboard Admin') — Rental Forklift dan Crane Malang</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
@@ -27,7 +27,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
                     @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                     <div class="leading-tight min-w-0">
-                        <span class="block text-[13px] font-extrabold text-white tracking-tight truncate uppercase">RENTAL MOBIL MALANG</span>
+                        <span class="block text-[13px] font-extrabold text-white tracking-tight truncate uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                         <span class="block text-[10px] text-slate-400 font-medium truncate">Admin Panel &bull; Konten &amp; Publikasi</span>
                     </div>
                 </a>

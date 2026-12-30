@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Profil & Spesifikasi Unit: ' . $caseStudy->name . ' — Rental Forklift Malang')
+@section('title', 'Profil & Spesifikasi Unit: ' . $caseStudy->name . ' — Rental Forklift dan Crane Malang')
 
 @section('content')
     @php
@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTxt('detail-summary-total', formatRupiah(grandTotal));
 
         const lines = [
-            'Halo Admin Rental Forklift Malang, saya ingin konfirmasi ketersediaan & booking unit:',
+            'Halo Admin Rental Forklift dan Crane Malang, saya ingin konfirmasi ketersediaan & booking unit:',
             '',
             `• Unit Mobil: ${unit.name || '-'}`,
             `• Paket Layanan: ${pkg.label}`,

@@ -13,6 +13,7 @@ use App\Support\PublicCache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -93,6 +94,10 @@ class HomeController extends Controller
                         ->paginate(9);
                 }
 
+                if (! Schema::hasTable('forklift_case_studies')) {
+                    return new LengthAwarePaginator([], 0, 9, LengthAwarePaginator::resolveCurrentPage());
+                }
+
                 $query = ForkliftCaseStudy::query()->published();
 
                 if ($segment !== 'Semua' && $segment !== '') {
@@ -130,6 +135,10 @@ class HomeController extends Controller
 
     public function showCaseStudy(string $slug, Request $request): View
     {
+        if (! Schema::hasTable('forklift_case_studies') && ! Schema::hasTable('forklift_units')) {
+            abort(404);
+        }
+
         if (! Schema::hasTable('forklift_case_studies') && Schema::hasTable('forklift_units')) {
             $query = ForkliftUnit::query()->with('images')->where('slug', $slug);
             if (! auth()->check() || ! auth()->user()->isAdmin()) {

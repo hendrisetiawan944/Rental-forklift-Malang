@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Masuk Akun Pembaca — Rental Forklift Malang')
+@section('title', 'Masuk Akun Pembaca — Rental Forklift dan Crane Malang')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-14">
@@ -8,7 +8,7 @@
             <div class="text-center mb-6">
                 <span class="inline-flex px-3 py-1 rounded-full bg-amber-950 text-amber-400 text-xs font-bold mb-2">Akun Komunitas</span>
                 <h1 class="text-2xl font-extrabold text-white">Masuk ke Akun Anda</h1>
-                <p class="text-sm text-slate-400 mt-1">Akses pengalaman membaca &amp; diskusi di Rental Forklift Malang</p>
+                <p class="text-sm text-slate-400 mt-1">Akses pengalaman membaca &amp; diskusi di Rental Forklift dan Crane Malang</p>
             </div>
 
             @if($errors->any())

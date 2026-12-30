@@ -16,7 +16,7 @@
         <div>
             <h1 class="text-2xl font-extrabold text-white tracking-tight">Daftar Berita &amp; Artikel</h1>
             <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Kelola seluruh publikasi berita otomotif dan artikel tips edukasi di website Rental Mobil Malang.
+                Kelola seluruh publikasi berita otomotif dan artikel tips edukasi di website Rental Forklift dan Crane Malang.
             </p>
         </div>
 

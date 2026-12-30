@@ -38,7 +38,7 @@
                     {{ $isEdit ? 'Edit Berita & Artikel' : 'Tambah Berita & Artikel Baru' }}
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                    Buat, edit, dan publikasikan berita atau artikel edukasi otomotif terbaru ke website Rental Mobil Malang.
+                    Buat, edit, dan publikasikan berita atau artikel edukasi otomotif terbaru ke website Rental Forklift dan Crane Malang.
                 </p>
             </div>
 
@@ -81,7 +81,7 @@
                 <div>
                     <label for="post-title" class="block text-xs font-bold text-slate-200 mb-1.5">Judul Berita / Artikel</label>
                     <input type="text" id="post-title" name="title" value="{{ old('title', $post->title) }}" required
-                           placeholder="Contoh: Rental Mobil Malang Hadirkan Analisis Toyota Innova Zenix Hybrid Terbaru"
+                           placeholder="Contoh: Rental Forklift dan Crane Malang Hadirkan Analisis Toyota Innova Zenix Hybrid Terbaru"
                            class="w-full rounded-lg border border-slate-700 bg-[#1E293B] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                 </div>
 
