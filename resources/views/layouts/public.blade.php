@@ -58,7 +58,7 @@
                     @endforeach
                 </nav>
 
-                <!-- Pencarian Unit Mobil + Tombol Sewa Sekarang (Kanan) + Hamburger Mobile -->
+                <!-- Pencarian Unit + Tombol Konsultasi (Kanan) + Hamburger Mobile -->
                 <div class="flex items-center justify-end gap-2.5 shrink-0">
                     <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-48 xl:w-56">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -67,8 +67,8 @@
                         <input type="search"
                                name="q"
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                               placeholder="Cari Unit Mobil..."
-                               aria-label="Cari Unit Mobil"
+                               placeholder="Cari Crane atau Forklift..."
+                               aria-label="Cari Crane atau Forklift"
                                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#1E293B]/85 hover:bg-[#1E293B] focus:bg-[#1E293B] border border-slate-700/90 text-xs text-[#F1F5F9] placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </form>
 
@@ -98,8 +98,8 @@
                 <input type="search"
                        name="q"
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                       placeholder="Cari Unit Mobil..."
-                       aria-label="Cari Unit Mobil"
+                       placeholder="Cari Crane atau Forklift..."
+                       aria-label="Cari Crane atau Forklift"
                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#1E293B] border border-slate-700 text-xs text-[#F1F5F9] placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
             </form>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-amber-950 text-amber-400' : 'text-slate-200 hover:bg-[#1E293B]' }}">Beranda</a>
