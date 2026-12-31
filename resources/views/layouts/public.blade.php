@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Rental Forklift dan Crane Malang')</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=4">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
+    <link rel="shortcut icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,12 +21,12 @@
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT DAN CRANE MALANG — Sewa Forklift &amp; Material Handling">
-                        <img src="{{ asset('images/Gemini_Generated_Image.png') }}?v=2"
+                        <img src="{{ asset('images/logo-forklift.jpeg') }}?v=5"
                              alt="Logo RENTAL FORKLIFT DAN CRANE MALANG"
                              width="256"
-                             height="284"
+                             height="256"
                              decoding="async"
-                             class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
+                             class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-0.5 border border-stone-200/80 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
                             <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#1C1917] uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                             <span class="block text-[11px] font-medium text-stone-500">Sewa Forklift, Crane &amp; Material Handling</span>
