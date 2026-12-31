@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin — Rental Mobil Malang</title>
+    <title>Login Admin — Rental Forklift dan Crane Malang</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">

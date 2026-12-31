@@ -44,7 +44,7 @@ class AdminAuthController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended(route('admin.dashboard'))
-                ->with('success', 'Berhasil masuk ke Panel Admin Rental Mobil Malang.');
+                ->with('success', 'Berhasil masuk ke Panel Admin Rental Forklift dan Crane Malang.');
         }
 
         return back()->withErrors([

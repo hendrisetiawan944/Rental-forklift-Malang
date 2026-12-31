@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Rental Forklift Malang — Sewa Forklift & Solusi Material Handling')</title>
+    <title>@yield('title', 'Rental Forklift dan Crane Malang')</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=4">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=4">
@@ -21,9 +21,9 @@
             <div class="flex items-center justify-between h-[76px] gap-4">
                 <!-- Logo Brand Resmi Seragam (Kiri) -->
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT MALANG — Sewa Forklift &amp; Material Handling">
-                        <img src="{{ asset('images/logo-rental-mobil-malang.png') }}?v=2"
-                             alt="Logo RENTAL FORKLIFT MALANG"
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group" aria-label="RENTAL FORKLIFT DAN CRANE MALANG — Sewa Forklift &amp; Material Handling">
+                        <img src="{{ asset('images/Gemini_Generated_Image.png') }}?v=2"
+                             alt="Logo RENTAL FORKLIFT DAN CRANE MALANG"
                              width="256"
                              height="284"
                              decoding="async"
@@ -58,7 +58,7 @@
                     @endforeach
                 </nav>
 
-                <!-- Pencarian Unit Mobil + Tombol Sewa Sekarang (Kanan) + Hamburger Mobile -->
+                <!-- Pencarian Unit + Tombol Konsultasi (Kanan) + Hamburger Mobile -->
                 <div class="flex items-center justify-end gap-2.5 shrink-0">
                     <form method="GET" action="{{ route('case-studies.index') }}" class="hidden lg:flex items-center relative w-48 xl:w-56">
                         <svg class="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -142,13 +142,13 @@
     <footer class="bg-[#1C1917] text-stone-300 border-t-2 border-amber-500">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-                <!-- Kolom 1: Rental Forklift Malang -->
+                <!-- Kolom 1: Rental Forklift dan Crane Malang -->
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-3">
                         @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
                         <div>
-                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL FORKLIFT MALANG</span>
-                            <span class="block text-[11px] text-amber-400 font-medium">Sewa Forklift &amp; Material Handling</span>
+                            <span class="block text-white font-extrabold text-base tracking-tight leading-tight">RENTAL FORKLIFT DAN CRANE MALANG</span>
+                            <span class="block text-[11px] text-amber-400 font-medium">Sewa Forklift, Crane &amp; Material Handling</span>
                         </div>
                     </div>
 
@@ -169,7 +169,7 @@
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Kategori Armada -->
+                <!-- Kolom 3: Layanan Forklift & Crane -->
                 <div class="md:col-span-4">
                     <h4 class="text-amber-400 font-bold text-xs tracking-wide mb-4">Kategori Armada</h4>
                     <ul class="space-y-2.5 text-xs text-stone-300">

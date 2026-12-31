@@ -87,7 +87,7 @@ class PublicAuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home')
-            ->with('success', 'Pendaftaran berhasil! Selamat datang di Rental Mobil Malang.');
+            ->with('success', 'Pendaftaran berhasil! Selamat datang di Rental Forklift dan Crane Malang.');
     }
 
     public function logout(Request $request): RedirectResponse

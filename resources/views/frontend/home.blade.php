@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Rental Forklift Malang — Studi Kasus & Edukasi Otomotif')
+@section('title', 'Rental Forklift dan Crane Malang')
 
 @section('content')
     <!-- 1. HERO SECTION (Studio Terang Putih-Biru Lembut + Platform Melingkar Dua Toyota Innova Zenix Hybrid) -->
@@ -32,7 +32,7 @@
                     <div data-gsap="hero-item" class="flex flex-wrap items-center gap-3.5 pt-1">
                         <a href="#studi-kasus-populer" data-motion="btn"
                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-amber-600/25 transition">
-                            <span>Jelajahi Unit Mobil</span>
+                            <span>Jelajahi Unit Crane & Forklift</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
                         <a href="{{ route('case-studies.index') }}" data-motion="btn"
@@ -62,21 +62,21 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Platform Melingkar Utuh + Dua Toyota Innova Zenix (Putih & Gelap) + 4 Callout Persis Referensi -->
+                <!-- Kanan: Ilustrasi unit crane crawler dan forklift -->
                 <div class="lg:col-span-6 relative" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[720px] aspect-[16/9] flex items-center justify-center">
-                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=5"
-                             alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar — Luxury MPV Premium, Kabin Luas 7-Seater, Performa dan Efisiensi Tinggi"
+                    <div class="relative mx-auto w-full max-w-[700px] aspect-[16/9] flex items-center justify-center">
+                        <div class="pointer-events-none absolute inset-[14%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(186,230,253,0.38)_0%,rgba(224,242,254,0.14)_48%,transparent_74%)] blur-xl" aria-hidden="true"></div>
+                        <img src="{{ asset('images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png') }}?v=5"
+                             alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                              fetchpriority="high"
                              decoding="async"
-                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="w-full h-full object-contain scale-[1.10] lg:scale-[1.15] brightness-[1.03] contrast-[1.03] mix-blend-multiply select-none"
-                             style="-webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);">
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                             class="relative z-10 w-full h-full object-contain scale-[1.06] lg:scale-[1.10] brightness-[1.02] contrast-[1.06] drop-shadow-[0_10px_12px_rgba(15,23,42,0.12)] select-none">
                         <ul class="sr-only">
-                            <li>Toyota Innova Zenix (Hybrid)</li>
-                            <li>Luxury MPV Premium</li>
-                            <li>Kabin Luas 7-Seater</li>
-                            <li>Performa &amp; Efisiensi Tinggi</li>
+                            <li>Crane crawler dan forklift</li>
+                            <li>Armada untuk kebutuhan proyek</li>
+                            <li>Dukungan crane</li>
+                            <li>Dukungan forklift</li>
                         </ul>
                     </div>
                 </div>
@@ -280,7 +280,7 @@
 
                             <a href="{{ route('case-studies.show', $cs->slug) }}" class="flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-white overflow-hidden">
                                 <img src="{{ $cs->image_url }}"
-                                     alt="{{ $cs->name }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
@@ -436,7 +436,7 @@
                     </ul>
                     <button type="button" data-select-package="driver_bbm"
                             class="btn-jump-package w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white shadow-xs transition cursor-pointer">
-                        Tampilkan Tarif Driver + BBM
+                        Tanyakan Tarif dengan Operator
                     </button>
                 </div>
 
@@ -754,7 +754,7 @@
                            class="relative block h-56 sm:h-64 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 overflow-hidden">
                             @if($featuredNews->featured_image)
                                 <img src="{{ $featuredNews->image_url }}"
-                                     alt="{{ $featuredNews->title }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.style.display='none';"
@@ -814,7 +814,7 @@
                                        class="w-24 h-24 sm:w-28 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-amber-500 to-amber-500 border border-stone-200/75 flex items-center justify-center">
                                         @if($newsItem->featured_image)
                                             <img src="{{ $newsItem->image_url }}"
-                                                 alt="{{ $newsItem->title }}"
+                                                 alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                                  loading="lazy"
                                                  decoding="async"
                                                  onerror="this.style.display='none';"
@@ -905,7 +905,7 @@
                            class="relative block h-44 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 border-b border-stone-100 overflow-hidden">
                             @if($article->featured_image)
                                 <img src="{{ $article->image_url }}"
-                                     alt="{{ $article->title }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.style.display='none';"
@@ -978,28 +978,28 @@
         </div>
     </section>
 
-    <!-- 4.5 SECTION FAQ SEPUTAR SEWA MOBIL MALANG -->
+    <!-- 4.5 SECTION FAQ SEPUTAR RENTAL FORKLIFT DAN CRANE MALANG -->
     @php
         $faqItems = [
             [
-                'q' => 'Apa saja syarat sewa mobil lepas kunci di Rental Forklift Malang?',
-                'a' => 'Penyewa wajib memiliki e-KTP dan SIM A aktif yang masih berlaku. Untuk kemudahan verifikasi, kirimkan foto dokumen minimal 12 jam sebelum jadwal serah terima unit.',
+                'q' => 'Layanan apa saja yang tersedia di Rental Forklift dan Crane Malang?',
+                'a' => 'Kami melayani kebutuhan sewa forklift dan crane untuk bongkar muat, pengangkatan, serta pemindahan material di lokasi proyek maupun area operasional.',
             ],
             [
-                'q' => 'Bagaimana ketentuan overtime jika pengembalian melebihi durasi sewa?',
-                'a' => 'Biaya overtime dikenakan sebesar 10% dari tarif sewa harian per jam keterlambatan. Apabila keterlambatan melebihi 5 jam, maka akan dihitung sebagai perpanjangan 1 hari penuh.',
+                'q' => 'Bagaimana memilih forklift atau crane yang sesuai kebutuhan?',
+                'a' => 'Sampaikan berat dan ukuran beban, tinggi angkat yang dibutuhkan, kondisi lokasi kerja, serta lama pemakaian. Tim kami dapat membantu mencocokkan kebutuhan tersebut dengan unit yang tersedia.',
             ],
             [
-                'q' => 'Bagaimana kebijakan BBM untuk paket Lepas Kunci vs Dengan Driver?',
-                'a' => 'Untuk paket Lepas Kunci, unit diserahkan dan dikembalikan dengan posisi indikator BBM yang sama (system bar-to-bar). Untuk paket Dengan Driver + BBM, bahan bakar rute wisata Malang Raya & Batu sudah termasuk.',
+                'q' => 'Apakah sewa unit dapat disertai operator?',
+                'a' => 'Ketersediaan operator mengikuti jenis unit dan jadwal kerja. Sampaikan kebutuhan operator saat berkonsultasi agar layanan dan penawarannya dapat disesuaikan.',
             ],
             [
-                'q' => 'Apakah melayani antar-jemput Bandara Abdulrachman Saleh, Stasiun Malang Kota Baru, atau Juanda?',
-                'a' => 'Ya. Pengantaran ke Stasiun Malang Kota Baru dan hotel area dalam kota Malang GRATIS. Untuk Bandara Abdulrachman Saleh dikenakan biaya antar Rp 50.000, dan untuk Bandara Juanda Surabaya Rp 100.000.',
+                'q' => 'Area mana saja yang dilayani?',
+                'a' => 'Kami melayani Malang Raya dan area sekitarnya. Untuk memastikan jangkauan pengiriman unit dan jadwal kerja, informasikan alamat atau titik proyek saat meminta penawaran.',
             ],
             [
-                'q' => 'Bagaimana aturan pembatalan atau perubahan jadwal (reschedule)?',
-                'a' => 'Perubahan jadwal (reschedule) dapat dilakukan gratis maksimal H-1 sebelum waktu serah terima selama unit pengganti tersedia. Silakan hubungi Admin melalui WhatsApp di 0838-6612-3474.',
+                'q' => 'Informasi apa yang perlu disiapkan untuk meminta penawaran?',
+                'a' => 'Sertakan jenis pekerjaan, lokasi, tanggal dan durasi sewa, serta detail beban atau kebutuhan angkat. Hubungi Admin melalui WhatsApp di 0838-6612-3474 untuk mengecek unit dan jadwal.',
             ],
         ];
     @endphp
