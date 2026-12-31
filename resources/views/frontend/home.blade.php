@@ -64,14 +64,14 @@
 
                 <!-- Kanan: Ilustrasi unit crane crawler dan forklift -->
                 <div class="lg:col-span-6 relative" data-gsap="hero-media">
-                    <div class="relative mx-auto w-full max-w-[760px] aspect-[16/9] flex items-center justify-center">
-                        <div class="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(186,230,253,0.55)_0%,rgba(224,242,254,0.20)_48%,transparent_74%)] blur-2xl" aria-hidden="true"></div>
+                    <div class="relative mx-auto w-full max-w-[700px] aspect-[16/9] flex items-center justify-center">
+                        <div class="pointer-events-none absolute inset-[14%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(186,230,253,0.38)_0%,rgba(224,242,254,0.14)_48%,transparent_74%)] blur-xl" aria-hidden="true"></div>
                         <img src="{{ asset('images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png') }}?v=5"
                              alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                              fetchpriority="high"
                              decoding="async"
                              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
-                             class="relative z-10 w-full h-full object-contain scale-[1.12] lg:scale-[1.20] brightness-[1.02] contrast-[1.08] drop-shadow-[0_18px_18px_rgba(15,23,42,0.18)] select-none">
+                             class="relative z-10 w-full h-full object-contain scale-[1.06] lg:scale-[1.10] brightness-[1.02] contrast-[1.06] drop-shadow-[0_10px_12px_rgba(15,23,42,0.12)] select-none">
                         <ul class="sr-only">
                             <li>Crane crawler dan forklift</li>
                             <li>Armada untuk kebutuhan proyek</li>
