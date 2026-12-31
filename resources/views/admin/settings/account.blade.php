@@ -76,7 +76,7 @@
 
                     <label class="flex items-center gap-2.5 text-sm text-stone-700 cursor-pointer">
                         <input type="checkbox" name="weekly_digest" value="1" {{ old('weekly_digest', $prefs['weekly_digest'] ?? true) ? 'checked' : '' }} class="rounded text-amber-600">
-                        <span>Ringkasan mingguan statistik pembaca &amp; studi kasus terpopuler</span>
+                        <span>Ringkasan mingguan statistik pengunjung &amp; unit forklift/crane terpopuler</span>
                     </label>
 
                     <div class="max-w-xs">

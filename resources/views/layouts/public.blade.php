@@ -29,8 +29,8 @@
                              decoding="async"
                              class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0 group-hover:scale-103 transition select-none">
                         <span class="leading-tight">
-                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#1C1917] uppercase">RENTAL FORKLIFT MALANG</span>
-                            <span class="block text-[11px] font-medium text-stone-500">Sewa Forklift &amp; Material Handling</span>
+                            <span class="block text-[14.5px] sm:text-[15.5px] font-extrabold tracking-tight text-[#1C1917] uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
+                            <span class="block text-[11px] font-medium text-stone-500">Sewa Forklift, Crane &amp; Material Handling</span>
                         </span>
                     </a>
                 </div>
@@ -67,8 +67,8 @@
                         <input type="search"
                                name="q"
                                value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                               placeholder="Cari Unit Mobil..."
-                               aria-label="Cari Unit Mobil"
+                               placeholder="Cari Forklift atau Crane..."
+                               aria-label="Cari Forklift atau Crane"
                                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-white focus:bg-white border border-stone-200 text-xs text-stone-800 placeholder-stone-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition">
                     </form>
 
@@ -98,8 +98,8 @@
                 <input type="search"
                        name="q"
                        value="{{ request()->routeIs('case-studies.*') ? request('q') : '' }}"
-                       placeholder="Cari Unit Mobil..."
-                       aria-label="Cari Unit Mobil"
+                       placeholder="Cari Forklift atau Crane..."
+                       aria-label="Cari Forklift atau Crane"
                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-800 placeholder-stone-400 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition">
             </form>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-amber-50 text-amber-700' : 'text-stone-700 hover:bg-stone-50' }}">Beranda</a>
@@ -153,7 +153,7 @@
                     </div>
 
                     <p class="text-xs text-stone-400 leading-relaxed max-w-md">
-                        Platform layanan sewa mobil, profil armada, analisis teknis, dan edukasi otomotif terstruktur untuk perjalanan nyaman di Malang Raya, Batu, Bromo, dan sekitarnya.
+                        Layanan sewa forklift dan crane profesional untuk kebutuhan bongkar muat, pergudangan, pemindahan material, serta pekerjaan proyek di Malang Raya dan sekitarnya.
                     </p>
                 </div>
 
@@ -169,21 +169,21 @@
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Layanan Forklift & Crane -->
+                <!-- Kolom 3: Layanan Utama -->
                 <div class="md:col-span-4">
-                    <h4 class="text-amber-400 font-bold text-xs tracking-wide mb-4">Kategori Armada</h4>
+                    <h4 class="text-amber-400 font-bold text-xs tracking-wide mb-4">Layanan Utama</h4>
                     <ul class="space-y-2.5 text-xs text-stone-300">
-                        <li><a href="{{ route('case-studies.index', ['segmen' => 'MPV / Keluarga']) }}" class="hover:text-amber-400 transition">Sejarah &amp; Asal-Usul</a></li>
-                        <li><a href="{{ route('case-studies.index', ['segmen' => 'City Car']) }}" class="hover:text-amber-400 transition">Analisis Teknis &amp; Transmisi</a></li>
-                        <li><a href="{{ route('case-studies.index', ['segmen' => 'SUV']) }}" class="hover:text-amber-400 transition">Kelebihan &amp; Tantangan</a></li>
-                        <li><a href="{{ route('case-studies.index', ['segmen' => 'EV / Hybrid']) }}" class="hover:text-amber-400 transition">Kategori Mobil &amp; EV / Hybrid</a></li>
+                        <li><a href="{{ route('case-studies.index', ['segmen' => 'Forklift Diesel']) }}" class="hover:text-amber-400 transition">Sewa Forklift</a></li>
+                        <li><a href="{{ route('case-studies.index', ['segmen' => 'Mobile Crane']) }}" class="hover:text-amber-400 transition">Sewa Crane</a></li>
+                        <li><a href="{{ route('case-studies.index', ['segmen' => 'Forklift Elektrik']) }}" class="hover:text-amber-400 transition">Bongkar Muat &amp; Logistik</a></li>
+                        <li><a href="{{ route('case-studies.index', ['segmen' => 'Crawler Crane']) }}" class="hover:text-amber-400 transition">Material Handling &amp; Proyek</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="mt-10 pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-400">
-                <p>&copy; 2026 Rental Forklift Malang. Hak Cipta Dilindungi.</p>
-                <p>Sewa Forklift &amp; Solusi Material Handling</p>
+                <p>&copy; 2026 Rental Forklift dan Crane Malang. Hak Cipta Dilindungi.</p>
+                <p>Sewa Forklift, Crane &amp; Material Handling</p>
             </div>
         </div>
     </footer>

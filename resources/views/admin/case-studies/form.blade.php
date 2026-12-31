@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', $isEdit ? 'Edit Studi Kasus: ' . $caseStudy->name : 'Tambah Studi Kasus Mobil')
+@section('title', $isEdit ? 'Edit Unit: ' . $caseStudy->name : 'Tambah Unit Baru')
 
 @section('breadcrumb')
     <a href="{{ route('admin.dashboard') }}" class="font-medium text-amber-600 hover:text-amber-700">Dashboard</a>
     <span class="mx-1 text-stone-500">/</span>
-    <a href="{{ route('admin.case-studies.index') }}" class="font-medium text-amber-600 hover:text-amber-700">Studi Kasus</a>
+    <a href="{{ route('admin.case-studies.index') }}" class="font-medium text-amber-600 hover:text-amber-700">Unit Forklift &amp; Crane</a>
     <span class="mx-1 text-stone-500">/</span>
     <span class="font-semibold text-stone-700">{{ $isEdit ? 'Edit ' . $caseStudy->name : 'Tambah Baru' }}</span>
 @endsection
@@ -36,10 +36,10 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div>
                 <h1 class="text-2xl font-extrabold text-[#1C1917] tracking-tight">
-                    {{ $isEdit ? 'Edit Studi Kasus: ' . $caseStudy->name : 'Tambah Studi Kasus Mobil Baru' }}
+                    {{ $isEdit ? 'Edit Unit: ' . $caseStudy->name : 'Tambah Unit Baru' }}
                 </h1>
                 <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    {{ $isEdit ? 'Perbarui informasi sejarah pabrikan, pendiri, spesifikasi teknis, tipe transmisi, dan analisis temuan studi kasus.' : 'Lengkapi informasi profil mobil, sejarah pabrikan, spesifikasi teknis, transmisi, serta kelebihan dan tantangan studi kasus.' }}
+                    {{ $isEdit ? 'Perbarui informasi unit forklift/crane, kapasitas angkat, spesifikasi teknis, tarif sewa, dan catatan operasional.' : 'Lengkapi informasi profil unit forklift/crane, kapasitas angkat, spesifikasi teknis, tarif sewa, serta catatan operasional.' }}
                 </p>
             </div>
 
@@ -53,13 +53,13 @@
                 @else
                     <a href="{{ route('admin.case-studies.index') }}"
                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 transition">
-                        &larr; Daftar Studi Kasus
+                        &larr; Daftar Unit Forklift &amp; Crane
                     </a>
                 @endif
 
                 <button type="submit"
                         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
-                    {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Studi Kasus' }}
+                    {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Unit' }}
                 </button>
             </div>
         </div>
@@ -103,13 +103,13 @@
             <div class="lg:col-span-8 space-y-5">
                 <!-- BAGIAN 1: Informasi Umum & Profil Mobil -->
                 <section id="sec-informasi" class="scroll-mt-24 bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5 sm:p-6">
-                    <h2 class="text-base font-bold text-[#1C1917] mb-4">1. Informasi Umum &amp; Profil Mobil</h2>
+                    <h2 class="text-base font-bold text-[#1C1917] mb-4">1. Informasi Umum &amp; Profil Unit</h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3.5">
                         <div>
-                            <label for="cs-name" class="block text-[11px] font-semibold text-stone-500 mb-1">Nama Model Mobil</label>
+                            <label for="cs-name" class="block text-[11px] font-semibold text-stone-500 mb-1">Nama Model Unit Forklift &amp; Crane</label>
                             <input type="text" id="cs-name" name="name" value="{{ old('name', $caseStudy->name) }}" required
-                                   placeholder="Contoh: Toyota Innova Zenix"
+                                   placeholder="Contoh: Toyota Forklift 3 Ton Diesel"
                                    class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                         </div>
 
@@ -147,14 +147,14 @@
                         <div>
                             <label for="cs-engine" class="block text-[11px] font-semibold text-stone-500 mb-1">Mesin</label>
                             <input type="text" id="cs-engine" name="engine" value="{{ old('engine', $caseStudy->engine) }}" required
-                                   placeholder="Contoh: 2.0L M20A-FXS 4-Silinder Hybrid"
+                                   placeholder="Contoh: Diesel 4-Silinder Industrial 3.0L"
                                    class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                         </div>
 
                         <div>
                             <label for="cs-fuel" class="block text-[11px] font-semibold text-stone-500 mb-1">Bahan Bakar</label>
                             <input type="text" id="cs-fuel" name="fuel_type" value="{{ old('fuel_type', $caseStudy->fuel_type) }}" required
-                                   placeholder="Contoh: Hybrid / Bensin"
+                                   placeholder="Contoh: Solar / Diesel / Elektrik"
                                    class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                         </div>
 
@@ -170,7 +170,7 @@
                         </div>
 
                         <div>
-                            <label for="cs-rating" class="block text-[11px] font-semibold text-stone-500 mb-1">Rating Studi Kasus (1–5)</label>
+                            <label for="cs-rating" class="block text-[11px] font-semibold text-stone-500 mb-1">Rating Unit (1&ndash;5)</label>
                             <input type="number" step="0.1" min="1" max="5" id="cs-rating" name="rating" value="{{ old('rating', $caseStudy->rating) }}" required
                                    class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                         </div>
@@ -198,7 +198,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div>
                                     <h3 class="text-xs font-bold text-[#1C1917] uppercase tracking-wide">Tarif Sewa &amp; Paket Layanan (Rp)</h3>
-                                    <p class="text-[11px] text-stone-500 mt-0.5">Nilai harga langsung tampil pada kartu mobil, toggle paket, kalkulator sewa, dan booking WhatsApp.</p>
+                                    <p class="text-[11px] text-stone-500 mt-0.5">Nilai harga langsung tampil pada kartu unit, toggle paket, kalkulator sewa, dan booking WhatsApp.</p>
                                 </div>
                                 <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200/90 text-[10px] font-semibold text-amber-600">
                                     Terhubung ke Beranda
@@ -208,7 +208,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                                 <div>
                                     <label for="cs-price-self" class="block text-[11px] font-semibold text-stone-600 mb-1">
-                                        Lepas Kunci / 24 Jam (Rp)
+                                        Sewa Harian / Shift (Rp)
                                     </label>
                                     <input type="number" min="0" step="5000" id="cs-price-self" name="price_self_drive"
                                            value="{{ old('price_self_drive', $caseStudy->price_self_drive) }}"
@@ -218,7 +218,7 @@
 
                                 <div>
                                     <label for="cs-price-driver" class="block text-[11px] font-semibold text-stone-600 mb-1">
-                                        + Driver &amp; BBM / 12 Jam (Rp)
+                                        + Operator &amp; BBM (Rp)
                                     </label>
                                     <input type="number" min="0" step="5000" id="cs-price-driver" name="price_driver_bbm"
                                            value="{{ old('price_driver_bbm', $caseStudy->price_driver_bbm) }}"
@@ -241,7 +241,7 @@
                         <div class="md:col-span-2">
                             <label for="cs-summary" class="block text-[11px] font-semibold text-stone-500 mb-1">Ringkasan Analisis (Tampil di Kartu Beranda &amp; Ringkasan Eksekutif)</label>
                             <textarea id="cs-summary" name="summary" rows="2" required
-                                      placeholder="Ringkasan singkat keunggulan dan karakter utama model mobil..."
+                                      placeholder="Ringkasan singkat spesifikasi, kapasitas angkat, dan keunggulan unit forklift/crane..."
                                       class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm text-[#1C1917] leading-relaxed focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">{{ old('summary', $caseStudy->summary) }}</textarea>
                         </div>
 
@@ -332,12 +332,12 @@
 
                 <!-- BAGIAN 4: Temuan & Analisis (Kesimpulan & Tag Topik) -->
                 <section id="sec-temuan" class="scroll-mt-24 bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-                    <h2 class="text-base font-bold text-[#1C1917]">4. Temuan &amp; Kesimpulan Studi Kasus</h2>
+                    <h2 class="text-base font-bold text-[#1C1917]">4. Evaluasi &amp; Catatan Operasional</h2>
 
                     <div>
-                        <label for="cs-conclusion" class="block text-[11px] font-semibold text-stone-500 mb-1">Kesimpulan Studi Kasus</label>
+                        <label for="cs-conclusion" class="block text-[11px] font-semibold text-stone-500 mb-1">Ringkasan Evaluasi Unit</label>
                         <textarea id="cs-conclusion" name="conclusion" rows="4" required
-                                  placeholder="Tuliskan kesimpulan akhir hasil studi kasus dan rekomendasi pemakaian kendaraan..."
+                                  placeholder="Tuliskan ringkasan evaluasi kelayakan operasional dan rekomendasi penggunaan unit..."
                                   class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] leading-relaxed focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">{{ old('conclusion', $caseStudy->conclusion) }}</textarea>
                     </div>
 
@@ -359,9 +359,9 @@
 
             <!-- KOLOM KANAN: Foto Utama, Kelebihan & Kekurangan, Status Publikasi -->
             <div class="lg:col-span-4 space-y-5">
-                <!-- Card 1: Foto Utama Studi Kasus -->
+                <!-- Card 1: Foto Utama Unit -->
                 <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5">
-                    <h3 class="text-sm font-bold text-[#1C1917] mb-3.5">Foto Utama Studi Kasus</h3>
+                    <h3 class="text-sm font-bold text-[#1C1917] mb-3.5">Foto Utama Unit</h3>
 
                     <div class="flex items-start gap-3.5">
                         <div id="cs-photo-trigger"
@@ -369,7 +369,7 @@
                             <img id="cs-image-preview"
                                  src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : '/images/cars/innova-zenix.jpg' }}"
                                  data-default-src="{{ $isEdit && $caseStudy->featured_image ? $caseStudy->image_url : '/images/cars/innova-zenix.jpg' }}"
-                                 alt="Foto Utama Studi Kasus"
+                                 alt="Foto Utama Unit"
                                  onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
                                  class="w-full h-full object-cover">
                         </div>

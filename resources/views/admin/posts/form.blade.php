@@ -38,7 +38,7 @@
                     {{ $isEdit ? 'Edit Berita & Artikel' : 'Tambah Berita & Artikel Baru' }}
                 </h1>
                 <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Buat, edit, dan publikasikan berita atau artikel edukasi otomotif terbaru ke website Rental Mobil Malang.
+                    Buat, edit, dan publikasikan berita alat berat atau artikel panduan operasional terbaru ke website Rental Forklift dan Crane Malang.
                 </p>
             </div>
 
@@ -52,7 +52,7 @@
                     </label>
                     <label class="type-pill cursor-pointer px-3.5 py-1.5 rounded-md text-xs font-semibold transition {{ $currentType === 'article' ? 'bg-white text-amber-600 shadow-xs' : 'text-stone-600 hover:text-[#1C1917]' }}">
                         <input type="radio" name="type" value="article" class="sr-only" {{ $currentType === 'article' ? 'checked' : '' }}>
-                        Artikel / Tips Otomotif
+                        Artikel / Panduan Alat Berat
                     </label>
                 </div>
             </div>
@@ -81,7 +81,7 @@
                 <div>
                     <label for="post-title" class="block text-xs font-bold text-stone-700 mb-1.5">Judul Berita / Artikel</label>
                     <input type="text" id="post-title" name="title" value="{{ old('title', $post->title) }}" required
-                           placeholder="Contoh: Rental Mobil Malang Hadirkan Analisis Toyota Innova Zenix Hybrid Terbaru"
+                           placeholder="Contoh: Panduan Memilih Kapasitas Forklift 3 Ton vs 5 Ton di Malang"
                            class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder-stone-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                 </div>
 
@@ -134,7 +134,7 @@
                         <span id="excerpt-counter" class="text-[11px] text-stone-500">0 / 500</span>
                     </div>
                     <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="500" required
-                              placeholder="Tuliskan ringkasan singkat berita atau artikel edukasi otomotif yang akan tampil di beranda..."
+                              placeholder="Tuliskan ringkasan singkat berita atau artikel edukasi alat berat yang akan tampil di beranda..."
                               class="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder-stone-400 leading-relaxed focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">{{ old('excerpt', $post->excerpt) }}</textarea>
                 </div>
 
@@ -202,7 +202,7 @@
                         <!-- Area Editor Konten -->
                         <div id="rich-editor"
                              contenteditable="true"
-                             data-placeholder="Mulai tuliskan atau tempel isi berita atau panduan edukasi otomotif di sini..."
+                             data-placeholder="Mulai tuliskan atau tempel isi berita atau panduan edukasi alat berat di sini..."
                              class="rich-editor-field min-h-[260px] p-4 bg-white editorial-content text-sm outline-none">{!! old('content', $post->content ?? '') !!}</div>
                     </div>
                     <textarea name="content" id="content-hidden" class="hidden">{{ old('content', $post->content) }}</textarea>

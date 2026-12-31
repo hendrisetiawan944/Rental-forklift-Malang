@@ -13,7 +13,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="text-2xl font-extrabold text-[#1C1917]">Manajemen Kategori &amp; Tag</h1>
-        <p class="text-sm text-stone-500 mt-0.5">Kelola pengelompokan segmen studi kasus mobil, berita otomotif, dan tag topik.</p>
+        <p class="text-sm text-stone-500 mt-0.5">Kelola pengelompokan kategori unit forklift &amp; crane, berita industri, dan tag topik.</p>
     </div>
 
     @if($errors->any())
@@ -30,13 +30,13 @@
                 <form method="POST" action="{{ route('admin.categories.store') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     @csrf
                     <div class="sm:col-span-5">
-                        <input type="text" name="name" required placeholder="Nama kategori (mis. SUV Premium)"
+                        <input type="text" name="name" required placeholder="Nama kategori (mis. Forklift Diesel 5 Ton)"
                                class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
                     </div>
                     <div class="sm:col-span-4">
                         <select name="type" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 outline-none">
                             <option value="all">Semua Konten</option>
-                            <option value="case_study">Studi Kasus Mobil</option>
+                            <option value="case_study">Unit Forklift &amp; Crane</option>
                             <option value="post">Berita &amp; Artikel</option>
                         </select>
                     </div>
@@ -63,7 +63,7 @@
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="font-bold text-[#1C1917] text-sm">{{ $cat->name }}</span>
                                     <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600">
-                                        {{ $cat->type === 'case_study' ? 'Studi Kasus' : ($cat->type === 'post' ? 'Berita & Artikel' : 'Semua') }}
+                                        {{ $cat->type === 'case_study' ? 'Unit Forklift & Crane' : ($cat->type === 'post' ? 'Berita & Artikel' : 'Semua') }}
                                     </span>
                                     <span class="text-xs text-stone-500">/{{ $cat->slug }}</span>
                                 </div>
@@ -71,7 +71,7 @@
                                     <p class="text-xs text-stone-500 mt-1">{{ $cat->description }}</p>
                                 @endif
                                 <p class="text-[11px] text-stone-500 mt-1">
-                                    {{ $cat->case_studies_count }} Studi Kasus &bull; {{ $cat->posts_count }} Berita/Artikel
+                                    {{ $cat->case_studies_count }} Unit &bull; {{ $cat->posts_count }} Berita/Artikel
                                 </p>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
@@ -102,7 +102,7 @@
                 <h2 class="text-base font-extrabold text-[#1C1917] mb-4">Tambah Tag Baru</h2>
                 <form method="POST" action="{{ route('admin.tags.store') }}" class="flex items-center gap-2.5">
                     @csrf
-                    <input type="text" name="name" required placeholder="Nama tag (mis. Efisiensi BBM)"
+                    <input type="text" name="name" required placeholder="Nama tag (mis. Keselamatan K3)"
                            class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold cursor-pointer shrink-0">
                         + Tambah
@@ -159,7 +159,7 @@
                     <label class="block text-xs font-semibold text-stone-600 mb-1">Tipe</label>
                     <select id="edit-cat-type" name="type" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
                         <option value="all">Semua Konten</option>
-                        <option value="case_study">Studi Kasus Mobil</option>
+                        <option value="case_study">Unit Forklift &amp; Crane</option>
                         <option value="post">Berita &amp; Artikel</option>
                     </select>
                 </div>

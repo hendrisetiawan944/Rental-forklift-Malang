@@ -18,7 +18,7 @@
         <nav class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-stone-500 mb-5" aria-label="Breadcrumb">
             <a href="{{ route('home') }}" class="hover:text-amber-700 transition">Beranda</a>
             <span class="text-stone-600">/</span>
-            <a href="{{ route('case-studies.index') }}" class="hover:text-amber-700 transition">Unit Mobil</a>
+            <a href="{{ route('case-studies.index') }}" class="hover:text-amber-700 transition">Unit Forklift &amp; Crane</a>
             <span class="text-stone-600">/</span>
             <span class="text-[#1C1917] font-semibold">Detail {{ $caseStudy->name }}</span>
         </nav>
@@ -149,9 +149,9 @@
                         </label>
                         <select id="detail-calc-package"
                                 class="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition cursor-pointer">
-                            <option value="self_drive">Lepas Kunci Harian (24 Jam) &mdash; Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}/hari</option>
-                            <option value="driver_bbm">Dengan Driver + BBM (12 Jam) &mdash; Rp {{ number_format($rp['price_driver_bbm'], 0, ',', '.') }}/hari</option>
-                            <option value="weekly">Paket Mingguan / Dinas (7 Hari) &mdash; Rp {{ number_format($rp['price_weekly_day'], 0, ',', '.') }}/hari</option>
+                            <option value="self_drive">Sewa Unit Harian / Shift (8 Jam) &mdash; Rp {{ number_format($rp['price_self_drive'], 0, ',', '.') }}/hari</option>
+                            <option value="driver_bbm">All-In Unit + Operator &amp; BBM &mdash; Rp {{ number_format($rp['price_driver_bbm'], 0, ',', '.') }}/hari</option>
+                            <option value="weekly">Paket Mingguan / Proyek (7 Hari) &mdash; Rp {{ number_format($rp['price_weekly_day'], 0, ',', '.') }}/hari</option>
                         </select>
                     </div>
 
@@ -187,10 +187,10 @@
                             <label for="detail-calc-location" class="block text-xs font-bold text-stone-700 mb-1.5">Lokasi Serah Terima</label>
                             <select id="detail-calc-location"
                                     class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs sm:text-[13px] text-[#1C1917] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition cursor-pointer">
-                                <option value="Stasiun Kota Baru / Malang" data-fee="0">Stasiun Kota Baru / Malang (Gratis)</option>
-                                <option value="Hotel / Dalam Kota Malang" data-fee="0">Hotel / Dalam Kota (Gratis)</option>
-                                <option value="Bandara Abdulrachman Saleh" data-fee="50000">Bandara Abd. Saleh (+Rp 50rb)</option>
-                                <option value="Area Wisata Kota Batu" data-fee="50000">Area Kota Batu (+Rp 50rb)</option>
+                                <option value="Area Industri Kota Malang" data-fee="0">Area Industri Kota Malang (Gratis)</option>
+                                <option value="Kawasan Singosari / Lawang" data-fee="0">Kawasan Singosari / Lawang (Gratis)</option>
+                                <option value="Kawasan Pakisaji / Kepanjen" data-fee="50000">Kawasan Pakisaji / Kepanjen (+Rp 50rb)</option>
+                                <option value="Area Proyek Luar Kota Malang" data-fee="50000">Area Proyek Luar Kota Malang (+Rp 50rb)</option>
                             </select>
                         </div>
                     </div>
@@ -202,15 +202,15 @@
                             <label class="flex items-start gap-2 rounded-xl border border-stone-200 bg-white hover:border-amber-300 p-2.5 cursor-pointer transition">
                                 <input type="checkbox" id="detail-addon-babyseat" class="mt-0.5 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
                                 <span class="leading-tight">
-                                    <span class="block text-xs font-bold text-[#1C1917]">Child / Baby Seat</span>
+                                    <span class="block text-xs font-bold text-[#1C1917]">Rigger / Helper Lapangan</span>
                                     <span class="block text-[10.5px] text-stone-500 mt-0.5">+Rp 35.000 / hari</span>
                                 </span>
                             </label>
                             <label class="flex items-start gap-2 rounded-xl border border-stone-200 bg-white hover:border-amber-300 p-2.5 cursor-pointer transition">
                                 <input type="checkbox" id="detail-addon-outzone" class="mt-0.5 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
                                 <span class="leading-tight">
-                                    <span class="block text-xs font-bold text-[#1C1917]">Antar Luar Zona</span>
-                                    <span class="block text-[10.5px] text-stone-500 mt-0.5">+Rp 100.000 (Sby / Juanda)</span>
+                                    <span class="block text-xs font-bold text-[#1C1917]">Mobilisasi Luar Zona</span>
+                                    <span class="block text-[10.5px] text-stone-500 mt-0.5">+Rp 100.000 (Luar Malang Raya)</span>
                                 </span>
                             </label>
                         </div>
@@ -385,15 +385,15 @@
                 </a>
                 <a href="{{ route('case-studies.index') }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-[#1C1917] font-semibold text-xs sm:text-sm transition">
-                    Kembali ke Daftar Unit Mobil
+                    Kembali ke Daftar Unit Forklift &amp; Crane
                 </a>
             </div>
         </div>
 
-        <!-- Unit Mobil Lainnya -->
+        <!-- Unit Forklift &amp; Crane Lainnya -->
         @if($related->isNotEmpty())
             <div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-[#1C1917] mb-5">Unit Mobil Lainnya</h3>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#1C1917] mb-5">Unit Forklift &amp; Crane Lainnya</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($related as $rel)
                         <a href="{{ route('case-studies.show', $rel->slug) }}"
@@ -439,9 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const presetBtns = document.querySelectorAll('.detail-day-preset');
 
     const pkgLabels = {
-        self_drive: { key: 'price_self_drive', label: 'Lepas Kunci Harian (24 Jam)' },
-        driver_bbm: { key: 'price_driver_bbm', label: 'Dengan Driver + BBM (12 Jam / Hari)' },
-        weekly: { key: 'price_weekly_day', label: 'Paket Mingguan / Dinas (7 Hari)' },
+        self_drive: { key: 'price_self_drive', label: 'Sewa Unit Harian / Shift (8 Jam)' },
+        driver_bbm: { key: 'price_driver_bbm', label: 'All-In Unit + Operator & BBM' },
+        weekly: { key: 'price_weekly_day', label: 'Paket Mingguan / Proyek (7 Hari)' },
     };
 
     function formatRupiah(num) {
@@ -473,18 +473,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const baseTotal = rate * days;
 
         const selectedLoc = locSelect?.options[locSelect.selectedIndex];
-        const locLabel = selectedLoc?.value || 'Stasiun Kota Baru / Malang';
+        const locLabel = selectedLoc?.value || 'Area Industri Kota Malang';
         const locFee = Number(selectedLoc?.dataset?.fee || 0);
 
         let addonsTotal = 0;
         const addons = [];
         if (babySeatCb?.checked) {
             addonsTotal += 35000 * days;
-            addons.push(`Child / Baby Seat (${days} hari)`);
+            addons.push(`Rigger / Helper Lapangan (${days} hari)`);
         }
         if (outZoneCb?.checked) {
             addonsTotal += 100000;
-            addons.push('Antar Luar Zona (Surabaya / Juanda)');
+            addons.push('Mobilisasi Luar Zona (Luar Malang Raya)');
         }
 
         const grandTotal = baseTotal + locFee + addonsTotal;
@@ -503,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lines = [
             'Halo Admin Rental Forklift dan Crane Malang, saya ingin konfirmasi ketersediaan & booking unit:',
             '',
-            `• Unit Mobil: ${unit.name || '-'}`,
+            `• Unit Forklift/Crane: ${unit.name || '-'}`,
             `• Paket Layanan: ${pkg.label}`,
             `• Durasi Sewa: ${days} Hari`,
             `• Tanggal Mulai: ${dateInput?.value || '-'}`,

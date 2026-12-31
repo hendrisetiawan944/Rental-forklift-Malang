@@ -13,12 +13,12 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
             <h1 class="text-2xl font-extrabold text-[#1C1917]">Dashboard Analitik &amp; Konten</h1>
-            <p class="text-sm text-stone-500 mt-0.5">Ringkasan performa studi kasus mobil, berita, artikel, dan aktivitas pembaca secara real-time dari MySQL.</p>
+            <p class="text-sm text-stone-500 mt-0.5">Ringkasan performa unit forklift &amp; crane, berita, artikel, dan aktivitas pengunjung secara real-time.</p>
         </div>
         <div class="flex items-center gap-2.5">
             <a href="{{ route('admin.case-studies.create') }}"
                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-700 hover:text-amber-700 text-sm font-semibold transition">
-                + Studi Kasus
+                + Tambah Unit Baru
             </a>
             <a href="{{ route('admin.posts.create') }}"
                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-xs transition">
@@ -31,7 +31,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
         <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Total Studi Kasus</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Total Unit Armada</span>
                 <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/></svg>
                 </div>
@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <!-- Grafik Tren Pembaca & Kunjungan + Top Studi Kasus Terpopuler -->
+    <!-- Grafik Tren Pembaca & Kunjungan + Top Unit Forklift &amp; Crane Terpopuler -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mb-6">
         <!-- Grafik Tren -->
         <div class="xl:col-span-8 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-xs">
@@ -133,11 +133,11 @@
             </div>
         </div>
 
-        <!-- Panel Top Studi Kasus Terpopuler -->
+        <!-- Panel Top Unit Forklift &amp; Crane Terpopuler -->
         <div class="xl:col-span-4 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-5">
                 <div>
-                    <h2 class="text-lg font-extrabold text-[#1C1917]">Top Studi Kasus Terpopuler</h2>
+                    <h2 class="text-lg font-extrabold text-[#1C1917]">Top Unit Forklift &amp; Crane Terpopuler</h2>
                     <p class="text-xs text-stone-500">Peringkat berdasarkan jumlah pembaca</p>
                 </div>
                 <a href="{{ route('admin.case-studies.index') }}" class="text-xs font-bold text-amber-600 hover:text-amber-700">Kelola</a>
@@ -170,8 +170,8 @@
                     </div>
                 @empty
                     <div class="rounded-xl border border-dashed border-stone-300 bg-stone-50/80 py-8 px-4 text-center">
-                        <p class="text-xs font-bold text-stone-700">Belum Ada Studi Kasus</p>
-                        <p class="text-[11px] text-stone-500 mt-1">Tambahkan studi kasus mobil pertama Anda untuk mulai memantau pembaca.</p>
+                        <p class="text-xs font-bold text-stone-700">Belum Ada Unit Forklift &amp; Crane</p>
+                        <p class="text-[11px] text-stone-500 mt-1">Tambahkan unit forklift atau crane pertama Anda untuk mulai memantau pengunjung.</p>
                     </div>
                 @endforelse
             </div>
@@ -274,7 +274,7 @@
                     @endforeach
                 </div>
 
-                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5 pt-4 border-t border-stone-100">Distribusi Segmen Studi Kasus</h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5 pt-4 border-t border-stone-100">Distribusi Kategori Unit</h3>
                 <div class="grid grid-cols-2 gap-2.5">
                     @foreach($segmentDistribution as $seg)
                         <div class="rounded-xl bg-white border border-stone-200/80 p-3">

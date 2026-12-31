@@ -16,7 +16,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
-            <h2 class="text-base font-extrabold text-[#1C1917] mb-3">Studi Kasus Mobil ({{ $caseStudies->count() }})</h2>
+            <h2 class="text-base font-extrabold text-[#1C1917] mb-3">Unit Forklift &amp; Crane ({{ $caseStudies->count() }})</h2>
             <div class="divide-y divide-stone-100">
                 @forelse($caseStudies as $cs)
                     <div class="py-2.5 flex items-center justify-between">
@@ -27,7 +27,7 @@
                         <a href="{{ route('admin.case-studies.edit', $cs) }}" class="text-xs font-semibold text-amber-600">Edit &rarr;</a>
                     </div>
                 @empty
-                    <p class="text-sm text-stone-500 py-3">Tidak ada studi kasus yang cocok.</p>
+                    <p class="text-sm text-stone-500 py-3">Tidak ada unit forklift atau crane yang cocok.</p>
                 @endforelse
             </div>
         </div>
