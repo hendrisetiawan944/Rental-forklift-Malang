@@ -62,21 +62,21 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Platform Melingkar Utuh + Dua Toyota Innova Zenix (Putih & Gelap) + 4 Callout Persis Referensi -->
+                <!-- Kanan: Ilustrasi unit crane crawler dan forklift -->
                 <div class="lg:col-span-6 relative" data-gsap="hero-media">
                     <div class="relative mx-auto w-full max-w-[720px] aspect-[16/9] flex items-center justify-center">
-                        <img src="{{ asset('images/cars/hero-zenix-duo.jpg') }}?v=5"
-                             alt="Dua Unit Toyota Innova Zenix Hybrid Putih dan Gelap di Atas Platform Melingkar — Luxury MPV Premium, Kabin Luas 7-Seater, Performa dan Efisiensi Tinggi"
+                        <img src="{{ asset('images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png') }}?v=5"
+                             alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                              fetchpriority="high"
                              decoding="async"
-                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/innova-zenix.jpg';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/cars/c8cd3f30-ba2a-4c6d-a34a-617e7c6c79b6.png';}else{this.onerror=null;this.src='/images/fallback-car.svg';}"
                              class="w-full h-full object-contain scale-[1.10] lg:scale-[1.15] brightness-[1.03] contrast-[1.03] mix-blend-multiply select-none"
                              style="-webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);">
                         <ul class="sr-only">
-                            <li>Toyota Innova Zenix (Hybrid)</li>
-                            <li>Luxury MPV Premium</li>
-                            <li>Kabin Luas 7-Seater</li>
-                            <li>Performa &amp; Efisiensi Tinggi</li>
+                            <li>Crane crawler dan forklift</li>
+                            <li>Armada untuk kebutuhan proyek</li>
+                            <li>Dukungan crane</li>
+                            <li>Dukungan forklift</li>
                         </ul>
                     </div>
                 </div>
@@ -280,7 +280,7 @@
 
                             <a href="{{ route('case-studies.show', $cs->slug) }}" class="flex items-center justify-center w-full h-44 sm:h-48 rounded-xl bg-[#1E293B] overflow-hidden">
                                 <img src="{{ $cs->image_url }}"
-                                     alt="{{ $cs->name }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='/images/fallback-car.svg';"
@@ -557,7 +557,7 @@
                            class="relative block h-56 sm:h-64 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 overflow-hidden">
                             @if($featuredNews->featured_image)
                                 <img src="{{ $featuredNews->image_url }}"
-                                     alt="{{ $featuredNews->title }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.style.display='none';"
@@ -617,7 +617,7 @@
                                        class="w-24 h-24 sm:w-28 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-amber-500 to-amber-500 border border-slate-700/70 flex items-center justify-center">
                                         @if($newsItem->featured_image)
                                             <img src="{{ $newsItem->image_url }}"
-                                                 alt="{{ $newsItem->title }}"
+                                                 alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                                  loading="lazy"
                                                  decoding="async"
                                                  onerror="this.style.display='none';"
@@ -708,7 +708,7 @@
                            class="relative block h-44 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-600 border-b border-slate-100 overflow-hidden">
                             @if($article->featured_image)
                                 <img src="{{ $article->image_url }}"
-                                     alt="{{ $article->title }}"
+                                     alt="Unit crane crawler dan forklift untuk kebutuhan proyek"
                                      loading="lazy"
                                      decoding="async"
                                      onerror="this.style.display='none';"
