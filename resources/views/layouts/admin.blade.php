@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includeCharts' => request()->routeIs('admin.dashboard')])
 </head>
-<body data-page-type="admin" class="bg-[#0F172A] text-[#F1F5F9] antialiased">
+<body data-page-type="admin" class="bg-white text-slate-900 antialiased">
     <div class="min-h-screen w-full">
         <!-- Mobile Sidebar Overlay -->
         <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
@@ -124,7 +124,7 @@
         <!-- Wrapper Konten Kanan (Lebar penuh mengisi sisa layar di sebelah kanan sidebar) -->
         <div class="w-full min-h-screen flex flex-col min-w-0 lg:pl-64">
             <!-- Topbar Putih -->
-            <header class="sticky top-0 z-30 h-16 bg-[#1E293B] border-b border-slate-700/80 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <button id="open-sidebar-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-700">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -136,7 +136,7 @@
                     <form method="GET" action="{{ route('admin.search') }}" class="hidden md:flex items-center relative">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari data, artikel, berita..."
-                               class="w-56 xl:w-64 pl-9 pr-3 py-2 rounded-lg bg-[#1E293B] border border-slate-700 text-xs text-[#F1F5F9] placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
+                               class="w-56 xl:w-64 pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:bg-[#1E293B] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 outline-none transition">
                     </form>
 
                     <!-- Notifikasi & Bantuan -->
@@ -159,7 +159,7 @@
 
                     <!-- Profil Admin -->
                     <a href="{{ route('admin.settings.account') }}"
-                       class="hidden sm:flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-[#1E293B]/60 hover:bg-slate-700/70 transition">
+                       class="hidden sm:flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-white hover:bg-slate-50 transition">
                         <div class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-[11px] flex items-center justify-center uppercase shrink-0">
                             {{ substr(auth()->user()->name, 0, 2) }}
                         </div>
@@ -174,7 +174,7 @@
                     <form method="POST" action="{{ route('admin.logout') }}" class="flex items-center">
                         @csrf
                         <button type="submit"
-                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-[#1E293B] text-xs font-semibold text-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition cursor-pointer">
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition cursor-pointer">
                             <span>Keluar</span>
                         </button>
                     </form>

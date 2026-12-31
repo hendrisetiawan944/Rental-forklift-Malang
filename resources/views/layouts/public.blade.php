@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.vite-or-cdn', ['includePublicNav' => true])
 </head>
-<body data-page-type="public" class="bg-[#0F172A] text-[#F1F5F9] antialiased flex flex-col min-h-screen">
+<body data-page-type="public" class="bg-white text-slate-900 antialiased flex flex-col min-h-screen">
     <!-- Navbar Atas -->
     <header class="sticky top-0 z-40 bg-[#090E1A] border-b border-slate-700/70">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
