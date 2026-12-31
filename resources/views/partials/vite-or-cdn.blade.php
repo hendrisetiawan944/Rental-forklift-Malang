@@ -47,7 +47,7 @@
             }
         }
         .editorial-content {
-            color: #334155;
+            color: #44403C;
             line-height: 1.8;
             font-size: 1.03rem;
         }
@@ -57,14 +57,14 @@
         .editorial-content h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #1C1917;
             margin-top: 2rem;
             margin-bottom: 0.75rem;
         }
         .editorial-content h3 {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #1C1917;
             margin-top: 1.6rem;
             margin-bottom: 0.6rem;
         }
@@ -82,21 +82,21 @@
             margin-bottom: 0.4rem;
         }
         .editorial-content blockquote {
-            border-left: 4px solid #2563eb;
-            background-color: #eff6ff;
+            border-left: 4px solid #F59E0B;
+            background-color: #FFFBEB;
             padding: 1rem 1.25rem;
             margin: 1.5rem 0;
             border-radius: 0 0.5rem 0.5rem 0;
             font-style: italic;
-            color: #1e3a8a;
+            color: #92400E;
         }
         .editorial-content a {
-            color: #2563eb;
+            color: #D97706;
             text-decoration: underline;
         }
         .rich-editor-field:empty::before {
             content: attr(data-placeholder);
-            color: #94a3b8;
+            color: #A8A29E;
             pointer-events: none;
             display: block;
         }

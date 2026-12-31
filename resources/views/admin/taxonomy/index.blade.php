@@ -3,17 +3,17 @@
 @section('title', 'Kategori & Tag')
 
 @section('breadcrumb')
-    <span class="font-medium text-slate-400">Admin</span>
-    <span class="mx-1.5 text-slate-300">/</span>
-    <span class="font-medium text-slate-400">Manajemen Konten</span>
-    <span class="mx-1.5 text-slate-300">/</span>
-    <span class="font-bold text-[#F1F5F9]">Kategori &amp; Tag</span>
+    <span class="font-medium text-stone-500">Admin</span>
+    <span class="mx-1.5 text-stone-600">/</span>
+    <span class="font-medium text-stone-500">Manajemen Konten</span>
+    <span class="mx-1.5 text-stone-600">/</span>
+    <span class="font-bold text-[#1C1917]">Kategori &amp; Tag</span>
 @endsection
 
 @section('content')
     <div class="mb-6">
-        <h1 class="text-2xl font-extrabold text-white">Manajemen Kategori &amp; Tag</h1>
-        <p class="text-sm text-slate-400 mt-0.5">Kelola pengelompokan segmen studi kasus mobil, berita otomotif, dan tag topik.</p>
+        <h1 class="text-2xl font-extrabold text-[#1C1917]">Manajemen Kategori &amp; Tag</h1>
+        <p class="text-sm text-stone-500 mt-0.5">Kelola pengelompokan segmen studi kasus mobil, berita otomotif, dan tag topik.</p>
     </div>
 
     @if($errors->any())
@@ -25,16 +25,16 @@
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <!-- Panel Kategori -->
         <div class="xl:col-span-7 space-y-5">
-            <div class="bg-[#1E293B] rounded-2xl border border-slate-700 p-5 shadow-xs">
-                <h2 class="text-base font-extrabold text-white mb-4">Tambah Kategori Baru</h2>
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
+                <h2 class="text-base font-extrabold text-[#1C1917] mb-4">Tambah Kategori Baru</h2>
                 <form method="POST" action="{{ route('admin.categories.store') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     @csrf
                     <div class="sm:col-span-5">
                         <input type="text" name="name" required placeholder="Nama kategori (mis. SUV Premium)"
-                               class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
+                               class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
                     </div>
                     <div class="sm:col-span-4">
-                        <select name="type" class="w-full rounded-xl border border-slate-600 px-3 py-2 text-sm focus:border-amber-500 outline-none">
+                        <select name="type" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 outline-none">
                             <option value="all">Semua Konten</option>
                             <option value="case_study">Studi Kasus Mobil</option>
                             <option value="post">Berita &amp; Artikel</option>
@@ -47,37 +47,37 @@
                     </div>
                     <div class="sm:col-span-12">
                         <input type="text" name="description" placeholder="Deskripsi singkat kategori (opsional)..."
-                               class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
+                               class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
                     </div>
                 </form>
             </div>
 
-            <div class="bg-[#1E293B] rounded-2xl border border-slate-700 shadow-xs overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-700 flex items-center justify-between">
-                    <h3 class="text-sm font-extrabold text-white">Daftar Kategori ({{ $categories->count() }})</h3>
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-[#1C1917]">Daftar Kategori ({{ $categories->count() }})</h3>
                 </div>
-                <div class="divide-y divide-slate-100">
+                <div class="divide-y divide-stone-100">
                     @forelse($categories as $cat)
-                        <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#1E293B]/70">
+                        <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/70">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-bold text-white text-sm">{{ $cat->name }}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-700 text-slate-300">
+                                    <span class="font-bold text-[#1C1917] text-sm">{{ $cat->name }}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600">
                                         {{ $cat->type === 'case_study' ? 'Studi Kasus' : ($cat->type === 'post' ? 'Berita & Artikel' : 'Semua') }}
                                     </span>
-                                    <span class="text-xs text-slate-400">/{{ $cat->slug }}</span>
+                                    <span class="text-xs text-stone-500">/{{ $cat->slug }}</span>
                                 </div>
                                 @if($cat->description)
-                                    <p class="text-xs text-slate-400 mt-1">{{ $cat->description }}</p>
+                                    <p class="text-xs text-stone-500 mt-1">{{ $cat->description }}</p>
                                 @endif
-                                <p class="text-[11px] text-slate-400 mt-1">
+                                <p class="text-[11px] text-stone-500 mt-1">
                                     {{ $cat->case_studies_count }} Studi Kasus &bull; {{ $cat->posts_count }} Berita/Artikel
                                 </p>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button"
                                         onclick="openEditCategory({{ $cat->id }}, @js($cat->name), @js($cat->type), @js($cat->description ?? ''))"
-                                        class="px-2.5 py-1.5 rounded-lg bg-amber-950 text-amber-400 hover:bg-amber-100 text-xs font-semibold cursor-pointer">
+                                        class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 text-xs font-semibold cursor-pointer">
                                     Edit
                                 </button>
                                 <form method="POST" action="{{ route('admin.categories.destroy', $cat) }}" onsubmit="return confirm('Hapus kategori {{ addslashes($cat->name) }}?');">
@@ -90,7 +90,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="p-6 text-center text-sm text-slate-400">Belum ada kategori.</p>
+                        <p class="p-6 text-center text-sm text-stone-500">Belum ada kategori.</p>
                     @endforelse
                 </div>
             </div>
@@ -98,33 +98,33 @@
 
         <!-- Panel Tag -->
         <div class="xl:col-span-5 space-y-5">
-            <div class="bg-[#1E293B] rounded-2xl border border-slate-700 p-5 shadow-xs">
-                <h2 class="text-base font-extrabold text-white mb-4">Tambah Tag Baru</h2>
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs">
+                <h2 class="text-base font-extrabold text-[#1C1917] mb-4">Tambah Tag Baru</h2>
                 <form method="POST" action="{{ route('admin.tags.store') }}" class="flex items-center gap-2.5">
                     @csrf
                     <input type="text" name="name" required placeholder="Nama tag (mis. Efisiensi BBM)"
-                           class="flex-1 rounded-xl border border-slate-600 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
+                           class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:border-amber-500 outline-none">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold cursor-pointer shrink-0">
                         + Tambah
                     </button>
                 </form>
             </div>
 
-            <div class="bg-[#1E293B] rounded-2xl border border-slate-700 shadow-xs overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-700">
-                    <h3 class="text-sm font-extrabold text-white">Daftar Tag ({{ $tags->count() }})</h3>
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-200">
+                    <h3 class="text-sm font-extrabold text-[#1C1917]">Daftar Tag ({{ $tags->count() }})</h3>
                 </div>
-                <div class="divide-y divide-slate-100">
+                <div class="divide-y divide-stone-100">
                     @forelse($tags as $tag)
-                        <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#1E293B]/70">
+                        <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-stone-50/70">
                             <div>
-                                <span class="font-semibold text-white text-sm">#{{ $tag->name }}</span>
-                                <span class="block text-[11px] text-slate-400">{{ $tag->case_studies_count + $tag->posts_count }} konten terkait</span>
+                                <span class="font-semibold text-[#1C1917] text-sm">#{{ $tag->name }}</span>
+                                <span class="block text-[11px] text-stone-500">{{ $tag->case_studies_count + $tag->posts_count }} konten terkait</span>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <button type="button"
                                         onclick="openEditTag({{ $tag->id }}, @js($tag->name))"
-                                        class="px-2.5 py-1 rounded-lg bg-amber-950 text-amber-400 hover:bg-amber-100 text-xs font-semibold cursor-pointer">
+                                        class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 text-xs font-semibold cursor-pointer">
                                     Edit
                                 </button>
                                 <form method="POST" action="{{ route('admin.tags.destroy', $tag) }}" onsubmit="return confirm('Hapus tag #{{ addslashes($tag->name) }}?');">
@@ -137,7 +137,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="p-6 text-center text-sm text-slate-400">Belum ada tag.</p>
+                        <p class="p-6 text-center text-sm text-stone-500">Belum ada tag.</p>
                     @endforelse
                 </div>
             </div>
@@ -145,30 +145,30 @@
     </div>
 
     <!-- Modal Edit Kategori -->
-    <div id="edit-cat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-        <div class="bg-[#1E293B] rounded-2xl max-w-md w-full p-6 shadow-xl">
-            <h3 class="text-lg font-extrabold text-white mb-4">Edit Kategori</h3>
+    <div id="edit-cat-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-extrabold text-[#1C1917] mb-4">Edit Kategori</h3>
             <form id="edit-cat-form" method="POST" class="space-y-4">
                 @csrf
                 @method('PUT')
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Kategori</label>
-                    <input type="text" id="edit-cat-name" name="name" required class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Nama Kategori</label>
+                    <input type="text" id="edit-cat-name" name="name" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tipe</label>
-                    <select id="edit-cat-type" name="type" class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Tipe</label>
+                    <select id="edit-cat-type" name="type" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
                         <option value="all">Semua Konten</option>
                         <option value="case_study">Studi Kasus Mobil</option>
                         <option value="post">Berita &amp; Artikel</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi</label>
-                    <textarea id="edit-cat-desc" name="description" rows="2" class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm outline-none focus:border-amber-500"></textarea>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Deskripsi</label>
+                    <textarea id="edit-cat-desc" name="description" rows="2" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm outline-none focus:border-amber-500"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="document.getElementById('edit-cat-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-600 text-sm font-semibold text-slate-300 cursor-pointer">Batal</button>
+                    <button type="button" onclick="document.getElementById('edit-cat-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold text-stone-600 cursor-pointer">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-semibold cursor-pointer">Simpan</button>
                 </div>
             </form>
@@ -176,18 +176,18 @@
     </div>
 
     <!-- Modal Edit Tag -->
-    <div id="edit-tag-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-        <div class="bg-[#1E293B] rounded-2xl max-w-sm w-full p-6 shadow-xl">
-            <h3 class="text-lg font-extrabold text-white mb-4">Edit Tag</h3>
+    <div id="edit-tag-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+            <h3 class="text-lg font-extrabold text-[#1C1917] mb-4">Edit Tag</h3>
             <form id="edit-tag-form" method="POST" class="space-y-4">
                 @csrf
                 @method('PUT')
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Tag</label>
-                    <input type="text" id="edit-tag-name" name="name" required class="w-full rounded-xl border border-slate-600 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Nama Tag</label>
+                    <input type="text" id="edit-tag-name" name="name" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm outline-none focus:border-amber-500">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="document.getElementById('edit-tag-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-600 text-sm font-semibold text-slate-300 cursor-pointer">Batal</button>
+                    <button type="button" onclick="document.getElementById('edit-tag-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold text-stone-600 cursor-pointer">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-semibold cursor-pointer">Simpan</button>
                 </div>
             </form>
