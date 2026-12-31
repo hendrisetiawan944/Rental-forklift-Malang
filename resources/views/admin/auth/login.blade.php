@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Admin — Rental Forklift dan Crane Malang</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
-    <link rel="shortcut icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +23,7 @@
             <div class="h-1 w-full bg-amber-500"></div>
             <div class="p-7 text-center space-y-5">
                 <div class="inline-flex items-center gap-3">
-                    @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0'])
+                    @include('partials.brand-icon', ['class' => 'w-12 h-12 shrink-0'])
                     <div class="text-left leading-tight">
                         <span class="block text-base font-extrabold text-[#1C1917] tracking-tight uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                         <span class="block text-xs font-semibold text-amber-600">Panel Administrator</span>
@@ -52,7 +53,7 @@
             <!-- Badge Logo Emblem & Identitas -->
             <div class="pb-5 mb-6 border-b border-stone-100">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
-                    @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0 group-hover:scale-103 transition'])
+                    @include('partials.brand-icon', ['class' => 'w-12 h-12 shrink-0 group-hover:scale-103 transition'])
                     <div class="leading-tight">
                         <span class="block text-[15px] font-extrabold text-[#1C1917] tracking-tight uppercase">RENTAL FORKLIFT DAN CRANE MALANG</span>
                         <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 mt-0.5">

@@ -1,6 +1,6 @@
-<img src="{{ asset('images/logo-forklift.jpeg') }}?v=5"
+<img src="{{ asset('images/logo-forklift.png') }}?v=3"
      alt="Logo Rental Forklift dan Crane Malang"
-     width="256"
-     height="256"
+     width="512"
+     height="512"
      decoding="async"
-     class="{{ $class ?? 'w-9 h-9' }} rounded-full bg-white p-0.5 object-contain select-none">
+     class="{{ $class ?? 'w-11 h-11' }} object-contain select-none">

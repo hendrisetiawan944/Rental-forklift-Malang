@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard Admin') — Rental Forklift Malang</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
-    <link rel="shortcut icon" type="image/jpeg" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo-forklift.jpeg') }}?v=5">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
             <!-- Brand Header -->
             <div class="h-16 px-5 flex items-center justify-between border-b border-stone-800 shrink-0">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    @include('partials.brand-icon', ['class' => 'w-10 h-10 shrink-0'])
+                    @include('partials.brand-icon', ['class' => 'w-11 h-11 shrink-0'])
                     <div class="leading-tight min-w-0">
                         <span class="block text-[13px] font-extrabold text-white tracking-tight truncate uppercase">RENTAL FORKLIFT MALANG</span>
                         <span class="block text-[10px] text-amber-400 font-medium truncate">Admin Panel &bull; Konten &amp; Publikasi</span>
